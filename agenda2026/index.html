@@ -372,6 +372,13 @@ html,body{width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',san
   .footer-divider{flex-direction:column;gap:6px;}
   .sec-hero{padding-top:32px;padding-bottom:40px;}
 }
+
+.faixa-autor{background:var(--cream,#F5F0E8);border-top:1px solid rgba(201,169,110,.35);border-bottom:1px solid rgba(201,169,110,.35);padding:18px 24px;}
+.faixa-autor-in{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;}
+.faixa-autor img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 12%;flex:none;display:block;}
+.faixa-autor p{margin:0;font-size:14.5px;line-height:1.5;color:#3D3D3B;}
+.faixa-autor strong{color:#1C1C1A;font-weight:600;}
+@media(max-width:560px){.faixa-autor{padding:16px 18px}.faixa-autor-in{gap:12px}.faixa-autor p{font-size:13.5px}.faixa-autor img{width:40px;height:40px}}
 </style>
 <style id="cupom-rodape">
 #cupom-tooltip{top:20px;right:20px;bottom:auto;max-width:220px;}
@@ -694,6 +701,9 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     </div>
   </div>
 </section>
+
+<!-- FAIXA DO AUTOR -->
+<div class="faixa-autor"><div class="faixa-autor-in"><img src="https://static.wixstatic.com/media/940f31_49f56ef051ba45f3b106dce993ef899d~mv2.webp" alt="Alexandre Chahoud" width="44" height="44" loading="lazy" decoding="async"><p>Criado por <strong>Alexandre Chahoud</strong>, autor de 5 livros com mais de 50 mil cópias vendidas.</p></div></div>
 
 <!-- PREÇO -->
 <section class="sec-price">
