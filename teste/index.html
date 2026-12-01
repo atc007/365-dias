@@ -1713,6 +1713,8 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 /* Celular: a foto continua grande no topo e o corpo do card é centralizado.
    Preço e "à vista" na mesma linha, itens como pílulas, espaços menores. Computador não muda. */
 /* Computador e celular: título, preço e aviso do botão centralizados */
+.pc .frete-ic{font-weight:inherit;white-space:nowrap;}
+.pc .frete-ic svg{width:.95em;height:.95em;vertical-align:-.12em;margin-right:0;color:var(--gold-text,#8F6B2C);}
 .pc .pc-type,.pc .pc-was,.pc .pc-parc-destaque{text-align:center;}
 .pc .pc-was{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;}
 .pc .pc-now{display:block;width:max-content;margin:4px auto 0;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:#6b6b66;}
@@ -1740,18 +1742,18 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
   .pc:nth-child(3)::after{right:auto;left:-24px;transform:scaleX(-1);}
   .pc{min-width:0;}
   .pc .dest-badge{padding:8px 14px;font-size:12px;}
-  .pc .pc-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:10px;align-items:center;padding:16px 12px 14px;min-width:0;text-align:center;}
-  .pc .pc-type{grid-column:1/-1;margin:0 0 10px;font-size:16px;text-align:center;}
+  .pc .pc-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:10px;align-items:center;padding:11px 12px 11px;min-width:0;text-align:center;}
+  .pc .pc-type{grid-column:1/-1;margin:0 0 4px;font-size:16px;line-height:1.15;text-align:center;}
   .pc .pc-was{grid-column:1/-1;grid-row:2;margin:0 0 1px;justify-self:center;width:max-content;font-size:13px;}
   .pc .pc-parc-destaque{grid-column:1/-1;grid-row:3;margin:0;font-size:clamp(22px,6.8vw,28px);text-align:center;white-space:nowrap;}
   .pc .pc-now{grid-column:1/-1;grid-row:4;margin:3px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:500;white-space:nowrap;width:max-content;justify-self:center;color:var(--ink-soft,#6b6b66);}
-  .pc .pc-feats{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0;padding:0;border:0;}
-  .pc .pc-feats li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.25;padding:7px 8px;border:0;border-radius:12px;background:var(--bg-alt);text-align:center;}
+  .pc .pc-feats{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:9px 0;padding:0;border:0;}
+  .pc .pc-feats li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.22;padding:6px 8px;border:0;border-radius:12px;background:var(--bg-alt);text-align:center;}
   .pc .pc-feats li:last-child:nth-child(odd),.pc .pc-feats li:nth-child(odd):has(+ li.no){grid-column:1/-1;}
   .pc .pc-feats li::before{font-size:11px;}
   .pc .pc-feats li.no,.pc .pc-feats li.so-desktop{display:none;}
-  .pc .pc-btn{grid-column:1/-1;margin:0;padding:14px;}
-  .pc .pc-urgency-note{grid-column:1/-1;justify-content:center;margin:10px 0 0;text-align:center;}
+  .pc .pc-btn{grid-column:1/-1;margin:0;padding:13px;}
+  .pc .pc-urgency-note{grid-column:1/-1;justify-content:center;margin:6px 0 0;text-align:center;}
 }
 @media(max-width:350px){
   .pc .pc-body{column-gap:8px;}
@@ -2326,7 +2328,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             alt="Seja Minimalista versão física" width="756" height="616" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-type">Livro Físico + Frete Grátis</div>
+          <div class="pc-type"><span>Livro Físico + <b class="frete-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg> Frete Grátis</b></span></div>
           <div class="pc-was">De <span class="pc-risco">R$ 147,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 11,07</div>
           <div class="pc-now">ou R$ 107 à vista</div>
@@ -2348,7 +2350,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             alt="Seja Minimalista combo digital + físico" width="800" height="744" loading="lazy" decoding="async">
         </div>
         <div class="pc-body">
-          <div class="pc-type">Combo: Digital + Físico + Frete Grátis</div>
+          <div class="pc-type"><span>Combo: Digital + Físico + <b class="frete-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg> Frete Grátis</b></span></div>
           <div class="pc-was">De <span class="pc-risco">R$ 244,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 15,20</div>
           <div class="pc-now">ou R$ 147 à vista</div>
