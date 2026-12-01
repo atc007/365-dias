@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="black-friday">
+<html lang="pt-BR" data-tema="natal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1163,6 +1163,114 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   .t-author{padding-top:12px;gap:10px}
 }
 </style>
+<style id="cards-compactos">
+/* Celular: a foto continua grande no topo e o corpo do card é centralizado.
+   Preço e "à vista" na mesma linha, itens como pílulas, espaços menores. Computador não muda. */
+.pc .pc-img-link{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+/* Computador e celular: título, preço e aviso do botão centralizados */
+.pc .pc-sub{text-align:center;margin-left:auto;margin-right:auto;}
+.pc .frete-ic{font-weight:inherit;white-space:nowrap;}
+.pc .frete-ic svg{width:.95em;height:.95em;vertical-align:-.12em;margin-right:0;color:var(--gold-text,#8F6B2C);}
+.pc .pc-type,.pc .pc-was,.pc .pc-parc-destaque{text-align:center;}
+.pc .pc-was{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;}
+.pc .pc-now{display:block;width:max-content;margin:4px auto 0;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:#6b6b66;}
+.pc .pc-urgency-note{display:flex;justify-content:center;text-align:center;}
+@media(max-width:720px){
+  #versoes .precos{gap:16px;margin-left:14px;margin-right:14px;grid-template-columns:minmax(0,1fr);}
+  .pc{min-width:0;}
+  .pc .dest-badge{padding:8px 14px;font-size:12px;}
+  .pc .pc-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:10px;align-items:center;padding:11px 12px 11px;min-width:0;text-align:center;}
+  .pc .pc-sub{grid-column:1/-1;font-size:12.5px;line-height:1.3;margin:0 0 7px;}
+  .pc .pc-type{grid-column:1/-1;margin:0 0 4px;font-size:16px;line-height:1.15;text-align:center;}
+  .pc .pc-was{grid-column:1/-1;margin:0 0 1px;justify-self:center;width:max-content;font-size:13px;}
+  .pc .pc-parc-destaque{grid-column:1/-1;margin:0;font-size:clamp(22px,6.8vw,28px);text-align:center;white-space:nowrap;}
+  .pc .pc-now{grid-column:1/-1;margin:3px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:500;white-space:nowrap;width:max-content;justify-self:center;color:var(--ink-soft,#6b6b66);}
+  .pc .pc-feats{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:9px 0;padding:0;border:0;}
+  .pc .pc-feats li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.22;padding:6px 8px;border:0;border-radius:12px;background:var(--bg-alt);text-align:center;}
+  .pc .pc-feats li:last-child:nth-child(odd),.pc .pc-feats li:nth-child(odd):has(+ li.no){grid-column:1/-1;}
+  .pc .pc-feats li::before{font-size:11px;}
+  .pc .pc-feats li.no,.pc .pc-feats li.so-desktop{display:none;}
+  .pc .pc-btn{grid-column:1/-1;margin:0;padding:13px;}
+  .pc .pc-urgency-note{grid-column:1/-1;justify-content:center;margin:6px 0 0;text-align:center;}
+}
+@media(max-width:350px){
+  .pc .pc-body{column-gap:8px;}
+  .pc .pc-parc-destaque{font-size:24px;}
+  .pc .pc-feats li{font-size:11.5px;padding:6px 6px;}
+}
+/* Só o preço é riscado ("De R$ 147,00 por:"): o risco fica no span, não na frase toda */
+.pc .pc-was::after{content:none!important;display:none!important}
+.pc .pc-was{color:#6b6b66}
+.pc .pc-risco{position:relative;display:inline-block;color:#C0392B}
+.pc .pc-risco::after{content:'';position:absolute;left:0;top:52%;width:100%;height:2px;background:#C0392B}
+/* Menos efeitos ao mesmo tempo: o brilho antigo do preço e do botão da barra fixa saem (a rolagem fica mais leve) */
+.pc .pc-parc-destaque{animation:none!important;background-position:0 0!important;will-change:auto!important;}
+.sbb-btn{animation:none!important;}
+/* Risco do "De R$": fica um tempo sem risco para dar para ler o valor antigo, depois risca, segura e solta */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes risco-ciclo{0%,30%{clip-path:inset(0 100% 0 0)}44%,80%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 0 100%)}}
+  .pc .pc-risco::after{animation:risco-ciclo 5.5s ease-in-out infinite;}
+  .pc:nth-child(2) .pc-risco::after{animation-delay:.5s}
+  .pc:nth-child(3) .pc-risco::after{animation-delay:1s}
+  /* Botões de compra: anel suave que pulsa e sem brilho diagonal */
+  @keyframes cta-anel{0%{box-shadow:0 0 0 0 rgba(176,138,62,.55)}60%,100%{box-shadow:0 0 0 11px rgba(176,138,62,0)}}
+  @keyframes cta-anel-combo{0%{box-shadow:0 0 0 0 rgba(28,28,26,.4)}60%,100%{box-shadow:0 0 0 11px rgba(28,28,26,0)}}
+  .pc a.pc-btn{position:relative;overflow:hidden;animation:cta-anel 2.4s ease-out infinite!important;}
+  .pc a.pc-btn.gold{animation:cta-anel-combo 2.4s ease-out infinite!important;}
+  .pc a.pc-btn:hover,.pc.cards-fora a.pc-btn,.pc.cards-fora .pc-risco::after{animation-play-state:paused!important}
+}
+</style>
+<style id="combo-brilho">
+/* brilho que passa no selo do card do combo (só transform, pausa fora da tela) */
+.pc.dest .dest-badge:not(.muted),.pc.dest .dest-tag:not(.muted){position:relative;overflow:hidden;}
+.pc.dest .dest-badge:not(.muted)::after,.pc.dest .dest-tag:not(.muted)::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);transform:translateX(-150%) skewX(-20deg);pointer-events:none;display:block;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes combo-brilho-x{0%{transform:translateX(-150%) skewX(-20deg)}40%,100%{transform:translateX(260%) skewX(-20deg)}}
+  .pc.dest .dest-badge:not(.muted)::after,.pc.dest .dest-tag:not(.muted)::after{animation:combo-brilho-x 3.5s ease-in-out infinite!important;will-change:transform;}
+  .pc.dest.cards-fora .dest-badge::after,.pc.dest.cards-fora .dest-tag::after{animation-play-state:paused!important;}
+}
+</style>
+<style id="minimalize-card">
+/* card largo (foto à esquerda): conteúdo centralizado, preço e à vista como nas outras páginas */
+#versoes .pc-body .pc-was,#versoes .pc-body .pc-now{align-self:center;}
+#versoes .pc-body .pc-type{font-size:18px;margin-bottom:6px;}
+#versoes .pc-body .pc-now{background:var(--bg-alt,#EFEAE0);border-radius:999px;padding:5px 14px;margin:8px auto 14px;font-size:13px;color:#3d3d3a;}
+@media(max-width:720px){#versoes .pc-body .pc-now{background:none;padding:0;margin:3px 0 0;font-size:12px;}}
+</style><style id="tema-natal">
+/* ══ TEMA NATAL: barra vermelha com pisca-pisca e flocos, cupom e faixa de oferta combinando ══ */
+html[data-tema="natal"]{
+  --tema-fundo:#A31D28;--tema-fundo-vidro:rgba(143,22,33,.95);--tema-destaque:#F6E3B4;--tema-borda:rgba(246,227,180,.55);
+  --tema-cupom-fundo:linear-gradient(160deg,#B3202B 0%,#7E1019 100%);--tema-cupom-bico:#8F1621;--tema-cupom-sub:#F6E3B4;
+}
+html[data-tema="natal"] .urgency-bar{background:linear-gradient(180deg,#B3202B 0%,#921824 100%);border-bottom:1px solid var(--tema-borda);position:sticky;}
+html[data-tema="natal"] .urgency-bar.scrolled{background:linear-gradient(180deg,rgba(179,32,43,.96),rgba(146,24,36,.96));}
+html[data-tema="natal"] .urgency-bar::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 14px 50%/17px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 14px) 50%/17px;opacity:.85;}
+html[data-tema="natal"] .urgency-bar::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/96px 26px;}
+html[data-tema="natal"] .urgency-badge{text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#7E1019;}
+html[data-tema="natal"] .urgency-text{color:#FBEFD6;}
+html[data-tema="natal"] .urg-cupom-sub{color:#7E1019;}
+html[data-tema="natal"] .urg-cupom:hover{background:rgba(246,227,180,.14);}
+html[data-tema="natal"] .urgency-inner{position:relative;z-index:1;}
+@media(max-width:720px){
+  html[data-tema="natal"] .urgency-bar,html[data-tema="natal"] .urgency-bar.scrolled{position:relative;background:linear-gradient(180deg,#B3202B 0%,#921824 100%);padding-left:34px;padding-right:34px;}
+  html[data-tema="natal"] .urgency-bar::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 8px 50%/15px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 8px) 50%/15px;}
+  html[data-tema="natal"] .urgency-bar::after{bottom:-17px;height:22px;background-size:80px 22px;}
+}
+/* faixa da oferta com o contador */
+html[data-tema="natal"] .urgency-section{background:radial-gradient(circle at 18% 22%,rgba(246,227,180,.10) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 70%,rgba(246,227,180,.08) 0 1.5px,transparent 2.5px) 0 0/34px 34px,linear-gradient(180deg,#A31D28,#7E1019);border-top:1px solid var(--tema-borda);}
+html[data-tema="natal"] .urg-digit{border-color:rgba(246,227,180,.5);}
+html[data-tema="natal"] .urg-sep{color:var(--tema-destaque);}
+/* balão do cupom */
+html[data-tema="natal"] .cupom-box{border-color:rgba(246,227,180,.75);box-shadow:0 16px 40px rgba(90,8,16,.45);overflow:hidden;}
+html[data-tema="natal"] .cupom-box::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/72px 20px;opacity:.95;}
+html[data-tema="natal"] .cupom-box .cupom-label{margin-top:10px;display:flex;justify-content:center;align-items:center;width:100%;padding-right:0;text-align:center;white-space:nowrap;}
+html[data-tema="natal"] .cupom-code-box{background:rgba(255,255,255,.1);border-color:#F6E3B4;}
+html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes pisca{0%,100%{opacity:1}50%{opacity:.72}}
+  html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
+}
+</style>
 </head>
 <body>
 
@@ -1189,7 +1297,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <!-- URGÊNCIA BAR -->
 <div class="urgency-bar" id="urgency-bar">
   <div class="urgency-inner">
-    <span class="urgency-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1.2"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/></svg> <span class="tema-nome">Black Friday</span></span>
+    <span class="urgency-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4.5"/><circle cx="12" cy="3.4" r="1.2"/><circle cx="9" cy="13" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.1" fill="currentColor" stroke="none"/></svg> <span class="tema-nome">Natal</span></span>
     <span class="urgency-text"><strong>R$ 150 de desconto</strong> · Acesso vitalício · Bônus inclusos</span>
     <div class="countdown">
       <span>Encerra em</span>
@@ -1657,7 +1765,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <!-- URGÊNCIA PRICING -->
 <div class="urgency-section">
   <div class="inner">
-    <div class="urg-label">Oferta Black Friday com R$ 150 de desconto</div>
+    <div class="urg-label">Oferta de Natal com R$ 150 de desconto</div>
     <h3 class="urg-h3">Esta condição é exclusiva e pode encerrar a qualquer momento.</h3>
     <p class="urg-p">O acesso vitalício ao Minimalize.IA normalmente custa R$ 227. Com o desconto desta página, você garante por R$ 77, com todos os bônus inclusos.</p>
     <div class="urg-timer">
@@ -1679,31 +1787,30 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <h2 class="sec-h2" style="text-align:center;max-width:520px;margin:10px auto 28px;">Comece seu destralhe com IA hoje.</h2>
 
     <!-- Card horizontal largo — imagem à esquerda, conteúdo à direita -->
-    <div class="pc dest" style="border-width:1px;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:440px;box-shadow:0 26px 60px rgba(60,45,25,.16);">
+    <div class="pc dest" id="versao-minimalize" style="border-width:1px;max-width:820px;margin:0 auto;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;min-height:440px;box-shadow:0 26px 60px rgba(60,45,25,.16);">
       <div class="dest-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s4.5 3.8 4.5 8.2a4.5 4.5 0 0 1-9 0c0-1.5.7-2.8 1.5-3.7 0 1.3.8 2.2 1.6 2.2 1 0 1.6-.9 1.4-2.4C11.7 5.6 12 3 12 3Z"/><path d="M12 21a5.6 5.6 0 0 0 5.6-5.6"/></svg> Acesso vitalício · R$ 150 OFF</div>
       <!-- IMAGEM -->
       <div style="overflow:hidden;background:var(--cream);position:relative;">
-        <img src="https://static.wixstatic.com/media/940f31_72a8a2628b3c4b55a6ac43905e3c9853~mv2.png/v1/crop/x_379,y_0,w_1162,h_1080/fill/w_454,h_460,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/Black%20and%20Beige%20Minimal%20Professional%20Beauty%20Logo%20(1920%20x%201080%20px)%20(12).png"
+        <a class="pc-img-link" href="https://chk.eduzz.com/89AQ2V75WD?pf=1&cupom=150DESCONTO" tabindex="-1" aria-hidden="true" style="display:block;height:100%;"><img src="https://static.wixstatic.com/media/940f31_72a8a2628b3c4b55a6ac43905e3c9853~mv2.png/v1/crop/x_379,y_0,w_1162,h_1080/fill/w_454,h_460,al_c,q_95,usm_0.66_1.00_0.01,enc_avif,quality_auto/Black%20and%20Beige%20Minimal%20Professional%20Beauty%20Logo%20(1920%20x%201080%20px)%20(12).png"
           alt="Minimalize.IA, acesso vitalício"
           width="454" height="460"
           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;"
-          loading="lazy" decoding="async">
+          loading="lazy" decoding="async"></a>
       </div>
       <!-- CONTEÚDO -->
       <div class="pc-body" style="display:flex;flex-direction:column;justify-content:center;">
         <div class="pc-type">Minimalize.IA: Acesso Vitalício</div>
-        <div class="pc-was">De R$ 227,00</div>
+        <div class="pc-was">De <span class="pc-risco">R$ 227,00</span> por:</div>
         <div class="pc-parc-destaque">12x de R$ 7,96</div>
         <div class="pc-now">ou R$ 77 à vista</div>
         <ul class="pc-feats">
           <li>Agente Minimalize.IA completo</li>
-          <li>Acesso imediato após o pagamento</li>
           <li>Curso em videoaulas inclusos</li>
           <li>Área VIP Seja Minimalista</li>
           <li>Atualizações gratuitas para sempre</li>
           <li>Funciona com conta gratuita do ChatGPT</li>
         </ul>
-        <a class="pc-btn gold" href="https://chk.eduzz.com/89AQ2V75WD?pf=1&cupom=150DESCONTO" target="_blank" rel="noopener">Quero meu Minimalize.IA agora</a>
+        <a class="pc-btn gold" href="https://chk.eduzz.com/89AQ2V75WD?pf=1&cupom=150DESCONTO">Quero meu Minimalize.IA agora</a>
         <div class="pc-urgency-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 3 5.8 13h5.3l-.9 8 7.4-10h-5.3l.9-8Z"/></svg> Acesso imediato · <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15" r="1.2"/></svg> Garantia de 7 dias</div>
       </div>
     </div>
@@ -1820,8 +1927,28 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <script>
 function irParaVersoes(e){
   if(e)e.preventDefault();
-  var el=document.getElementById('versoes');
-  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  var isMobile = window.matchMedia('(max-width:720px)').matches;
+  var el = document.getElementById(isMobile ? 'versao-minimalize' : 'versoes');
+  if(!el) return;
+  if(isMobile){
+    var alvo = function(){
+      var btn = el.querySelector('.pc-btn'), corpo = el.querySelector('.pc-type');
+      var y = el.getBoundingClientRect().top + window.pageYOffset;
+      if(btn && corpo){
+        var fimBtn = btn.getBoundingClientRect().bottom + window.pageYOffset;
+        var minimo = fimBtn + 16 - window.innerHeight;
+        if(minimo > y) y = minimo;
+        var maximo = corpo.getBoundingClientRect().top + window.pageYOffset - 36;
+        if(y > maximo) y = maximo;
+      }
+      return Math.max(0, y);
+    };
+    window.scrollTo({top: alvo(), behavior: 'smooth'});
+    [1100, 2200].forEach(function(ms){ setTimeout(function(){
+      var d = Math.abs(window.pageYOffset - alvo());
+      if(d > 6 && d < 160) window.scrollTo({top: alvo(), behavior: 'smooth'});
+    }, ms); });
+  } else { el.scrollIntoView({behavior:'smooth',block:'start'}); }
 }
 
 /* ══ PALAVRA GIRANDO NO HERO ══ */
@@ -2033,7 +2160,13 @@ function toggleMarqueePause(){
     if(shown)return;
     var h=document.documentElement;
     var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
-    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';}
+    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';
+      var _t, _sai = function(){ tip.style.transition='opacity .5s ease'; tip.style.opacity='0'; setTimeout(function(){ tip.style.display='none'; },520); };
+      var _arma = function(ms){ clearTimeout(_t); _t = setTimeout(_sai, ms); };
+      tip.addEventListener('mouseenter', function(){ clearTimeout(_t); });
+      tip.addEventListener('mouseleave', function(){ _arma(4000); });
+      tip.addEventListener('touchstart', function(){ _arma(6000); }, {passive:true});
+      _arma(10000);}
   },{passive:true});
 })();
 (function(){
@@ -2117,6 +2250,14 @@ document.addEventListener('DOMContentLoaded',function(){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-pausa',!e.isIntersecting); }); },{rootMargin:'80px'});
     for(var i=0;i<alvos.length;i++) io.observe(alvos[i]);
   }catch(e){}
+})();
+</script>
+<script>
+/* pausa as animações dos cards quando eles estão fora da tela (rolagem mais leve) */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('cards-fora',!e.isIntersecting); }); },{rootMargin:'60px'});
+  document.querySelectorAll('.pc').forEach(function(c){ io.observe(c); });
 })();
 </script>
 </body>
