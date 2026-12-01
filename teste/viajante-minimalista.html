@@ -1217,6 +1217,21 @@ html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
   html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
 }
 </style>
+<style id="badges-links">
+.hero-badge.badge-link{text-decoration:none;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s;}
+.hero-badge.badge-link:hover{border-color:var(--gold-text,#6D4F9E);background:rgba(143,110,190,.08);}
+.hero-badge.badge-link:focus-visible{outline:2px solid var(--gold-text,#6D4F9E);outline-offset:2px;}
+#conteudo,#por-dentro,#bonus{scroll-margin-top:12px;}
+/* depoimentos compactos no celular */
+@media(max-width:720px){
+  .t-grid{gap:8px}
+  .t-card{padding:16px 16px 14px}
+  .t-quote-mark{display:none}
+  .t-stars{font-size:13px;margin-bottom:8px}
+  .t-text,.t-card.featured .t-text{font-size:15px;line-height:1.55;margin-bottom:12px}
+  .t-author{padding-top:12px;gap:10px}
+}
+</style>
 </head>
 <body>
 
@@ -1257,10 +1272,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           alt="Livro Viajante Minimalista: guia prático de viagens de Alexandre Chahoud"
           width="684" height="449" loading="eager" fetchpriority="high" decoding="sync">
         <div class="hero-badges" style="margin-top:16px;justify-content:center;">
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 12.5 3.5 10.2l1.2-1.7 3.2.5 2.4-2.4L4.7 4.3 6.4 2.6l8.1 1.9 2.6-2.6a2.2 2.2 0 0 1 3.1 3.1l-2.6 2.6 1.9 8.1-1.7 1.7-2.3-5.6-2.4 2.4.5 3.2-1.7 1.2-2.3-6.8Z"/></svg> Nacional e Internacional</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Organização financeira</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</div>
+          <a class="hero-badge badge-link" href="#conteudo" onclick="document.getElementById('conteudo').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 12.5 3.5 10.2l1.2-1.7 3.2.5 2.4-2.4L4.7 4.3 6.4 2.6l8.1 1.9 2.6-2.6a2.2 2.2 0 0 1 3.1 3.1l-2.6 2.6 1.9 8.1-1.7 1.7-2.3-5.6-2.4 2.4.5 3.2-1.7 1.2-2.3-6.8Z"/></svg> Nacional e Internacional</a>
+          <a class="hero-badge badge-link" href="#por-dentro" onclick="document.getElementById('por-dentro').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Organização financeira</a>
+          <a class="hero-badge badge-link" href="#versao-fisica" onclick="document.getElementById('versao-fisica').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</a>
+          <a class="hero-badge badge-link" href="#bonus" onclick="document.getElementById('bonus').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</a>
         </div>
       </div>
       <div>
@@ -1388,7 +1403,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- CAPÍTULOS -->
-<section class="sec" style="background:#B8D8E8;">
+<section id="conteudo" class="sec" style="background:#B8D8E8;">
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">O que você vai aprender</div>
     <h2 class="sec-h2 anim-up d1">Capítulos que você vai <em>encontrar no livro</em></h2>
@@ -1486,7 +1501,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- CARROSSEL -->
-<section class="sec cream">
+<section id="por-dentro" class="sec cream">
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">Veja o livro por dentro</div>
     <h2 class="sec-h2 anim-up d1">Conteúdo prático para <em>cada etapa da sua viagem</em></h2>
@@ -1563,7 +1578,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 
 <!-- BÔNUS -->
-<section class="sec" style="background:#FAFAF8;">
+<section id="bonus" class="sec" style="background:#FAFAF8;">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>

@@ -1199,6 +1199,21 @@ html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
   html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
 }
 </style>
+<style id="badges-links">
+.hero-badge.badge-link{text-decoration:none;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s;}
+.hero-badge.badge-link:hover{border-color:var(--rose-text,#8A5540);background:rgba(196,138,111,.08);}
+.hero-badge.badge-link:focus-visible{outline:2px solid var(--rose-text,#8A5540);outline-offset:2px;}
+#conteudo,#por-dentro,#bonus{scroll-margin-top:12px;}
+/* depoimentos compactos no celular */
+@media(max-width:720px){
+  .t-grid{gap:8px}
+  .t-card{padding:16px 16px 14px}
+  .t-quote-mark{display:none}
+  .t-stars{font-size:13px;margin-bottom:8px}
+  .t-text,.t-card.featured .t-text{font-size:15px;line-height:1.55;margin-bottom:12px}
+  .t-author{padding-top:12px;gap:10px}
+}
+</style>
 </head>
 <body>
 
@@ -1239,10 +1254,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           alt="Livro Armário Enxuto: guia prático de estilo e organização de Alexandre Chahoud"
           width="520" height="693" loading="eager" fetchpriority="high" decoding="sync" style="max-height:520px;object-fit:contain;">
         <div class="hero-badges">
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.5 5.2 8.6 4.6 5 4.6v12.6c3.6 0 5.5.6 7 2 1.5-1.4 3.4-2 7-2V4.6c-3.6 0-5.5.6-7 2Z"/><path d="M12 6.6v13.6"/></svg> +140 páginas</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg> 12 capítulos</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</div>
+          <a class="hero-badge badge-link" href="#versao-fisica" onclick="document.getElementById('versao-fisica').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.5 5.2 8.6 4.6 5 4.6v12.6c3.6 0 5.5.6 7 2 1.5-1.4 3.4-2 7-2V4.6c-3.6 0-5.5.6-7 2Z"/><path d="M12 6.6v13.6"/></svg> +140 páginas</a>
+          <a class="hero-badge badge-link" href="#conteudo" onclick="document.getElementById('conteudo').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg> 12 capítulos</a>
+          <a class="hero-badge badge-link" href="#versao-fisica" onclick="document.getElementById('versao-fisica').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</a>
+          <a class="hero-badge badge-link" href="#bonus" onclick="document.getElementById('bonus').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</a>
         </div>
       </div>
       <div>
@@ -1411,7 +1426,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- CAPÍTULOS -->
-<section class="sec cream">
+<section id="conteudo" class="sec cream">
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">O que você vai aprender</div>
     <h2 class="sec-h2 anim-up d1">12 capítulos para uma jornada completa de <em>autoconhecimento e estilo</em></h2>
@@ -1539,7 +1554,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- BÔNUS -->
-<section class="sec" style="background:var(--cream);">
+<section id="bonus" class="sec" style="background:var(--cream);">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>
