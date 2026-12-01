@@ -1709,6 +1709,29 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
   html.js-div .ramo-div.in .dr{stroke-dashoffset:0}
 }
 </style>
+<style id="cards-compactos">
+/* Celular: cada card vira uma faixa compacta. Foto à esquerda, nome e preço à direita,
+   itens em duas colunas, botão e aviso embaixo. Computador não muda. */
+@media(max-width:720px){
+  .precos{gap:30px;}
+  .pc{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;}
+  .pc .dest-badge{grid-column:1/-1;grid-row:1;padding:8px 14px;font-size:12px;}
+  .pc .pc-img{grid-column:1;grid-row:2 / span 4;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:10px 4px 10px 12px;}
+  .pc .pc-img img{width:100%;height:auto;max-height:132px;object-fit:contain;}
+  .pc:hover .pc-img img{transform:none;}
+  .pc .pc-body{display:contents;}
+  .pc .pc-type{grid-column:2;grid-row:2;align-self:end;margin:0;padding:12px 12px 4px;font-size:15px;}
+  .pc .pc-was{grid-column:2;grid-row:3;justify-self:start;margin:0 12px 2px;}
+  .pc .pc-parc-destaque{grid-column:2;grid-row:4;margin:0 12px 6px;font-size:clamp(18px,5.4vw,22px);}
+  .pc .pc-now{grid-column:2;grid-row:5;justify-self:start;align-self:start;margin:0 12px 12px;padding:5px 10px;font-size:13px;}
+  .pc .pc-feats{grid-column:1/-1;grid-row:6;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;margin:0 16px 12px;padding-top:8px;border-top:.5px solid #E8E5DF;}
+  .pc .pc-feats li{font-size:12.5px;padding:4px 0;border-bottom:0;gap:7px;line-height:1.3;}
+  .pc .pc-feats li.no{display:none;}
+  .pc .pc-btn{grid-column:1/-1;grid-row:7;margin:0 16px;padding:14px;}
+  .pc .pc-urgency-note{grid-column:1/-1;grid-row:8;margin:10px 16px 14px;}
+}
+@media(max-width:340px){.pc .pc-parc-destaque{font-size:15.5px;}.pc{grid-template-columns:104px minmax(0,1fr);}}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -2229,11 +2252,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             <li>Mais de 150 páginas</li>
             <li>Embalado com carinho</li>
             <li>Enviado pelos Correios</li>
-            <li>Frete grátis para todo o Brasil</li>
             <li class="no">Livro digital</li>
           </ul>
           <a class="pc-btn dark" href="https://chk.eduzz.com/1046549?pf=1" target="_blank" rel="noopener">Quero Livro Físico + Bônus</a>
-          <div class="pc-urgency-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis para todo o Brasil</div>
+          <div class="pc-urgency-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.2 2.9 7.4 7 9 4.1-1.6 7-4.8 7-9V6.2L12 3.5Z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg> Garantia incondicional de 7 dias</div>
         </div>
       </div>
       <div class="pc dest" id="versao-combo">
@@ -2252,7 +2274,6 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             <li>Digital imediato ao comprar</li>
             <li>Livro físico, mais de 150 páginas</li>
             <li>Embalado com carinho</li>
-            <li>Frete grátis para todo o Brasil</li>
           </ul>
           <a class="pc-btn gold" href="https://chk.eduzz.com/1804864?pf=1" target="_blank" rel="noopener">Quero Combo + Bônus</a>
           <div class="pc-urgency-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 3 5.8 13h5.3l-.9 8 7.4-10h-5.3l.9-8Z"/></svg> Digital agora + físico em sua casa</div>
