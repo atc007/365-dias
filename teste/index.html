@@ -2425,16 +2425,27 @@ function irParaVersoes(e, fromCoupon){
          ficar abaixo da área visível (comum no navegador do Instagram), rola um
          pouco mais até preço, lista e botão aparecerem juntos. Nunca esconde o
          título do card. */
-      var btn = el.querySelector('.pc-btn'), corpo = el.querySelector('.pc-body');
-      var y = el.getBoundingClientRect().top + window.pageYOffset;
-      if(btn && corpo){
-        var fimBtn = btn.getBoundingClientRect().bottom + window.pageYOffset;
-        var minimo = fimBtn + 16 - window.innerHeight;
-        if(minimo > y) y = minimo;
-        var maximo = corpo.getBoundingClientRect().top + window.pageYOffset - 12;
-        if(y > maximo) y = maximo;
-      }
-      window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+      var alvo = function(){
+        var btn = el.querySelector('.pc-btn'), corpo = el.querySelector('.pc-type');
+        var y = el.getBoundingClientRect().top + window.pageYOffset;
+        if(btn && corpo){
+          var fimBtn = btn.getBoundingClientRect().bottom + window.pageYOffset;
+          var minimo = fimBtn + 16 - window.innerHeight;
+          if(minimo > y) y = minimo;
+          var maximo = corpo.getBoundingClientRect().top + window.pageYOffset - 36;
+          if(y > maximo) y = maximo;
+        }
+        return Math.max(0, y);
+      };
+      window.scrollTo({top: alvo(), behavior: 'smooth'});
+      /* a página acima ainda se ajusta durante a rolagem: confere o ponto de parada e corrige,
+         só se a pessoa ainda estiver perto dele */
+      [1100, 2200].forEach(function(ms){
+        setTimeout(function(){
+          var d = Math.abs(window.pageYOffset - alvo());
+          if(d > 6 && d < 160) window.scrollTo({top: alvo(), behavior: 'smooth'});
+        }, ms);
+      });
     } else {
       el.scrollIntoView({behavior:'smooth', block:'start'});
     }
