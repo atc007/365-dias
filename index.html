@@ -1680,9 +1680,6 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 @media(prefers-reduced-motion:no-preference){
   html.js-calma .marca{background-size:0 .3em;transition:background-size .9s .2s ease}
   html.js-calma .marca.in{background-size:100% .3em}
-  /* brilho curto, uma vez */
-  @keyframes brilho{to{left:135%}}
-  .btn-gold.brilho::after,.pc-btn.gold.brilho::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);pointer-events:none;animation:brilho .9s ease-out 1 forwards}
 }
 </style>
 <style id="home-divisores">
@@ -1776,16 +1773,12 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
   .pc .pc-risco::after{animation:risco-ciclo 5.5s ease-in-out infinite;}
   .pc:nth-child(2) .pc-risco::after{animation-delay:.5s}
   .pc:nth-child(3) .pc-risco::after{animation-delay:1s}
-  /* Botões de compra: anel suave que pulsa e um brilho que passa de tempos em tempos */
+  /* Botões de compra: anel suave que pulsa e sem brilho diagonal */
   @keyframes cta-anel{0%{box-shadow:0 0 0 0 rgba(176,138,62,.55)}60%,100%{box-shadow:0 0 0 11px rgba(176,138,62,0)}}
   @keyframes cta-anel-combo{0%{box-shadow:0 0 0 0 rgba(28,28,26,.4)}60%,100%{box-shadow:0 0 0 11px rgba(28,28,26,0)}}
-  @keyframes cta-brilho{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(560%) skewX(-18deg)}}
   .pc a.pc-btn{animation:cta-anel 2.4s ease-out infinite!important;}
   .pc a.pc-btn.gold{animation:cta-anel-combo 2.4s ease-out infinite!important;}
-  .pc a.pc-btn.pc-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-130%) skewX(-18deg);will-change:transform;pointer-events:none;animation:cta-brilho 4.2s ease-in-out infinite!important;}
-  .pc:nth-child(2) a.pc-btn::after{animation-delay:.6s!important}
-  .pc:nth-child(3) a.pc-btn::after{animation-delay:1.2s!important}
-  .pc a.pc-btn:hover,.pc.cards-fora a.pc-btn,.pc.cards-fora a.pc-btn::after,.pc.cards-fora .pc-risco::after{animation-play-state:paused!important}
+  .pc a.pc-btn:hover,.pc.cards-fora a.pc-btn,.pc.cards-fora .pc-risco::after{animation-play-state:paused!important}
 }
 </style>
 </head><style id="tema-natal">
@@ -3301,12 +3294,6 @@ document.querySelectorAll('.faq-item').forEach(function(item,i){
   d.querySelectorAll('.marca').forEach(function(el){
     var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.6});
     o.observe(el);
-  });
-  d.querySelectorAll('.sec-hero .btn-gold, #versoes .pc-btn.gold').forEach(function(b){
-    var o=new IntersectionObserver(function(es){ es.forEach(function(e){
-      if(e.isIntersecting){ o.disconnect(); setTimeout(function(){ b.classList.add('brilho'); b.addEventListener('animationend',function(){ b.classList.remove('brilho'); },{once:true}); },500); }
-    }); },{threshold:.8});
-    o.observe(b);
   });
 })();
 </script>
