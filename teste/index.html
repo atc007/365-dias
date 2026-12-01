@@ -1712,6 +1712,11 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 <style id="cards-compactos">
 /* Celular: a foto continua grande no topo e o corpo do card é centralizado.
    Preço e "à vista" na mesma linha, itens como pílulas, espaços menores. Computador não muda. */
+/* Computador e celular: título, preço e aviso do botão centralizados */
+.pc .pc-type,.pc .pc-was,.pc .pc-parc-destaque{text-align:center;}
+.pc .pc-was{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;}
+.pc .pc-now{display:block;width:max-content;margin:4px auto 0;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:#6b6b66;}
+.pc .pc-urgency-note{display:flex;justify-content:center;text-align:center;}
 @media(max-width:720px){
   .precos{gap:16px;margin-left:12px;margin-right:12px;grid-template-columns:minmax(0,1fr);}
   .pc:nth-child(1)::before,.pc:nth-child(2)::before{left:-24px;}.pc:nth-child(3)::after{right:-24px;}
