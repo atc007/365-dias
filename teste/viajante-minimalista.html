@@ -1174,7 +1174,7 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   @keyframes cta-anel{0%{box-shadow:0 0 0 0 rgba(143,110,190,.55)}60%,100%{box-shadow:0 0 0 11px rgba(143,110,190,0)}}
   @keyframes cta-anel-combo{0%{box-shadow:0 0 0 0 rgba(28,28,26,.4)}60%,100%{box-shadow:0 0 0 11px rgba(28,28,26,0)}}
   @keyframes cta-brilho{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(560%) skewX(-18deg)}}
-  .pc a.pc-btn{animation:cta-anel 2.4s ease-out infinite!important;}
+  .pc a.pc-btn{position:relative;overflow:hidden;animation:cta-anel 2.4s ease-out infinite!important;}
   .pc a.pc-btn.gold{animation:cta-anel-combo 2.4s ease-out infinite!important;}
   .pc a.pc-btn.pc-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-130%) skewX(-18deg);will-change:transform;pointer-events:none;animation:cta-brilho 4.2s ease-in-out infinite!important;}
   .pc:nth-child(2) a.pc-btn::after{animation-delay:.6s!important}
