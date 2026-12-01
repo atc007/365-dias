@@ -2399,7 +2399,24 @@ function irParaVersoes(e, fromCoupon){
   var isMobile = window.matchMedia && window.matchMedia('(max-width: 720px)').matches;
   var el = document.getElementById(isMobile ? 'versao-fisica' : 'versoes');
   if(el){
-    el.scrollIntoView({behavior:'smooth', block: isMobile ? 'start' : 'start'});
+    if(isMobile){
+      /* Pouso no celular: o topo do card, como antes, mas se o botão de compra
+         ficar abaixo da área visível (comum no navegador do Instagram), rola um
+         pouco mais até preço, lista e botão aparecerem juntos. Nunca esconde o
+         título do card. */
+      var btn = el.querySelector('.pc-btn'), corpo = el.querySelector('.pc-body');
+      var y = el.getBoundingClientRect().top + window.pageYOffset;
+      if(btn && corpo){
+        var fimBtn = btn.getBoundingClientRect().bottom + window.pageYOffset;
+        var minimo = fimBtn + 16 - window.innerHeight;
+        if(minimo > y) y = minimo;
+        var maximo = corpo.getBoundingClientRect().top + window.pageYOffset - 12;
+        if(y > maximo) y = maximo;
+      }
+      window.scrollTo({top: Math.max(0, y), behavior: 'smooth'});
+    } else {
+      el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
   }
   if(fromCoupon){
     var note=document.getElementById('coupon-applied-note');
