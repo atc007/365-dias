@@ -1369,7 +1369,17 @@ html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
   html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
 }
 </style>
-<style id="alinha-45">@media(min-width:721px){#versao-digital .pc-type{margin-bottom:49px;}}</style></head>
+<style id="alinha-45">@media(min-width:721px){#versao-digital .pc-type{margin-bottom:49px;}}</style><style id="combo-brilho">
+/* brilho que passa no selo do card do combo (só transform, pausa fora da tela) */
+.pc.dest .dest-badge:not(.muted),.pc.dest .dest-tag:not(.muted){position:relative;overflow:hidden;}
+.pc.dest .dest-badge:not(.muted)::after,.pc.dest .dest-tag:not(.muted)::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(120deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 100%);transform:translateX(-150%) skewX(-20deg);pointer-events:none;display:block;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes combo-brilho-x{0%{transform:translateX(-150%) skewX(-20deg)}40%,100%{transform:translateX(260%) skewX(-20deg)}}
+  .pc.dest .dest-badge:not(.muted)::after,.pc.dest .dest-tag:not(.muted)::after{animation:combo-brilho-x 3.5s ease-in-out infinite!important;will-change:transform;}
+  .pc.dest.cards-fora .dest-badge::after,.pc.dest.cards-fora .dest-tag::after{animation-play-state:paused!important;}
+}
+</style>
+</head>
 <body>
 
 <noscript><img height="1" width="1" style="display:none"
