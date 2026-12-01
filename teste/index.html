@@ -1710,27 +1710,26 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 }
 </style>
 <style id="cards-compactos">
-/* Celular: cada card vira uma faixa compacta. Foto à esquerda, nome e preço à direita,
-   itens em duas colunas, botão e aviso embaixo. Computador não muda. */
+/* Celular: a foto continua grande no topo. A economia vem do corpo do card:
+   preço e "à vista" na mesma linha, lista em duas colunas, espaços menores. Computador não muda. */
 @media(max-width:720px){
   .precos{gap:30px;}
-  .pc{display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;}
-  .pc .dest-badge{grid-column:1/-1;grid-row:1;padding:8px 14px;font-size:12px;}
-  .pc .pc-img{grid-column:1;grid-row:2 / span 4;align-self:stretch;display:flex;align-items:center;justify-content:center;padding:10px 4px 10px 12px;}
-  .pc .pc-img img{width:100%;height:auto;max-height:132px;object-fit:contain;}
-  .pc:hover .pc-img img{transform:none;}
-  .pc .pc-body{display:contents;}
-  .pc .pc-type{grid-column:2;grid-row:2;align-self:end;margin:0;padding:12px 12px 4px;font-size:15px;}
-  .pc .pc-was{grid-column:2;grid-row:3;justify-self:start;margin:0 12px 2px;}
-  .pc .pc-parc-destaque{grid-column:2;grid-row:4;margin:0 12px 6px;font-size:clamp(18px,5.4vw,22px);}
-  .pc .pc-now{grid-column:2;grid-row:5;justify-self:start;align-self:start;margin:0 12px 12px;padding:5px 10px;font-size:13px;}
-  .pc .pc-feats{grid-column:1/-1;grid-row:6;display:grid;grid-template-columns:1fr 1fr;column-gap:10px;margin:0 16px 12px;padding-top:8px;border-top:.5px solid #E8E5DF;}
+  .pc .dest-badge{padding:8px 14px;font-size:12px;}
+  .pc .pc-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:end;padding:14px 16px;}
+  .pc .pc-type{grid-column:1/-1;margin:0 0 8px;font-size:16px;}
+  .pc .pc-was{grid-column:1;grid-row:2;justify-self:start;align-self:center;margin:0;}
+  .pc .pc-now{grid-column:2;grid-row:2;align-self:center;margin:0;padding:5px 10px;font-size:13px;}
+  .pc .pc-parc-destaque{grid-column:1/-1;grid-row:3;margin:8px 0 0;font-size:clamp(24px,7vw,28px);}
+  .pc .pc-feats{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;margin:12px 0;padding-top:6px;border-top:.5px solid #E8E5DF;}
   .pc .pc-feats li{font-size:12.5px;padding:4px 0;border-bottom:0;gap:7px;line-height:1.3;}
   .pc .pc-feats li.no{display:none;}
-  .pc .pc-btn{grid-column:1/-1;grid-row:7;margin:0 16px;padding:14px;}
-  .pc .pc-urgency-note{grid-column:1/-1;grid-row:8;margin:10px 16px 14px;}
+  .pc .pc-btn{grid-column:1/-1;margin:0;padding:14px;}
+  .pc .pc-urgency-note{grid-column:1/-1;margin:10px 0 0;}
 }
-@media(max-width:340px){.pc .pc-parc-destaque{font-size:15.5px;}.pc{grid-template-columns:104px minmax(0,1fr);}}
+@media(max-width:350px){
+  .pc .pc-now{font-size:12px;padding:4px 8px;}
+  .pc .pc-parc-destaque{font-size:22px;}
+}
 </style>
 </head>
 <body>
