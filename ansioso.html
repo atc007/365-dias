@@ -575,6 +575,78 @@ fbq('track', 'ViewContent', {
 .rodape .rod-legal a{font-size:.85rem;color:var(--creme);text-decoration:none;opacity:.85}
 .rodape .rod-legal a:hover{color:var(--amarelo);opacity:1}
 </style>
+<style id="anim-teste">
+/* ===== animações calmas (teste) ===== */
+/* 5 ondas entre seções coloridas (estático) */
+.fundo-amarelo,.fundo-azul,.fundo-lilas{position:relative}
+.fecha{overflow:visible}
+.fundo-amarelo::before,.fundo-azul::before,.fundo-lilas::before{content:"";position:absolute;left:0;right:0;top:-25px;height:26px;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26' preserveAspectRatio='none'%3E%3Cpath d='M0 13 C27 -3 53 -3 80 13 S133 29 160 13 V26 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/160px 26px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 26' preserveAspectRatio='none'%3E%3Cpath d='M0 13 C27 -3 53 -3 80 13 S133 29 160 13 V26 H0Z'/%3E%3C/svg%3E") repeat-x 0 0/160px 26px}
+.fundo-amarelo::before{background:var(--amarelo)}.fundo-azul::before{background:var(--azul)}.fundo-lilas::before{background:var(--lilas)}
+#garantia::before{display:none}
+@media(max-width:640px){.fundo-amarelo::before,.fundo-azul::before,.fundo-lilas::before{-webkit-mask-size:110px 26px;mask-size:110px 26px}}
+/* 3 pensamentos flutuando */
+.hero-img figure{position:relative;perspective:1000px}
+.pens{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:38px}
+.pen{position:absolute;max-width:48%;padding:6px 14px 8px;background:var(--papel);border:2px solid var(--tinta);border-radius:18px 22px 18px 20px;box-shadow:2px 3px 0 var(--tinta);font:600 1.15rem/1.1 var(--f-mao);color:var(--tinta);opacity:0}
+.p1{left:3%;bottom:8%}.p2{right:3%;bottom:30%}.p3{left:4%;bottom:52%}.p4{right:5%;bottom:68%}
+@keyframes sobe{0%{opacity:0;transform:translateY(24px) rotate(-1.5deg)}18%{opacity:.95}70%{opacity:.95}100%{opacity:0;transform:translateY(-70px) rotate(1.5deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .pens.on .pen{animation:sobe 11s ease-in-out infinite}
+  .pens.on .p2{animation-delay:2.8s}.pens.on .p3{animation-delay:5.5s}.pens.on .p4{animation-delay:8.2s}
+  .pens.pausa .pen{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){.pens{display:none}}
+@media(max-width:640px){.pen{font-size:1rem;padding:4px 11px 6px}.p3,.p4{display:none}}
+/* 6 inclinação leve da capa (desktop) */
+.hero-img img{transition:transform .35s ease-out,box-shadow .35s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+/* 4 post-its */
+.calma{margin:34px 0 0;text-align:center;font:700 clamp(1.8rem,5vw,2.4rem)/1.1 var(--f-mao);color:var(--tinta)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes postit{from{opacity:0;transform:translateY(26px) rotate(-5deg) scale(.94)}}
+  html.js .ident-grid .quadro.rv.in{animation:postit .75s cubic-bezier(.2,.9,.3,1.15) backwards}
+  .ident-grid .quadro:nth-child(3n+2){animation-delay:.16s!important}
+  .ident-grid .quadro:nth-child(3n+3){animation-delay:.32s!important}
+  html.js .calma.rv{transition-duration:1.6s}
+}
+/* 1 círculo de respiração */
+.respira{display:flex;flex-direction:column;align-items:center;gap:10px;margin:-8px auto 34px}
+.resp-roda{position:relative;width:150px;height:150px;display:grid;place-items:center}
+.resp-c{position:absolute;width:130px;height:130px;border-radius:50%;background:var(--amarelo);border:2px solid #0C1445;box-shadow:3px 4px 0 #0C1445;transform:scale(.72)}
+.resp-t{position:relative;display:grid;place-items:center;color:var(--tinta);font:700 1.6rem/1 var(--f-mao)}
+.resp-t b{grid-area:1/1;font-weight:700;opacity:0}
+.r-d{opacity:1!important}
+.resp-leg{margin:0;font:600 1.35rem/1.1 var(--f-mao);color:var(--creme)}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes resp{0%{transform:scale(.72)}33%,58%{transform:scale(1)}100%{transform:scale(.72)}}
+  @keyframes tA{0%{opacity:0}4%,28%{opacity:1}33%,100%{opacity:0}}
+  @keyframes tB{0%,33%{opacity:0}38%,54%{opacity:1}58%,100%{opacity:0}}
+  @keyframes tC{0%,58%{opacity:0}63%,94%{opacity:1}100%{opacity:0}}
+  .resp-c{animation:resp 12s ease-in-out infinite}
+  .r-a{animation:tA 12s linear infinite}.r-b{animation:tB 12s linear infinite}.r-c{animation:tC 12s linear infinite}
+  .r-a,.r-b,.r-c{opacity:0}.r-d{opacity:0!important}
+  .respira:not(.vis) *{animation-play-state:paused}
+}
+/* 7 carimbo da garantia */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes carimbo{from{opacity:0;transform:scale(1.8) rotate(-16deg)}55%{opacity:1;transform:scale(.93) rotate(2deg)}}
+  html.js .gar.in .slot{animation:carimbo .8s cubic-bezier(.2,.8,.2,1) .35s backwards}
+}
+/* 8 FAQ suave e brilho no botão */
+@keyframes abre{from{opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:no-preference){
+  .faq details[open] .resp{animation:abre .4s ease}
+  @supports (selector(::details-content)){
+    .faq details{interpolate-size:allow-keywords}
+    .faq details::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+    .faq details[open]::details-content{block-size:auto}
+  }
+  @keyframes brilho{to{left:135%}}
+  .btn{position:relative}
+  .btn.brilho{overflow:hidden}
+  .btn.brilho::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);pointer-events:none;animation:brilho .9s ease-out 1 forwards}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir para o conteúdo</a>
@@ -610,14 +682,15 @@ fbq('track', 'ViewContent', {
     <div class="hero-img">
       <figure>
         <img src="https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp/v1/fit/w_960,h_1536,q_82,enc_auto,quality_auto/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp" srcset="https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp/v1/fit/w_640,h_1024,q_82,enc_auto,quality_auto/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp 640w, https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp/v1/fit/w_960,h_1536,q_82,enc_auto,quality_auto/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp 960w, https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp/v1/fit/w_1280,h_2048,q_82,enc_auto,quality_auto/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp 1280w, https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp/v1/fit/w_1536,h_2457,q_82,enc_auto,quality_auto/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp 1536w" sizes="(min-width:900px) min(58vw,960px), calc(100vw - 40px)" data-orig="https://static.wixstatic.com/media/940f31_224907d95b8f462ea7ca3e096ff925c1~mv2.webp" width="1536" height="1024" fetchpriority="high" decoding="async" alt="Personagem do livro, de suéter azul e cabelo bagunçado, sentada de pernas cruzadas com uma xícara, cercada por rabiscos azuis, celular, despertador e calendário. Ao lado, o livro O Manual do Ansioso em perspectiva.">
+      <div class="pens" aria-hidden="true"><span class="pen p1">e se eu esqueci algo?</span><span class="pen p2">será que falei besteira?</span><span class="pen p3">preciso resolver tudo hoje</span><span class="pen p4">e se der errado?</span></div>
       </figure>
     </div>
     <div class="hero-corpo">
       <p>Você pensa demais, imagina cenários que ainda nem aconteceram, repassa conversas antigas e, quando finalmente deita para dormir, sua cabeça decide que é o momento ideal para resolver todos os problemas da humanidade.</p>
       <p><strong>A gente entende.</strong></p>
       <p>O Manual do Ansioso é um livro ilustrado, bem-humorado e fundamentado que ajuda você a compreender melhor a ansiedade, reconhecer seus mecanismos e conhecer ferramentas práticas para lidar com os pensamentos e situações difíceis do cotidiano.</p>
-      <p>Sem fórmulas mágicas. Sem promessas impossíveis. E sem mandar você simplesmente relaxar.</p>
-      <p class="fecho">Porque entender o que acontece dentro da sua cabeça já é um bom começo.</p>
+      <p>Sem fórmulas mágicas. Sem promessas impossíveis. E <span class="rab">sem mandar você simplesmente relaxar.</span></p>
+      <p class="fecho">Porque entender o que acontece dentro da sua cabeça <span class="rab">já é um bom começo.</span></p>
     </div>
   </div>
 </section>
@@ -660,6 +733,7 @@ fbq('track', 'ViewContent', {
         <span class="mao">Ensaio geral concluído.</span>
       </article>
     </div>
+      <p class="calma rv">A gente entende.</p>
       <div class="sec-cta rv"><a class="btn" href="#oferta" data-cta="identificacao" data-secao="identificacao">Isso me descreve, quero ler <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
@@ -831,6 +905,7 @@ fbq('track', 'ViewContent', {
     <div class="sec-cab rv centro">
       <h2>Seu próximo passo começa aqui.</h2>
     </div>
+    <div class="respira rv" aria-hidden="true"><div class="resp-roda"><span class="resp-c"></span><span class="resp-t"><b class="r-a">inspira…</b><b class="r-b">segura…</b><b class="r-c">solta.</b><b class="r-d">respira.</b></span></div><p class="resp-leg">Antes de decidir, respira uma vez.</p></div>
     <div class="of-grid">
       <article class="of of-digital">
         <span class="selo">versão digital</span>
@@ -1348,6 +1423,48 @@ fbq('track', 'ViewContent', {
     },{passive:true});
 
   });
+})();
+</script>
+<script>
+(function(){
+  var d=document, io=('IntersectionObserver' in window);
+  var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* marca-texto do hero */
+  d.querySelectorAll('.hero-corpo .rab').forEach(function(el){
+    if(!io){ el.classList.add('in'); return; }
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.9});
+    o.observe(el);
+  });
+  if(red||!io) return;
+  /* pensamentos: só depois do carregamento, pausam fora da tela */
+  var pens=d.querySelector('.pens');
+  if(pens){
+    window.addEventListener('load',function(){ setTimeout(function(){ pens.classList.add('on'); },1500); });
+    new IntersectionObserver(function(es){ es.forEach(function(e){ pens.classList.toggle('pausa',!e.isIntersecting); }); }).observe(pens.parentNode);
+  }
+  /* respiração só anima quando está na tela */
+  var r=d.querySelector('.respira');
+  if(r) new IntersectionObserver(function(es){ es.forEach(function(e){ r.classList.toggle('vis',e.isIntersecting); }); }).observe(r);
+  /* brilho uma vez nos botões principais */
+  d.querySelectorAll('.hero-cta .btn, #oferta .btn').forEach(function(b){
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ o.disconnect(); setTimeout(function(){ b.classList.add('brilho'); b.addEventListener('animationend',function(){ b.classList.remove('brilho'); },{once:true}); },500); }
+    }); },{threshold:.8});
+    o.observe(b);
+  });
+  /* inclinação da capa: só mouse no desktop */
+  var fig=d.querySelector('.hero-img figure');
+  if(fig && matchMedia('(min-width:900px) and (hover:hover) and (pointer:fine)').matches){
+    var raf=0;
+    fig.addEventListener('pointermove',function(e){
+      if(raf) return;
+      raf=requestAnimationFrame(function(){ raf=0;
+        var b=fig.getBoundingClientRect(), x=(e.clientX-b.left)/b.width-.5, y=(e.clientY-b.top)/b.height-.5;
+        fig.style.setProperty('--ry',(x*7).toFixed(2)+'deg'); fig.style.setProperty('--rx',(-y*5).toFixed(2)+'deg');
+      });
+    });
+    fig.addEventListener('pointerleave',function(){ fig.style.setProperty('--ry','0deg'); fig.style.setProperty('--rx','0deg'); });
+  }
 })();
 </script>
 </body>
