@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="black-friday">
+<html lang="pt-BR" data-tema="natal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -751,6 +751,67 @@ html,body{font-size:16px;}
 .footer-sobre{display:block;margin-top:14px;font-size:13px;color:#D8D8D4;text-decoration:underline;text-decoration-color:rgba(201,169,110,.5);text-underline-offset:4px;}
 .footer-sobre:hover{color:var(--gold,#C9A96E);}
 </style>
+<style id="curso-card">
+.price-card .pc-img-link{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.badge-link{text-decoration:none;cursor:pointer;transition:border-color .2s,background .2s;}
+.badge-link:hover{border-color:var(--rose);background:rgba(196,136,111,.22);}
+#curriculo,#versao-curso{scroll-margin-top:12px;}
+/* card: título do preço centralizado, só o valor do "De" riscado, à vista logo abaixo */
+.price-card{text-align:center;}
+.price-card .price-was{text-decoration:none!important;color:#6b6b66;font-size:15px;margin-bottom:2px;}
+.price-card .pc-risco{position:relative;display:inline-block;color:#C0392B;}
+.price-card .pc-risco::after{content:'';position:absolute;left:0;top:52%;width:100%;height:2px;background:#C0392B;}
+.price-card .price-parc-destaque{animation:none!important;background:none!important;margin-bottom:8px;}
+.price-card .price-now{display:inline-block;background:#F1ECE6;border-radius:999px;padding:5px 14px;font-size:13px;color:#3d3d3a;margin:0 0 20px;}
+.price-card .price-lock{display:flex;justify-content:center;text-align:center;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes risco-ciclo{0%,30%{clip-path:inset(0 100% 0 0)}44%,80%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 0 100%)}}
+  .price-card .pc-risco::after{animation:risco-ciclo 5.5s ease-in-out infinite;}
+  .price-card.anim-pausa .pc-risco::after{animation-play-state:paused!important;}
+}
+@media(max-width:720px){
+  .price-card .price-img{max-width:210px;margin-bottom:14px;}
+  .price-card .price-badge{margin-bottom:10px;}
+  .price-card .price-now{margin-bottom:14px;}
+  .price-card .price-feats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px;}
+  .price-card .price-feats li{justify-content:center;align-items:center;text-align:center;font-size:12.5px;line-height:1.25;padding:7px 8px;border-radius:12px;background:#F1ECE6;}
+  .price-card .price-feats li::before{display:none;}
+}
+</style><style id="tema-natal">
+/* ══ TEMA NATAL: barra vermelha com pisca-pisca e flocos, cupom e faixa de oferta combinando ══ */
+html[data-tema="natal"]{
+  --tema-fundo:#A31D28;--tema-fundo-vidro:rgba(143,22,33,.95);--tema-destaque:#F6E3B4;--tema-borda:rgba(246,227,180,.55);
+  --tema-cupom-fundo:linear-gradient(160deg,#B3202B 0%,#7E1019 100%);--tema-cupom-bico:#8F1621;--tema-cupom-sub:#F6E3B4;
+}
+html[data-tema="natal"] .urgency-bar{background:linear-gradient(180deg,#B3202B 0%,#921824 100%);border-bottom:1px solid var(--tema-borda);position:sticky;}
+html[data-tema="natal"] .urgency-bar.scrolled{background:linear-gradient(180deg,rgba(179,32,43,.96),rgba(146,24,36,.96));}
+html[data-tema="natal"] .urgency-bar::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 14px 50%/17px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 14px) 50%/17px;opacity:.85;}
+html[data-tema="natal"] .urgency-bar::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/96px 26px;}
+html[data-tema="natal"] .urgency-badge{text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#7E1019;}
+html[data-tema="natal"] .urgency-text{color:#FBEFD6;}
+html[data-tema="natal"] .urg-cupom-sub{color:#7E1019;}
+html[data-tema="natal"] .urg-cupom:hover{background:rgba(246,227,180,.14);}
+html[data-tema="natal"] .urgency-inner{position:relative;z-index:1;}
+@media(max-width:720px){
+  html[data-tema="natal"] .urgency-bar,html[data-tema="natal"] .urgency-bar.scrolled{position:relative;background:linear-gradient(180deg,#B3202B 0%,#921824 100%);padding-left:34px;padding-right:34px;}
+  html[data-tema="natal"] .urgency-bar::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 8px 50%/15px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 8px) 50%/15px;}
+  html[data-tema="natal"] .urgency-bar::after{bottom:-17px;height:22px;background-size:80px 22px;}
+}
+/* faixa da oferta com o contador */
+html[data-tema="natal"] .urgency-section{background:radial-gradient(circle at 18% 22%,rgba(246,227,180,.10) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 70%,rgba(246,227,180,.08) 0 1.5px,transparent 2.5px) 0 0/34px 34px,linear-gradient(180deg,#A31D28,#7E1019);border-top:1px solid var(--tema-borda);}
+html[data-tema="natal"] .urg-digit{border-color:rgba(246,227,180,.5);}
+html[data-tema="natal"] .urg-sep{color:var(--tema-destaque);}
+/* balão do cupom */
+html[data-tema="natal"] .cupom-box{border-color:rgba(246,227,180,.75);box-shadow:0 16px 40px rgba(90,8,16,.45);overflow:hidden;}
+html[data-tema="natal"] .cupom-box::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/72px 20px;opacity:.95;}
+html[data-tema="natal"] .cupom-box .cupom-label{margin-top:10px;display:flex;justify-content:center;align-items:center;width:100%;padding-right:0;text-align:center;white-space:nowrap;}
+html[data-tema="natal"] .cupom-code-box{background:rgba(255,255,255,.1);border-color:#F6E3B4;}
+html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes pisca{0%,100%{opacity:1}50%{opacity:.72}}
+  html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -762,7 +823,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <!-- URGÊNCIA BAR -->
 <div class="urgency-bar" id="urgency-bar" role="button" tabindex="0" aria-label="Cupom GANHEI10. Toque para copiar">
   <div class="urgency-inner">
-    <span class="urgency-badge"><span class="u-d">⏳ Oferta especial </span><span class="u-m">Especial </span><span class="tema-nome">Black Friday</span><span class="u-m" id="urg-cupom-m"> - cupom: GANHEI10</span></span>
+    <span class="urgency-badge"><span class="u-d">⏳ Oferta especial </span><span class="u-m">Especial </span><span class="tema-nome">Natal</span><span class="u-m" id="urg-cupom-m"> - cupom: GANHEI10</span></span>
     <span class="urgency-text"><span class="u-d"><strong>Acesso vitalício</strong> e garantia incondicional de 7 dias</span><span class="u-m"><strong>Acesso vitalício</strong> e 7 dias de garantia</span></span>
     <span class="urg-cupom" id="urg-cupom-d" title="Clique para copiar o cupom"><span class="urg-cupom-rot">Cupom</span><strong class="urg-cupom-cod">GANHEI10</strong><span class="urg-cupom-sub" id="urg-cupom-d-sub">copiar</span></span>
   </div>
@@ -790,9 +851,9 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="hero-note anim-up d3 hero-note-wrap">Pagamento processado pela Eduzz, plataforma usada por mais de 1 milhão de compradores no Brasil · Cartão, Pix ou boleto</div>
 
     <div class="hero-badges anim-up d4">
-      <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9Z"/><path d="m3.6 9.5-.5-2.6a1.3 1.3 0 0 1 1-1.5l14-2.6a1.3 1.3 0 0 1 1.6 1l.5 2.6-16.6 3.1Z"/><path d="m8.2 4.4.9 4.4M13.4 3.4l.9 4.4"/></svg> Videoaulas em módulos</span>
-      <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg> Assista quando quiser</span>
-      <span class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 9.2a4 4 0 1 0 0 5.6c1.4-1.4 5.4-4.2 6.8-5.6a4 4 0 1 1 0 5.6C14 13.4 10 10.6 8.6 9.2Z"/></svg> Acesso vitalício</span>
+      <a class="hero-badge badge-link" href="#curriculo" onclick="document.getElementById('curriculo').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9Z"/><path d="m3.6 9.5-.5-2.6a1.3 1.3 0 0 1 1-1.5l14-2.6a1.3 1.3 0 0 1 1.6 1l.5 2.6-16.6 3.1Z"/><path d="m8.2 4.4.9 4.4M13.4 3.4l.9 4.4"/></svg> Videoaulas em módulos</a>
+      <a class="hero-badge badge-link" href="#versao-curso" onclick="document.getElementById('versao-curso').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg> Assista quando quiser</a>
+      <a class="hero-badge badge-link" href="#versao-curso" onclick="document.getElementById('versao-curso').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.6 9.2a4 4 0 1 0 0 5.6c1.4-1.4 5.4-4.2 6.8-5.6a4 4 0 1 1 0 5.6C14 13.4 10 10.6 8.6 9.2Z"/></svg> Acesso vitalício</a>
     </div>
   </div>
 </section>
@@ -1040,10 +1101,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="eyebrow" style="justify-content:center;">Matrículas abertas</div>
     <h2 class="sec-h2 anim-up" style="text-align:center;">Comece sua transformação de estilo hoje.</h2>
     <div class="price-wrap anim-up d1">
-      <div class="price-card">
-        <div class="price-img"><img src="https://static.wixstatic.com/media/940f31_326912d23542429aa0277ed36d4759be~mv2.webp" alt="Armário Enxuto: O Curso" loading="lazy"></div>
+      <div class="price-card" id="versao-curso">
+        <div class="price-img"><a class="pc-img-link" href="https://chk.eduzz.com/E05NZAR49X" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_326912d23542429aa0277ed36d4759be~mv2.webp" alt="Armário Enxuto: O Curso" loading="lazy"></a></div>
         <span class="price-badge">Acesso vitalício</span>
-        <div class="price-was">De R$ 497,00</div>
+        <div class="price-was">De <span class="pc-risco">R$ 497,00</span> por:</div>
         <div class="price-parc-destaque">12x de R$ 30,72</div>
         <div class="price-now">ou R$ 297,00 à vista</div>
         <ul class="price-feats">
@@ -1052,7 +1113,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           <li>Bônus digitais inclusos</li>
           <li>Acesso vitalício, sem mensalidade</li>
         </ul>
-        <a href="https://chk.eduzz.com/E05NZAR49X" target="_blank" rel="noopener" class="btn-rose" style="width:100%;">Quero me matricular agora</a>
+        <a href="https://chk.eduzz.com/E05NZAR49X" class="btn-rose" style="width:100%;">Quero me matricular agora</a>
         <div class="price-lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15" r="1.2"/></svg> Pagamento seguro · Garantia de 7 dias</div>
       </div>
     </div>
@@ -1255,7 +1316,7 @@ function onHeroPlayerStateChange(e){
 <div id="cupom-tooltip" style="display:none;position:fixed;z-index:10000;">
   <button type="button" onclick="document.getElementById('cupom-tooltip').style.display='none'" aria-label="Fechar cupom" style="position:absolute;top:2px;right:2px;z-index:2;width:24px;height:24px;background:none;border:none;cursor:pointer;font-size:14px;color:rgba(255,255,255,.45);line-height:1;display:flex;align-items:center;justify-content:center;">×</button>
   <div class="cupom-box" role="button" tabindex="0" aria-label="Copiar cupom GANHEI10, 10% off no carrinho" style="cursor:pointer;" onclick="copiarCupom(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copiarCupom(event);}">
-    <div class="cupom-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Cupom Black Friday</div>
+    <div class="cupom-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Cupom de Natal</div>
     <div class="cupom-code-box">
       <div class="cupom-code" id="cupom-code-text">GANHEI10</div>
       <div class="cupom-sub" id="cupom-sub-text">Toque para copiar · 10% OFF no carrinho</div>
@@ -1271,7 +1332,13 @@ function onHeroPlayerStateChange(e){
     if(shown)return;
     var h=document.documentElement;
     var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
-    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';}
+    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';
+      var _t, _sai = function(){ tip.style.transition='opacity .5s ease'; tip.style.opacity='0'; setTimeout(function(){ tip.style.display='none'; },520); };
+      var _arma = function(ms){ clearTimeout(_t); _t = setTimeout(_sai, ms); };
+      tip.addEventListener('mouseenter', function(){ clearTimeout(_t); });
+      tip.addEventListener('mouseleave', function(){ _arma(4000); });
+      tip.addEventListener('touchstart', function(){ _arma(6000); }, {passive:true});
+      _arma(10000);}
   },{passive:true});
 })();
 function copiarCupom(e){
@@ -1389,10 +1456,34 @@ function copiarCupom(e){
 (function(){
   try{
     if(!('IntersectionObserver' in window)) return;
-    var alvos=document.querySelectorAll('.btn-rose,.price-parc-destaque');
+    var alvos=document.querySelectorAll('.btn-rose,.price-parc-destaque,.price-card');
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-pausa',!e.isIntersecting); }); },{rootMargin:'80px'});
     for(var i=0;i<alvos.length;i++) io.observe(alvos[i]);
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var mq=window.matchMedia('(max-width:720px)');
+  document.querySelectorAll('a[href="#versoes"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var el=document.getElementById('versao-curso'); if(!mq.matches||!el) return;
+      e.preventDefault();
+      var alvo=function(){
+        var btn=el.querySelector('.btn-rose'),titulo=el.querySelector('.price-badge');
+        var y=el.getBoundingClientRect().top+window.pageYOffset;
+        if(btn&&titulo){
+          var minimo=btn.getBoundingClientRect().bottom+window.pageYOffset+16-window.innerHeight;
+          if(minimo>y) y=minimo;
+          var maximo=titulo.getBoundingClientRect().top+window.pageYOffset-36;
+          if(y>maximo) y=maximo;
+        }
+        return Math.max(0,y);
+      };
+      window.scrollTo({top:alvo(),behavior:'smooth'});
+      [1100,2200].forEach(function(ms){setTimeout(function(){var d=Math.abs(window.pageYOffset-alvo());if(d>6&&d<160)window.scrollTo({top:alvo(),behavior:'smooth'});},ms);});
+    });
+  });
 })();
 </script>
 </body>
