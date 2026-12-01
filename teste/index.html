@@ -1717,6 +1717,19 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 .pc .pc-was{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;}
 .pc .pc-now{display:block;width:max-content;margin:4px auto 0;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:#6b6b66;}
 .pc .pc-urgency-note{display:flex;justify-content:center;text-align:center;}
+/* Computador: cards iguais, com foto, título, preço e botão alinhados entre os três */
+@media(min-width:721px){
+  .precos{align-items:stretch;}
+  .pc{display:flex;flex-direction:column;}
+  .pc .pc-img{aspect-ratio:756/616;flex:none;}
+  .pc .pc-img img{width:100%;height:100%;object-fit:cover;}
+  .pc .pc-body{flex:1;display:flex;flex-direction:column;}
+  .pc .pc-type{min-height:2.4em;display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+  .pc .pc-now{background:var(--bg-alt,#EFEAE0);border-radius:999px;padding:5px 14px;margin:8px auto 18px;font-size:13px;color:#3d3d3a;}
+  .pc .pc-feats{flex:1;margin-bottom:20px;}
+  .pc .pc-btn{margin-top:auto;}
+  .pc .pc-urgency-note{min-height:20px;}
+}
 @media(max-width:720px){
   .precos{gap:16px;margin-left:12px;margin-right:12px;grid-template-columns:minmax(0,1fr);}
   .pc:nth-child(1)::before,.pc:nth-child(2)::before{left:-24px;}.pc:nth-child(3)::after{right:-24px;}
