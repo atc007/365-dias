@@ -2610,6 +2610,18 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   .t-author{padding-top:12px;gap:10px}
 }
 </style>
+<style id="dep-div-marca">
+.curva-div{position:relative;z-index:3;height:34px;margin-top:-33px;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.curva-div.c-escura{background:#1C1C1A}.curva-div.c-cinza{background:#F5F5F5}.curva-div.c-bege{background:#EAE1D2}
+@media(max-width:640px){.curva-div{height:24px;margin-top:-23px}}
+.diferencial{border-top:0}
+.marca{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C25 1 45 11 70 6 S115 2 135 7 S180 10 198 4' fill='none' stroke='%23C9A96E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom/100% .3em;padding-bottom:.14em}
+@media(prefers-reduced-motion:no-preference){
+  html.js-marca .marca{background-size:0 .3em;transition:background-size .9s .2s ease}
+  html.js-marca .marca.in{background-size:100% .3em}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -2742,6 +2754,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 
 <!-- AGITAÇÃO DA DOR -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="agitacao">
   <div class="inner">
     <div class="agit-eyebrow">Uma pergunta, antes de tudo</div>
@@ -2764,7 +2777,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         <div class="agit-text">Sua cabeça nunca para. <strong>Pensamentos, tarefas, preocupações.</strong> A sensação de que tem sempre algo pendente, mesmo quando você está tentando descansar.</div>
       </div>
     </div>
-    <p class="agit-virada">Nada disso muda numa tacada só. Muda numa página por dia.</p>
+    <p class="agit-virada">Nada disso muda numa tacada só. <span class="marca">Muda numa página por dia.</span></p>
     <div style="margin-top:32px;">
       <a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Quero começar meu Dia 1</a>
     </div>
@@ -2837,10 +2850,11 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </section>
 <!-- DIFERENCIAL -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="diferencial">
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Por que este livro é diferente</div>
-    <h2 class="sec-h2" style="text-align:center;max-width:560px;margin:10px auto 0;">Mais parece um ritual do que um livro.</h2>
+    <h2 class="sec-h2" style="text-align:center;max-width:560px;margin:10px auto 0;">Mais parece <span class="marca">um ritual</span> do que um livro.</h2>
     <div class="dif-grid">
       <div class="dif-card">
         <div class="dif-title"><span class="dif-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.6C10.5 5.2 8.6 4.6 5 4.6v12.6c3.6 0 5.5.6 7 2 1.5-1.4 3.4-2 7-2V4.6c-3.6 0-5.5.6-7 2Z"/><path d="M12 6.6v13.6"/></svg></span>Uma página por dia</div>
@@ -2894,7 +2908,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       </div>
       <div class="sec-autor-texto">
         <div class="sec-eyebrow">Sobre o autor</div>
-        <h2 class="sec-h2">Eu mudei aos poucos. Uma escolha por dia.</h2>
+        <h2 class="sec-h2">Eu mudei aos poucos. <span class="marca">Uma escolha por dia.</span></h2>
         <!-- Foto mobile — entre H2 e parágrafo -->
         <div class="img-box sec-autor-img-mobile">
           <img src="https://static.wixstatic.com/media/940f31_49f56ef051ba45f3b106dce993ef899d~mv2.webp/v1/fill/w_440,h_636,al_c,q_90,enc_auto,quality_auto/alexandre.webp"
@@ -2915,11 +2929,12 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- DEPOIMENTOS -->
+<div class="curva-div c-cinza" aria-hidden="true"></div>
 <section class="testimonials" style="background:#F5F5F5;">
   <div class="inner">
     <div class="t-header">
       <span class="t-eyebrow-dep">O que dizem os leitores</span>
-      <h2 class="t-headline">Um ano inteiro de leveza. <em>Dia após dia.</em></h2>
+      <h2 class="t-headline">Um ano inteiro de leveza. <em class="marca">Dia após dia.</em></h2>
       <p class="t-sub-dep">Leitores que mudaram a rotina com uma página por dia.</p>
     </div>
     <div class="t-counter">
@@ -2999,6 +3014,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- BÔNUS -->
+<div class="curva-div c-bege" aria-hidden="true"></div>
 <section class="sec alt" id="bonus">
   <div class="inner">
     <div class="grid2">
@@ -3151,6 +3167,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- GARANTIA -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="sec dark" style="content-visibility:auto;contain-intrinsic-size:0 300px;">
   <div class="inner">
     <div class="gar-grid">
@@ -3222,6 +3239,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </main>
 
 <!-- RODAPÉ -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <footer class="footer">
   <div class="inner">
     <div class="footer-grid">
@@ -4054,6 +4072,17 @@ function copiarCupom(e){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-pausa',!e.isIntersecting); }); },{rootMargin:'80px'});
     for(var i=0;i<alvos.length;i++) io.observe(alvos[i]);
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  d.documentElement.classList.add('js-marca');
+  d.querySelectorAll('.marca').forEach(function(el){
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.6});
+    o.observe(el);
+  });
 })();
 </script>
 </body>
