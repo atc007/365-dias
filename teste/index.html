@@ -3265,6 +3265,13 @@ document.querySelectorAll('.faq-item').forEach(function(item,i){
       shown = true;
       tip.style.display = 'block';
       tip.style.animation = 'tooltip-in .45s cubic-bezier(.16,1,.3,1) both';
+      /* some sozinho depois de 10 s (para se o dedo ou o mouse estiver em cima) */
+      var _t, _sai = function(){ tip.style.transition='opacity .5s ease'; tip.style.opacity='0'; setTimeout(function(){ tip.style.display='none'; },520); };
+      var _arma = function(ms){ clearTimeout(_t); _t = setTimeout(_sai, ms); };
+      tip.addEventListener('mouseenter', function(){ clearTimeout(_t); });
+      tip.addEventListener('mouseleave', function(){ _arma(4000); });
+      tip.addEventListener('touchstart', function(){ _arma(6000); }, {passive:true});
+      _arma(10000);
     }
   }, {passive:true});
 })();
