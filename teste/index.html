@@ -1719,9 +1719,9 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
   .pc .dest-badge{padding:8px 14px;font-size:12px;}
   .pc .pc-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:10px;align-items:center;padding:16px 12px 14px;min-width:0;text-align:center;}
   .pc .pc-type{grid-column:1/-1;margin:0 0 10px;font-size:16px;text-align:center;}
-  .pc .pc-was{grid-column:1;grid-row:2;margin:0;justify-self:end;align-self:center;width:max-content;font-size:12.5px;}
-  .pc .pc-parc-destaque{grid-column:2;grid-row:2;margin:0;font-size:clamp(17px,calc((100vw - 190px)/7.6),26px);text-align:left;white-space:nowrap;align-self:center;}
-  .pc .pc-now{grid-column:2;grid-row:3;margin:2px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:500;white-space:nowrap;width:max-content;justify-self:center;color:var(--ink-soft,#6b6b66);}
+  .pc .pc-was{grid-column:1/-1;grid-row:2;margin:0 0 1px;justify-self:center;width:max-content;font-size:13px;}
+  .pc .pc-parc-destaque{grid-column:1/-1;grid-row:3;margin:0;font-size:clamp(22px,6.8vw,28px);text-align:center;white-space:nowrap;}
+  .pc .pc-now{grid-column:1/-1;grid-row:4;margin:3px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:500;white-space:nowrap;width:max-content;justify-self:center;color:var(--ink-soft,#6b6b66);}
   .pc .pc-feats{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0;padding:0;border:0;}
   .pc .pc-feats li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.25;padding:7px 8px;border:0;border-radius:12px;background:var(--bg-alt);text-align:center;}
   .pc .pc-feats li:last-child:nth-child(odd),.pc .pc-feats li:nth-child(odd):has(+ li.no){grid-column:1/-1;}
@@ -1732,17 +1732,20 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 }
 @media(max-width:350px){
   .pc .pc-body{column-gap:8px;}
-  .pc .pc-was{grid-column:1/-1;justify-self:center;margin-bottom:4px;}
-  .pc .pc-parc-destaque{grid-column:1/-1;grid-row:3;font-size:24px;text-align:center;}
-  .pc .pc-now{grid-column:1/-1;grid-row:4;}
+  .pc .pc-parc-destaque{font-size:24px;}
   .pc .pc-feats li{font-size:11.5px;padding:6px 6px;}
 }
+/* Só o preço é riscado ("De R$ 147,00 por:"): o risco fica no span, não na frase toda */
+.pc .pc-was::after{content:none!important;display:none!important}
+.pc .pc-was{color:#6b6b66}
+.pc .pc-risco{position:relative;display:inline-block;color:#C0392B}
+.pc .pc-risco::after{content:'';position:absolute;left:0;top:52%;width:100%;height:2px;background:#C0392B}
 /* Risco do "De R$": fica um tempo sem risco para dar para ler o valor antigo, depois risca, segura e solta */
 @media(prefers-reduced-motion:no-preference){
   @keyframes risco-ciclo{0%,30%{clip-path:inset(0 100% 0 0)}44%,80%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 0 100%)}}
-  .pc .pc-was::after{animation:risco-ciclo 5.5s ease-in-out infinite!important;height:2px}
-  .pc:nth-child(2) .pc-was::after{animation-delay:.5s!important}
-  .pc:nth-child(3) .pc-was::after{animation-delay:1s!important}
+  .pc .pc-risco::after{animation:risco-ciclo 5.5s ease-in-out infinite;}
+  .pc:nth-child(2) .pc-risco::after{animation-delay:.5s}
+  .pc:nth-child(3) .pc-risco::after{animation-delay:1s}
   /* Botões de compra: anel suave que pulsa e um brilho que passa de tempos em tempos */
   @keyframes cta-anel{0%{box-shadow:0 0 0 0 rgba(176,138,62,.55)}60%,100%{box-shadow:0 0 0 11px rgba(176,138,62,0)}}
   @keyframes cta-anel-combo{0%{box-shadow:0 0 0 0 rgba(28,28,26,.4)}60%,100%{box-shadow:0 0 0 11px rgba(28,28,26,0)}}
@@ -2244,7 +2247,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         </div>
         <div class="pc-body">
           <div class="pc-type">Livro Digital</div>
-          <div class="pc-was">De R$ 97,00</div>
+          <div class="pc-was">De <span class="pc-risco">R$ 97,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 7,96</div>
           <div class="pc-now">ou R$ 77 à vista</div>
           <ul class="pc-feats">
@@ -2267,7 +2270,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         </div>
         <div class="pc-body">
           <div class="pc-type">Livro Físico + Frete Grátis</div>
-          <div class="pc-was">De R$ 147,00</div>
+          <div class="pc-was">De <span class="pc-risco">R$ 147,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 11,07</div>
           <div class="pc-now">ou R$ 107 à vista</div>
           <ul class="pc-feats">
@@ -2289,7 +2292,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         </div>
         <div class="pc-body">
           <div class="pc-type">Combo: Digital + Físico + Frete Grátis</div>
-          <div class="pc-was">De R$ 244,00</div>
+          <div class="pc-was">De <span class="pc-risco">R$ 244,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 15,20</div>
           <div class="pc-now">ou R$ 147 à vista</div>
           <ul class="pc-feats">
