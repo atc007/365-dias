@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="black-friday">
+<html lang="pt-BR" data-tema="natal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1106,6 +1106,133 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   .t-author{padding-top:12px;gap:10px}
 }
 </style>
+<style id="cards-compactos">
+/* Celular: a foto continua grande no topo e o corpo do card é centralizado.
+   Preço e "à vista" na mesma linha, itens como pílulas, espaços menores. Computador não muda. */
+.pc .pc-img-link{display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+/* Computador e celular: título, preço e aviso do botão centralizados */
+.pc .pc-sub{text-align:center;margin-left:auto;margin-right:auto;}
+@media(min-width:721px){
+  .pc .pc-sub{font-size:13px;line-height:1.35;min-height:2.7em;margin:0 0 8px;}
+}
+.pc .frete-ic{font-weight:inherit;white-space:nowrap;}
+.pc .frete-ic svg{width:.95em;height:.95em;vertical-align:-.12em;margin-right:0;color:var(--gold-text,#6D4F9E);}
+.pc .pc-type,.pc .pc-was,.pc .pc-parc-destaque{text-align:center;}
+.pc .pc-was{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;}
+.pc .pc-now{display:block;width:max-content;margin:4px auto 0;padding:0;background:none;border:0;font-size:13px;font-weight:500;color:#6b6b66;}
+.pc .pc-urgency-note{display:flex;justify-content:center;text-align:center;}
+/* Computador: cards iguais, com foto, título, preço e botão alinhados entre os três */
+@media(min-width:721px){
+  .precos{align-items:stretch;}
+  .pc{display:flex;flex-direction:column;}
+  .pc .pc-img{aspect-ratio:756/616;flex:none;}
+  .pc .pc-img img{width:100%;height:100%;object-fit:cover;}
+  .pc .pc-body{flex:1;display:flex;flex-direction:column;}
+  .pc .pc-type{min-height:2.4em;display:flex;align-items:center;justify-content:center;margin-bottom:6px;}
+  .pc .pc-now{background:var(--bg-alt,#EFEAE0);border-radius:999px;padding:5px 14px;margin:8px auto 18px;font-size:13px;color:#3d3d3a;}
+  .pc .pc-feats{flex:1;margin-bottom:20px;}
+  .pc .pc-btn{margin-top:auto;}
+  .pc .pc-urgency-note{min-height:20px;}
+}
+@media(max-width:720px){
+  #versoes .precos{gap:16px;margin-left:14px;margin-right:14px;grid-template-columns:minmax(0,1fr);}
+  .pc{min-width:0;}
+  .pc .dest-badge{padding:8px 14px;font-size:12px;}
+  .pc .pc-body{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:10px;align-items:center;padding:11px 12px 11px;min-width:0;text-align:center;}
+  .pc .pc-sub{grid-column:1/-1;font-size:12.5px;line-height:1.3;margin:0 0 7px;}
+  .pc .pc-type{grid-column:1/-1;margin:0 0 4px;font-size:16px;line-height:1.15;text-align:center;}
+  .pc .pc-was{grid-column:1/-1;margin:0 0 1px;justify-self:center;width:max-content;font-size:13px;}
+  .pc .pc-parc-destaque{grid-column:1/-1;margin:0;font-size:clamp(22px,6.8vw,28px);text-align:center;white-space:nowrap;}
+  .pc .pc-now{grid-column:1/-1;margin:3px 0 0;padding:0;background:none;border:0;font-size:12px;font-weight:500;white-space:nowrap;width:max-content;justify-self:center;color:var(--ink-soft,#6b6b66);}
+  .pc .pc-feats{grid-column:1/-1;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:9px 0;padding:0;border:0;}
+  .pc .pc-feats li{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;line-height:1.22;padding:6px 8px;border:0;border-radius:12px;background:var(--bg-alt);text-align:center;}
+  .pc .pc-feats li:last-child:nth-child(odd),.pc .pc-feats li:nth-child(odd):has(+ li.no){grid-column:1/-1;}
+  .pc .pc-feats li::before{font-size:11px;}
+  .pc .pc-feats li.no,.pc .pc-feats li.so-desktop{display:none;}
+  .pc .pc-btn{grid-column:1/-1;margin:0;padding:13px;}
+  .pc .pc-urgency-note{grid-column:1/-1;justify-content:center;margin:6px 0 0;text-align:center;}
+}
+@media(max-width:350px){
+  .pc .pc-body{column-gap:8px;}
+  .pc .pc-parc-destaque{font-size:24px;}
+  .pc .pc-feats li{font-size:11.5px;padding:6px 6px;}
+}
+/* Só o preço é riscado ("De R$ 147,00 por:"): o risco fica no span, não na frase toda */
+.pc .pc-was::after{content:none!important;display:none!important}
+.pc .pc-was{color:#6b6b66}
+.pc .pc-risco{position:relative;display:inline-block;color:#C0392B}
+.pc .pc-risco::after{content:'';position:absolute;left:0;top:52%;width:100%;height:2px;background:#C0392B}
+/* Menos efeitos ao mesmo tempo: o brilho antigo do preço e do botão da barra fixa saem (a rolagem fica mais leve) */
+.pc .pc-parc-destaque{animation:none!important;background-position:0 0!important;will-change:auto!important;}
+.sbb-btn{animation:none!important;}
+/* Risco do "De R$": fica um tempo sem risco para dar para ler o valor antigo, depois risca, segura e solta */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes risco-ciclo{0%,30%{clip-path:inset(0 100% 0 0)}44%,80%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 0 100%)}}
+  .pc .pc-risco::after{animation:risco-ciclo 5.5s ease-in-out infinite;}
+  .pc:nth-child(2) .pc-risco::after{animation-delay:.5s}
+  .pc:nth-child(3) .pc-risco::after{animation-delay:1s}
+  /* Botões de compra: anel suave que pulsa e um brilho que passa de tempos em tempos */
+  @keyframes cta-anel{0%{box-shadow:0 0 0 0 rgba(143,110,190,.55)}60%,100%{box-shadow:0 0 0 11px rgba(143,110,190,0)}}
+  @keyframes cta-anel-combo{0%{box-shadow:0 0 0 0 rgba(28,28,26,.4)}60%,100%{box-shadow:0 0 0 11px rgba(28,28,26,0)}}
+  @keyframes cta-brilho{0%,55%{transform:translateX(-130%) skewX(-18deg)}100%{transform:translateX(560%) skewX(-18deg)}}
+  .pc a.pc-btn{position:relative;overflow:hidden;animation:cta-anel 2.4s ease-out infinite!important;}
+  .pc a.pc-btn.gold{animation:cta-anel-combo 2.4s ease-out infinite!important;}
+  .pc a.pc-btn.pc-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-130%) skewX(-18deg);will-change:transform;pointer-events:none;animation:cta-brilho 4.2s ease-in-out infinite!important;}
+  .pc:nth-child(2) a.pc-btn::after{animation-delay:.6s!important}
+  .pc:nth-child(3) a.pc-btn::after{animation-delay:1.2s!important}
+  .pc a.pc-btn:hover,.pc.cards-fora a.pc-btn,.pc.cards-fora a.pc-btn::after,.pc.cards-fora .pc-risco::after{animation-play-state:paused!important}
+}
+</style>
+<style id="tema-natal">
+/* ══ TEMA NATAL: barra vermelha com pisca-pisca e flocos, cupom e faixa de oferta combinando ══ */
+html[data-tema="natal"]{
+  --tema-fundo:#A31D28;--tema-fundo-vidro:rgba(143,22,33,.95);--tema-destaque:#F6E3B4;--tema-borda:rgba(246,227,180,.55);
+  --tema-cupom-fundo:linear-gradient(160deg,#B3202B 0%,#7E1019 100%);--tema-cupom-bico:#8F1621;--tema-cupom-sub:#F6E3B4;
+}
+html[data-tema="natal"] .urgency-bar{background:linear-gradient(180deg,#B3202B 0%,#921824 100%);border-bottom:1px solid var(--tema-borda);position:sticky;}
+html[data-tema="natal"] .urgency-bar.scrolled{background:linear-gradient(180deg,rgba(179,32,43,.96),rgba(146,24,36,.96));}
+html[data-tema="natal"] .urgency-bar::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 14px 50%/17px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 14px) 50%/17px;opacity:.85;}
+html[data-tema="natal"] .urgency-bar::after{content:"";position:absolute;left:0;right:0;bottom:-19px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/96px 26px;}
+html[data-tema="natal"] .urgency-badge{text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#7E1019;}
+html[data-tema="natal"] .urgency-text{color:#FBEFD6;}
+html[data-tema="natal"] .urg-cupom-sub{color:#7E1019;}
+html[data-tema="natal"] .urg-cupom:hover{background:rgba(246,227,180,.14);}
+html[data-tema="natal"] .urgency-inner{position:relative;z-index:1;}
+@media(max-width:720px){
+  html[data-tema="natal"] .urgency-bar,html[data-tema="natal"] .urgency-bar.scrolled{position:relative;background:linear-gradient(180deg,#B3202B 0%,#921824 100%);padding-left:34px;padding-right:34px;}
+  html[data-tema="natal"] .urgency-bar::before{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat 8px 50%/15px,url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23F6E3B4%22 stroke-width=%221.5%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7%22/%3E%3Cpath d=%22M9.5 4l2.5 2.2L14.5 4M9.5 20l2.5-2.2 2.5 2.2M4.2 10.6l3.3.5-.9-3.2M19.8 13.4l-3.3-.5.9 3.2M4.2 13.4l3.3-.5-.9 3.2M19.8 10.6l-3.3.5.9-3.2%22/%3E%3C/svg%3E") no-repeat calc(100% - 8px) 50%/15px;}
+  html[data-tema="natal"] .urgency-bar::after{bottom:-17px;height:22px;background-size:80px 22px;}
+}
+/* faixa da oferta com o contador */
+html[data-tema="natal"] .urgency-section{background:radial-gradient(circle at 18% 22%,rgba(246,227,180,.10) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 70%,rgba(246,227,180,.08) 0 1.5px,transparent 2.5px) 0 0/34px 34px,linear-gradient(180deg,#A31D28,#7E1019);border-top:1px solid var(--tema-borda);}
+html[data-tema="natal"] .urg-digit{border-color:rgba(246,227,180,.5);}
+html[data-tema="natal"] .urg-sep{color:var(--tema-destaque);}
+/* balão do cupom */
+html[data-tema="natal"] .cupom-box{border-color:rgba(246,227,180,.75);box-shadow:0 16px 40px rgba(90,8,16,.45);overflow:hidden;}
+html[data-tema="natal"] .cupom-box::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2296%22 height=%2226%22 viewBox=%220 0 96 26%22%3E%0A%3Cpath d=%22M0 3 Q24 15 48 3 T96 3%22 fill=%22none%22 stroke=%22%232F6B45%22 stroke-width=%221.6%22/%3E%0A%3Cg%3E%3Crect x=%229.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2212%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2221.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2224%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2233.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2236%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%0A%3Crect x=%2257.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2260%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%23FFF6E0%22/%3E%0A%3Crect x=%2269.8%22 y=%227.8%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2272%22 cy=%2214.2%22 rx=%223%22 ry=%224%22 fill=%22%23F6D77A%22/%3E%0A%3Crect x=%2281.8%22 y=%226.2%22 width=%224.4%22 height=%223%22 rx=%221%22 fill=%22%233B2A1A%22/%3E%3Cellipse cx=%2284%22 cy=%2212.6%22 rx=%223%22 ry=%224%22 fill=%22%238FD19A%22/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0/72px 20px;opacity:.95;}
+html[data-tema="natal"] .cupom-box .cupom-label{margin-top:10px;display:flex;justify-content:center;align-items:center;width:100%;padding-right:0;text-align:center;white-space:nowrap;}
+html[data-tema="natal"] .cupom-code-box{background:rgba(255,255,255,.1);border-color:#F6E3B4;}
+html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes pisca{0%,100%{opacity:1}50%{opacity:.72}}
+  html[data-tema="natal"] .cupom-box::before{animation:pisca 2.6s ease-in-out infinite;}
+}
+</style>
+<style id="badges-links">
+.hero-badge.badge-link{text-decoration:none;cursor:pointer;color:var(--ink);transition:border-color .2s,background .2s;}
+.hero-badge.badge-link:hover{border-color:var(--gold-text,#6D4F9E);background:rgba(143,110,190,.08);}
+.hero-badge.badge-link:focus-visible{outline:2px solid var(--gold-text,#6D4F9E);outline-offset:2px;}
+#conteudo,#por-dentro,#bonus{scroll-margin-top:12px;}
+/* depoimentos compactos no celular */
+@media(max-width:720px){
+  .t-grid{gap:8px}
+  .t-card{padding:16px 16px 14px}
+  .t-quote-mark{display:none}
+  .t-stars{font-size:13px;margin-bottom:8px}
+  .t-text,.t-card.featured .t-text{font-size:15px;line-height:1.55;margin-bottom:12px}
+  .t-author{padding-top:12px;gap:10px}
+}
+</style>
 </head>
 <body>
 
@@ -1131,7 +1258,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <!-- URGÊNCIA BAR -->
 <div class="urgency-bar" id="urgency-bar" role="button" tabindex="0" aria-label="Cupom GANHEI10. Toque para copiar">
   <div class="urgency-inner">
-    <span class="urgency-badge"><span class="u-d">⏳ Oferta especial </span><span class="u-m">Especial </span><span class="tema-nome">Black Friday</span><span class="u-m" id="urg-cupom-m"> - cupom: GANHEI10</span></span>
+    <span class="urgency-badge"><span class="u-d">⏳ Oferta especial </span><span class="u-m">Especial </span><span class="tema-nome">Natal</span><span class="u-m" id="urg-cupom-m"> - cupom: GANHEI10</span></span>
     <span class="urgency-text"><span class="u-d"><strong>Bônus digitais inclusos</strong>, frete grátis e garantia de 7 dias</span><span class="u-m"><strong>Bônus digitais</strong> e frete grátis</span></span>
     <span class="urg-cupom" id="urg-cupom-d" title="Clique para copiar o cupom"><span class="urg-cupom-rot">Cupom</span><strong class="urg-cupom-cod">GANHEI10</strong><span class="urg-cupom-sub" id="urg-cupom-d-sub">copiar</span></span>
   </div>
@@ -1146,10 +1273,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           alt="Livro Viajante Minimalista: guia prático de viagens de Alexandre Chahoud"
           width="684" height="449" loading="eager" fetchpriority="high" decoding="sync">
         <div class="hero-badges" style="margin-top:16px;justify-content:center;">
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 12.5 3.5 10.2l1.2-1.7 3.2.5 2.4-2.4L4.7 4.3 6.4 2.6l8.1 1.9 2.6-2.6a2.2 2.2 0 0 1 3.1 3.1l-2.6 2.6 1.9 8.1-1.7 1.7-2.3-5.6-2.4 2.4.5 3.2-1.7 1.2-2.3-6.8Z"/></svg> Nacional e Internacional</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Organização financeira</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</div>
-          <div class="hero-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</div>
+          <a class="hero-badge badge-link" href="#conteudo" onclick="document.getElementById('conteudo').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 12.5 3.5 10.2l1.2-1.7 3.2.5 2.4-2.4L4.7 4.3 6.4 2.6l8.1 1.9 2.6-2.6a2.2 2.2 0 0 1 3.1 3.1l-2.6 2.6 1.9 8.1-1.7 1.7-2.3-5.6-2.4 2.4.5 3.2-1.7 1.2-2.3-6.8Z"/></svg> Nacional e Internacional</a>
+          <a class="hero-badge badge-link" href="#por-dentro" onclick="document.getElementById('por-dentro').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Organização financeira</a>
+          <a class="hero-badge badge-link" href="#versao-fisica" onclick="document.getElementById('versao-fisica').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</a>
+          <a class="hero-badge badge-link" href="#bonus" onclick="document.getElementById('bonus').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Bônus inclusos</a>
         </div>
       </div>
       <div>
@@ -1277,7 +1404,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- CAPÍTULOS -->
-<section class="sec" style="background:#B8D8E8;">
+<section id="conteudo" class="sec" style="background:#B8D8E8;">
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">O que você vai aprender</div>
     <h2 class="sec-h2 anim-up d1">Capítulos que você vai <em>encontrar no livro</em></h2>
@@ -1375,7 +1502,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- CARROSSEL -->
-<section class="sec cream">
+<section id="por-dentro" class="sec cream">
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">Veja o livro por dentro</div>
     <h2 class="sec-h2 anim-up d1">Conteúdo prático para <em>cada etapa da sua viagem</em></h2>
@@ -1452,7 +1579,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 
 <!-- BÔNUS -->
-<section class="sec" style="background:#FAFAF8;">
+<section id="bonus" class="sec" style="background:#FAFAF8;">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>
@@ -1555,7 +1682,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <!-- URGÊNCIA PREÇOS -->
 <div class="urgency-section">
   <div class="inner">
-    <div class="urg-label">Oferta Black Friday com bônus inclusos</div>
+    <div class="urg-label">Oferta de Natal com bônus inclusos</div>
     <h3 class="urg-h3">Garanta o seu com frete grátis e todos os bônus.</h3>
     <p class="urg-p">Esta condição inclui bônus digitais exclusivos liberados para quem comprar enquanto esta página estiver ativa.</p>
     <div class="urg-timer">
@@ -1578,12 +1705,12 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="pc" id="versao-digital">
         <div class="dest-tag muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Mais acessível</div>
         <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/940f31_1bc9368190324eb5a45aad359f4e013f~mv2.jpg/v1/crop/x_83,y_0,w_368,h_380/fill/w_359,h_371,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/digital.jpg"
-            alt="Viajante Minimalista: Digital" width="359" height="371" loading="lazy" decoding="async">
+          <a class="pc-img-link" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_1bc9368190324eb5a45aad359f4e013f~mv2.jpg/v1/crop/x_83,y_0,w_368,h_380/fill/w_359,h_371,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/digital.jpg"
+            alt="Viajante Minimalista: Digital" width="359" height="371" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
           <div class="pc-type">Livro Digital</div>
-          <div class="pc-was">De R$ 97,00</div>
+          <div class="pc-was">De <span class="pc-risco">R$ 97,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 7,96</div>
           <div class="pc-now">ou R$ 77 à vista</div>
           <ul class="pc-feats">
@@ -1593,50 +1720,47 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             <li>Bônus digitais inclusos</li>
             <li>Acesso vitalício</li>
           </ul>
-          <a class="pc-btn dark" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10" target="_blank" rel="noopener">Quero o Digital + Bônus</a>
+          <a class="pc-btn dark" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10">Quero o Digital + Bônus</a>
         </div>
       </div>
       <div class="pc" id="versao-fisica">
         <div class="dest-tag muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Ideal para presentear</div>
         <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/940f31_96f971cdf36b40769a057e88a48c3169~mv2.jpg/v1/crop/x_0,y_8,w_491,h_351/fill/w_477,h_341,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fisico.jpg"
-            alt="Viajante Minimalista: Físico" width="477" height="341" loading="lazy" decoding="async">
+          <a class="pc-img-link" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_96f971cdf36b40769a057e88a48c3169~mv2.jpg/v1/crop/x_0,y_8,w_491,h_351/fill/w_477,h_341,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fisico.jpg"
+            alt="Viajante Minimalista: Físico" width="477" height="341" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
-          <div class="pc-type">Livro Físico + Frete Grátis</div>
-          <div class="frete-tag" style="background:#EAF3DE;color:#27500A;font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;margin-bottom:8px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis para todo o Brasil</div>
-          <div class="pc-was">De R$ 147,00</div>
+          <div class="pc-type"><span>Livro Físico + <b class="frete-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg> Frete Grátis</b></span></div>
+          <div class="pc-was">De <span class="pc-risco">R$ 147,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 11,07</div>
           <div class="pc-now">ou R$ 107 à vista</div>
           <ul class="pc-feats">
-            <li>Frete grátis para todo o Brasil</li>
             <li>Embalado com carinho</li>
             <li>Enviado pelos Correios</li>
             <li>Bônus digitais inclusos</li>
             <li>Acesso vitalício</li>
           </ul>
-          <a class="pc-btn dark" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10" target="_blank" rel="noopener">Quero o Físico + Bônus</a>
+          <a class="pc-btn dark" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10">Quero o Físico + Bônus</a>
         </div>
       </div>
       <div class="pc dest" id="versao-combo">
         <div class="dest-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s4.5 3.8 4.5 8.2a4.5 4.5 0 0 1-9 0c0-1.5.7-2.8 1.5-3.7 0 1.3.8 2.2 1.6 2.2 1 0 1.6-.9 1.4-2.4C11.7 5.6 12 3 12 3Z"/><path d="M12 21a5.6 5.6 0 0 0 5.6-5.6"/></svg> Melhor custo-benefício · 40% OFF</div>
         <div class="pc-img">
-          <img src="https://static.wixstatic.com/media/940f31_4f79cb9b99e84a74859bd236fa5cc881~mv2.jpg"
-            alt="Viajante Minimalista: Combo" width="400" height="400" loading="lazy" decoding="async">
+          <a class="pc-img-link" href="https://chk.eduzz.com/1804896?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_4f79cb9b99e84a74859bd236fa5cc881~mv2.jpg"
+            alt="Viajante Minimalista: Combo" width="400" height="400" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
-          <div class="pc-type">Combo Digital + Físico + Frete Grátis</div>
-          <div class="pc-was">De R$ 244,00</div>
+          <div class="pc-type"><span>Combo Digital + Físico + <b class="frete-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M7.5 5.5l9 5"/></svg> Frete Grátis</b></span></div>
+          <div class="pc-was">De <span class="pc-risco">R$ 244,00</span> por:</div>
           <div class="pc-parc-destaque">12x de R$ 15,20</div>
           <div class="pc-now">ou R$ 147 à vista</div>
           <ul class="pc-feats">
             <li>Digital imediato + físico em sua casa</li>
-            <li>Frete grátis para todo o Brasil</li>
             <li>Embalado com carinho</li>
             <li>Bônus digitais inclusos</li>
             <li>Acesso vitalício</li>
           </ul>
-          <a class="pc-btn gold" href="https://chk.eduzz.com/1804896?pf=1&cupom=GANHEI10" target="_blank" rel="noopener">Quero o Combo + Bônus</a>
+          <a class="pc-btn gold" href="https://chk.eduzz.com/1804896?pf=1&cupom=GANHEI10">Quero o Combo + Bônus</a>
         </div>
       </div>
     </div>
@@ -1735,7 +1859,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <div id="cupom-tooltip" style="display:none;position:fixed;z-index:10000;">
   <button type="button" onclick="document.getElementById('cupom-tooltip').style.display='none'" aria-label="Fechar cupom" style="position:absolute;top:2px;right:2px;z-index:2;width:24px;height:24px;background:none;border:none;cursor:pointer;font-size:14px;color:rgba(255,255,255,.45);line-height:1;display:flex;align-items:center;justify-content:center;">×</button>
   <div class="cupom-box" role="button" tabindex="0" aria-label="Copiar cupom GANHEI10, 10% off no carrinho" style="cursor:pointer;" onclick="copiarCupom(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copiarCupom(event);}">
-    <div class="cupom-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Cupom Black Friday</div>
+    <div class="cupom-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Cupom de Natal</div>
     <div class="cupom-code-box">
       <div class="cupom-code" id="cupom-code-text">GANHEI10</div>
       <div class="cupom-sub" id="cupom-sub-text">Toque para copiar · 10% OFF no carrinho</div>
@@ -1744,7 +1868,34 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </div>
 
 <script>
-function irParaVersoes(e){if(e)e.preventDefault();var el=document.getElementById('versoes');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+function irParaVersoes(e){
+  if(e)e.preventDefault();
+  var isMobile = window.matchMedia('(max-width:720px)').matches;
+  var el = document.getElementById(isMobile ? 'versao-fisica' : 'versoes');
+  if(!el) return;
+  if(isMobile){
+    /* Pouso no celular: topo do card do físico, mas se o botão de compra ficar abaixo da área visível
+       (comum no navegador do Instagram), rola um pouco mais até preço, lista e botão aparecerem juntos.
+       Nunca esconde o título do card. */
+    var alvo = function(){
+      var btn = el.querySelector('.pc-btn'), corpo = el.querySelector('.pc-type');
+      var y = el.getBoundingClientRect().top + window.pageYOffset;
+      if(btn && corpo){
+        var fimBtn = btn.getBoundingClientRect().bottom + window.pageYOffset;
+        var minimo = fimBtn + 16 - window.innerHeight;
+        if(minimo > y) y = minimo;
+        var maximo = corpo.getBoundingClientRect().top + window.pageYOffset - 36;
+        if(y > maximo) y = maximo;
+      }
+      return Math.max(0, y);
+    };
+    window.scrollTo({top: alvo(), behavior: 'smooth'});
+    [1100, 2200].forEach(function(ms){ setTimeout(function(){
+      var d = Math.abs(window.pageYOffset - alvo());
+      if(d > 6 && d < 160) window.scrollTo({top: alvo(), behavior: 'smooth'});
+    }, ms); });
+  } else { el.scrollIntoView({behavior:'smooth',block:'start'}); }
+}
 
 /* ══ PALAVRA GIRANDO NO HERO ══ */
 (function(){
@@ -1926,7 +2077,13 @@ document.addEventListener('DOMContentLoaded',function(){
     if(shown)return;
     var h=document.documentElement;
     var pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
-    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';}
+    if(pct>=80){shown=true;tip.style.display='block';tip.style.animation='tooltip-in .45s cubic-bezier(.16,1,.3,1) both';
+      var _t, _sai = function(){ tip.style.transition='opacity .5s ease'; tip.style.opacity='0'; setTimeout(function(){ tip.style.display='none'; },520); };
+      var _arma = function(ms){ clearTimeout(_t); _t = setTimeout(_sai, ms); };
+      tip.addEventListener('mouseenter', function(){ clearTimeout(_t); });
+      tip.addEventListener('mouseleave', function(){ _arma(4000); });
+      tip.addEventListener('touchstart', function(){ _arma(6000); }, {passive:true});
+      _arma(10000);}
   },{passive:true});
 })();
 function copiarCupom(e){
@@ -2082,6 +2239,14 @@ function copiarCupom(e){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-pausa',!e.isIntersecting); }); },{rootMargin:'80px'});
     for(var i=0;i<alvos.length;i++) io.observe(alvos[i]);
   }catch(e){}
+})();
+</script>
+<script>
+/* pausa as animações dos cards quando eles estão fora da tela (rolagem mais leve) */
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('cards-fora',!e.isIntersecting); }); },{rootMargin:'60px'});
+  document.querySelectorAll('.pc').forEach(function(c){ io.observe(c); });
 })();
 </script>
 </body>
