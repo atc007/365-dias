@@ -517,6 +517,19 @@ fbq('track', 'PageView');
   }
   footer.bottom a{ color:var(--muted); }
 </style>
+<!-- Microsoft Clarity -->
+<script>
+function __iniciarClarity(){
+  (function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "x9zztciwhm");
+}
+window.addEventListener('load',function(){
+  if(window.requestIdleCallback){ requestIdleCallback(__iniciarClarity,{timeout:4000}); } else { setTimeout(__iniciarClarity,2000); }
+});
+</script>
 </head>
 <body>
 
