@@ -1676,10 +1676,6 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 @media(prefers-reduced-motion:no-preference){
   html.js-calma .marca{background-size:0 .3em;transition:background-size .9s .2s ease}
   html.js-calma .marca.in{background-size:100% .3em}
-  /* agitação: o excesso esmaece e fica a frase final */
-  .agitacao.limpa .agit-item{opacity:.42;transform:scale(.985);transition:opacity 1s ease var(--d,0s),transform 1s ease var(--d,0s),border-color .25s,background .25s}
-  .agitacao.limpa .agit-item:nth-child(2){--d:.25s}.agitacao.limpa .agit-item:nth-child(3){--d:.5s}.agitacao.limpa .agit-item:nth-child(4){--d:.75s}
-  .agitacao.limpa .agit-item:hover{opacity:1;transform:translateX(4px);transition-delay:0s}
   /* brilho curto, uma vez */
   @keyframes brilho{to{left:135%}}
   .btn-gold.brilho::after,.pc-btn.gold.brilho::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);pointer-events:none;animation:brilho .9s ease-out 1 forwards}
@@ -3126,11 +3122,6 @@ document.querySelectorAll('.faq-item').forEach(function(item,i){
     var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.6});
     o.observe(el);
   });
-  var ag=d.querySelector('.agitacao'), vi=d.querySelector('.agit-virada');
-  if(ag&&vi) new IntersectionObserver(function(es){ es.forEach(function(e){
-    if(e.isIntersecting) ag.classList.add('limpa');
-    else if(e.boundingClientRect.top>0) ag.classList.remove('limpa');
-  }); },{rootMargin:'0px 0px -20% 0px',threshold:1}).observe(vi);
   d.querySelectorAll('.sec-hero .btn-gold, #versoes .pc-btn.gold').forEach(function(b){
     var o=new IntersectionObserver(function(es){ es.forEach(function(e){
       if(e.isIntersecting){ o.disconnect(); setTimeout(function(){ b.classList.add('brilho'); b.addEventListener('animationend',function(){ b.classList.remove('brilho'); },{once:true}); },500); }

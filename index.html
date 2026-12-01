@@ -1670,6 +1670,21 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
 .footer-sobre{display:block;margin-top:14px;font-size:13px;color:#D8D8D4;text-decoration:underline;text-decoration-color:rgba(201,169,110,.5);text-underline-offset:4px;}
 .footer-sobre:hover{color:var(--gold,#C9A96E);}
 </style>
+<style id="home-calma">
+/* ===== menos movimento, uma coisa de cada vez ===== */
+.btn-gold,.pc-btn.gold,.sbb-btn,.pc-parc-destaque{animation:none!important}
+.dest-badge::after{animation:none!important}
+.pc-was::after,.bonus-valor-right .was::after{animation:none!important;transform:scaleX(1)!important;width:100%!important}
+/* marca-texto à mão */
+.marca{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 7 C25 1 45 11 70 6 S115 2 135 7 S180 10 198 4' fill='none' stroke='%23C9A96E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat left bottom/100% .3em;padding-bottom:.14em}
+@media(prefers-reduced-motion:no-preference){
+  html.js-calma .marca{background-size:0 .3em;transition:background-size .9s .2s ease}
+  html.js-calma .marca.in{background-size:100% .3em}
+  /* brilho curto, uma vez */
+  @keyframes brilho{to{left:135%}}
+  .btn-gold.brilho::after,.pc-btn.gold.brilho::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);pointer-events:none;animation:brilho .9s ease-out 1 forwards}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -1759,7 +1774,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="oq-grid">
       <div class="oq-copy">
         <div class="sec-eyebrow">O que tem dentro</div>
-        <h2 class="sec-h2">O livro Seja Minimalista: checklists, exercícios e nada de teoria chata.</h2>
+        <h2 class="sec-h2">O livro Seja Minimalista: checklists, exercícios e <span class="marca">nada de teoria chata.</span></h2>
         <p class="sec-p">São mais de 150 páginas em 10 áreas da vida, da casa e do armário ao celular, ao dinheiro e ao trabalho. Cada área tem exercício e checklist.</p>
         <div class="pullquote">“Destralhar aos poucos, sem culpa, no seu ritmo.”</div>
         <div style="margin-top:24px;">
@@ -1795,7 +1810,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="agit-item"><span class="agit-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><div class="agit-text">Você passa horas no celular sem perceber. <strong>Sua atenção parece pertencer a todo mundo, menos a você.</strong></div></div>
       <div class="agit-item"><span class="agit-icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15.5A4.5 4.5 0 0 1 8.6 6.6a4 4 0 0 1 7.2-.4 4 4 0 0 1 .7 7.9"/><path d="M8 15.5h8.5"/><circle cx="7" cy="19" r="1.3"/><circle cx="11" cy="20" r="1"/></svg></span><div class="agit-text">Sua cabeça não para. <strong>Mesmo descansando, algo parece sempre pendente.</strong></div></div>
     </div>
-    <p class="agit-virada">Você já tentou arrumar. O que falta é tirar.</p>
+    <p class="agit-virada">Você já tentou arrumar. <span class="marca">O que falta é tirar.</span></p>
     <div style="margin-top:32px;"><a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Quero meu exemplar</a></div>
   </div>
 </section>
@@ -1899,7 +1914,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <section class="diferencial">
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Por que desta vez é diferente</div>
-    <h2 class="sec-h2" style="text-align:center;max-width:560px;margin:10px auto 0;">Feito para você não parar na segunda semana.</h2>
+    <h2 class="sec-h2" style="text-align:center;max-width:560px;margin:10px auto 0;">Feito para você <span class="marca">não parar na segunda semana.</span></h2>
     <div class="dif-grid">
       <div class="dif-card"><div class="dif-icon">Ordem</div><div class="dif-title">O que fazer primeiro</div><div class="dif-desc">Cada capítulo abre onde o anterior parou. Você não perde tempo decidindo por onde começar.</div></div>
       <div class="dif-card"><div class="dif-icon">Ritmo</div><div class="dif-title">Sem maratona de fim de semana</div><div class="dif-desc">Um capítulo por vez. Dá pra parar por semanas e retomar sem perder o fio.</div></div>
@@ -1943,7 +1958,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
     <div class="t-header">
       <span class="t-eyebrow-dep">O que dizem os leitores</span>
-      <h2 class="t-headline">Mais de 25 mil exemplares já chegaram a quem <em>escolheu viver diferente.</em></h2>
+      <h2 class="t-headline">Mais de 25 mil exemplares já chegaram a quem <em class="marca">escolheu viver diferente.</em></h2>
       <p class="t-sub-dep">Meus livros já chegaram a 15 países. Histórias reais. Vidas um pouco mais leves.</p>
     </div>
 
@@ -3099,6 +3114,24 @@ document.querySelectorAll('.faq-item').forEach(function(item,i){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('anim-pausa',!e.isIntersecting); }); },{rootMargin:'80px'});
     for(var i=0;i<alvos.length;i++) io.observe(alvos[i]);
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var d=document, io='IntersectionObserver' in window;
+  var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!io||red) return;
+  d.documentElement.classList.add('js-calma');
+  d.querySelectorAll('.marca').forEach(function(el){
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.6});
+    o.observe(el);
+  });
+  d.querySelectorAll('.sec-hero .btn-gold, #versoes .pc-btn.gold').forEach(function(b){
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.isIntersecting){ o.disconnect(); setTimeout(function(){ b.classList.add('brilho'); b.addEventListener('animationend',function(){ b.classList.remove('brilho'); },{once:true}); },500); }
+    }); },{threshold:.8});
+    o.observe(b);
+  });
 })();
 </script>
 </body>
