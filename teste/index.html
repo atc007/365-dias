@@ -1681,6 +1681,22 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
   .btn-gold.brilho::after,.pc-btn.gold.brilho::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:38%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-18deg);pointer-events:none;animation:brilho .9s ease-out 1 forwards}
 }
 </style>
+<style id="home-divisores">
+/* ===== divisores entre seções: curva suave nas escuras, ramo de folhas nas claras ===== */
+.curva-div{position:relative;z-index:3;height:34px;margin-top:-33px;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.curva-div.c-escura{background:#1C1C1A}
+@media(max-width:640px){.curva-div{height:24px;margin-top:-23px}}
+.ramo-div{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px;height:44px;margin:-22px 0;pointer-events:none}
+.ramo-div i{flex:0 1 170px;height:1px;background:linear-gradient(90deg,transparent,rgba(184,146,90,.65))}
+.ramo-div i:last-child{background:linear-gradient(270deg,transparent,rgba(184,146,90,.65))}
+.ramo-div svg{flex:none;display:block}
+@media(max-width:640px){.ramo-div i{flex-basis:60px}}
+@media(prefers-reduced-motion:no-preference){
+  html.js-div .ramo-div .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease calc(var(--i)*.14s)}
+  html.js-div .ramo-div.in .dr{stroke-dashoffset:0}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none"
@@ -1765,6 +1781,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </figure>
 <!-- BENEFÍCIOS + VÍDEO -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#B8925A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" style="--i:0" d="M16 16 H104"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(104 16)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(16 16) rotate(180)"/></svg><i></i></div>
 <section class="sec alt">
   <div class="inner">
     <div class="oq-grid">
@@ -1796,6 +1813,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- AGITAÇÃO DA DOR -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="agitacao">
   <div class="inner">
     <div class="agit-eyebrow">Uma pergunta, antes de tudo</div>
@@ -1882,6 +1900,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- QUALIFICAÇÃO -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#B8925A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" style="--i:0" d="M16 16 H104"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(104 16)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(16 16) rotate(180)"/></svg><i></i></div>
 <section class="sec alt">
   <div class="inner">
     <div class="qual-content">
@@ -1907,6 +1926,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- DIFERENCIAL -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="diferencial">
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Por que desta vez é diferente</div>
@@ -1949,6 +1969,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- DEPOIMENTOS -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#B8925A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" style="--i:0" d="M16 16 H104"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(104 16)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(16 16) rotate(180)"/></svg><i></i></div>
 <section class="testimonials" style="background:#F5F5F5;">
   <div class="inner">
 
@@ -2085,6 +2106,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- BÔNUS -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#B8925A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" style="--i:0" d="M16 16 H104"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:1" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(38 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:2" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(60 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(-42)"/><path class="dr" pathLength="1" style="--i:3" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(82 16) rotate(42)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(104 16)"/><path class="dr" pathLength="1" style="--i:4" d="M0 0 C4 -6 10 -6 14 0 C10 6 4 6 0 0Z" transform="translate(16 16) rotate(180)"/></svg><i></i></div>
 <section id="bonus" class="sec alt">
   <div class="inner">
     <div class="grid2">
@@ -2231,6 +2253,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- GARANTIA -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="sec dark">
   <div class="inner">
     <div class="gar-grid">
@@ -2273,6 +2296,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </main>
 
 <!-- RODAPÉ -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <footer class="footer">
   <div class="inner">
     <div class="footer-grid">
@@ -3127,6 +3151,17 @@ document.querySelectorAll('.faq-item').forEach(function(item,i){
       if(e.isIntersecting){ o.disconnect(); setTimeout(function(){ b.classList.add('brilho'); b.addEventListener('animationend',function(){ b.classList.remove('brilho'); },{once:true}); },500); }
     }); },{threshold:.8});
     o.observe(b);
+  });
+})();
+</script>
+<script>
+(function(){
+  var d=document;
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  d.documentElement.classList.add('js-div');
+  d.querySelectorAll('.ramo-div').forEach(function(el){
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ el.classList.add('in'); o.disconnect(); } }); },{threshold:.6});
+    o.observe(el);
   });
 })();
 </script>
