@@ -1393,6 +1393,28 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 .sec.cream .t-cta{margin-top:8px!important;}
 @media(max-width:720px){.media-wrap{margin-top:28px;}.media-label{font-size:11.5px;letter-spacing:.1em;}}
 </style>
+<style id="etapa7-capitulos">
+/* ===== etapa 7: capítulos no padrão dos cards da home ===== */
+#conteudo > .inner > .sec-eyebrow{justify-content:center;}
+#conteudo > .inner > .sec-h2{text-align:center;max-width:900px;margin:10px auto 20px;}
+.cap-grid{max-width:900px;margin:28px auto 0;gap:16px;}
+.cap-card{
+  border:1px solid transparent;border-radius:16px!important;
+  background:linear-gradient(#fff,#fff) padding-box,
+             linear-gradient(140deg,#EBC9B8,#C4886F 40%,rgba(196,136,111,.18)) border-box;
+  box-shadow:0 14px 32px rgba(138,85,64,.13);
+  padding:22px 20px;gap:15px;align-items:center;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.cap-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(138,85,64,.2);border-color:transparent;}
+.cap-roman{width:56px;min-width:56px;box-sizing:border-box;height:auto;background:none;border:0;border-right:.5px solid rgba(196,136,111,.35);border-radius:0;font-size:22px;line-height:1;padding:2px 14px 2px 0;justify-content:flex-start;}
+.cap-title{font-size:15.5px;font-weight:600;line-height:1.5;}
+@media(max-width:720px){
+  .cap-grid{gap:12px;margin-top:22px;}
+  .cap-card{padding:18px 16px;gap:14px;}
+  .cap-roman{width:52px;min-width:52px;font-size:20px;}
+}
+</style>
 </head>
 <body>
 
@@ -1634,6 +1656,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="cap-card anim-up d2"><div class="cap-roman">XI</div><div class="cap-title">Técnicas de desapego</div></div>
       <div class="cap-card anim-up d3"><div class="cap-roman">XII</div><div class="cap-title">Montagem e multiplicação de looks</div></div>
     </div>
+    <div style="text-align:center;margin-top:36px;"><a class="btn-rose" href="#versoes" onclick="irParaVersoes(event)">Quero me vestir com confiança</a></div>
   </div>
 </section>
 
