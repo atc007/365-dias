@@ -2802,6 +2802,13 @@ html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
 </style>
 <style id="f45-urg">.curva-div.c-urg{background:#A31D28}.curva-div.c-urg+.urgency-section{border-top:0!important}</style>
 <style id="f45-pcimg">.pc .pc-img{aspect-ratio:756 / 616!important;flex:none}.pc .pc-img-link{display:block;height:100%}.pc .pc-img img{width:100%;height:100%;object-fit:cover}</style>
+<style id="f45-hero-mob">
+@media(max-width:720px){
+  .sec-hero .hero-img-wrap{padding:0!important;margin:0!important;width:100%!important;min-height:0!important}
+  .sec-hero .hero-img-wrap img{width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;object-fit:cover!important;border-radius:0!important;border:0!important;box-shadow:none!important;margin:0!important;transform:none!important;aspect-ratio:auto!important}
+  .sec-hero .hero-img-wrap .badges{margin-left:var(--sec-h);margin-right:var(--sec-h);margin-top:14px}
+}
+</style>
 </head>
 <body>
 
@@ -2848,6 +2855,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           <a class="badge badge-link" href="#beneficios" onclick="document.getElementById('beneficios').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="4" width="13" height="16.5" rx="2"/><path d="M9 3h6v2.4H9z"/><path d="M9 10h6M9 13.5h6M9 17h3.5"/></svg> Plano dia a dia</a>
           <a class="badge badge-link" href="#versao-fisica" onclick="document.getElementById('versao-fisica').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.8 12 4l8.5 3.8v8.4L12 20l-8.5-3.8V7.8Z"/><path d="M3.5 7.8 12 11.6l8.5-3.8"/><path d="M12 11.6V20"/></svg> Frete grátis</a>
           <a class="badge badge-link" href="#versao-digital" onclick="document.getElementById('versao-digital').scrollIntoView({behavior:'smooth',block:'center'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 3 5.8 13h5.3l-.9 8 7.4-10h-5.3l.9-8Z"/></svg> Digital imediato</a>
+          <a class="badge badge-link" href="#garantia" onclick="document.getElementById('garantia').scrollIntoView({behavior:'smooth',block:'start'});return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 5 6.2v5.3c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6.2L12 3.5Z"/><path d="m9 12.2 2.1 2.1L15.2 10"/></svg> Garantia de 7 dias</a>
         </div>
       </div>
       <div>
@@ -2930,25 +2938,47 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     </div>
     <div class="benef-carousel">
       <p class="carousel-intro">Veja o guia por dentro.</p>
-      <div class="car-wrap">
-        <div class="car-slides" id="slides">
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_08d7f9c5cc6b46c586bfc5d7c5e0a87a~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/interior.jpg" alt="Interior do guia 45 Dias de Destralhe" width="1200" height="675" loading="eager" onclick="openLightbox(this)"></div>
-          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_ca51f41d7c3046cc818aa84e27ce710e~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/plano.jpg" alt="Plano dia a dia do guia de destralhe" width="1200" height="675" loading="lazy" onclick="openLightbox(this)"></div>
-          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_e88a5d8947f1407a8af4df095068d110~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/missoes.jpg" alt="Missões práticas do guia de destralhe" width="1200" height="675" loading="lazy" onclick="openLightbox(this)"></div>
-          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_d64038bd245948eabac4a3f5045a6aaf~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/tecnicas.jpg" alt="Técnicas de desapego do guia 45 dias" width="1200" height="675" loading="lazy" onclick="openLightbox(this)"></div>
-          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_f3f522b9c46e44b794de4e35ed93e915~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/organizacao.jpg" alt="Organização por cômodo: guia destralhe" width="1200" height="675" loading="lazy" onclick="openLightbox(this)"></div>
-          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_8dbd459ce1524ffd9169fecaea5b802a~mv2.jpg/v1/fill/w_1200,h_675,al_c,q_85,enc_avif,quality_auto/resultado.jpg" alt="Resultado do desafio 45 dias de destralhe" width="1200" height="675" loading="lazy" onclick="openLightbox(this)"></div>
+      <div class="content-preview">
+    <div class="car-wrap" style="max-width:100%;margin-bottom:32px;">
+      <div class="car-slides" id="slides">
+        <div class="car-slide" style="min-height:380px;">
+          <img src="https://static.wixstatic.com/media/940f31_08d7f9c5cc6b46c586bfc5d7c5e0a87a~mv2.jpg"
+            alt="Interior do guia 45 Dias de Destralhe" width="1200" height="675" loading="lazy" decoding="async">
         </div>
-        <div class="car-dots">
-          <button class="cdot active" onclick="slideTo(0)" aria-label="Ir para imagem 1"></button>
-          <button class="cdot" onclick="slideTo(1)" aria-label="Ir para imagem 2"></button>
-          <button class="cdot" onclick="slideTo(2)" aria-label="Ir para imagem 3"></button>
-          <button class="cdot" onclick="slideTo(3)" aria-label="Ir para imagem 4"></button>
-          <button class="cdot" onclick="slideTo(4)" aria-label="Ir para imagem 5"></button>
-          <button class="cdot" onclick="slideTo(5)" aria-label="Ir para imagem 6"></button>
-          <button class="car-pause" id="car-pause-btn" onclick="toggleCarAutoplay()" aria-label="Pausar troca automática de imagens" aria-pressed="false"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg></button>
+        <div class="car-slide" style="min-height:380px;">
+          <img data-src="https://static.wixstatic.com/media/940f31_ca51f41d7c3046cc818aa84e27ce710e~mv2.jpg"
+            alt="Plano dia a dia do guia de destralhe" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="car-slide" style="min-height:380px;">
+          <img data-src="https://static.wixstatic.com/media/940f31_e88a5d8947f1407a8af4df095068d110~mv2.jpg"
+            alt="Missões práticas do guia de destralhe" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="car-slide" style="min-height:380px;">
+          <img data-src="https://static.wixstatic.com/media/940f31_d64038bd245948eabac4a3f5045a6aaf~mv2.jpg"
+            alt="Técnicas de desapego do guia 45 dias" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="car-slide" style="min-height:380px;">
+          <img data-src="https://static.wixstatic.com/media/940f31_f3f522b9c46e44b794de4e35ed93e915~mv2.jpg"
+            alt="Organização por cômodo: guia destralhe" width="1200" height="675" loading="lazy" decoding="async">
+        </div>
+        <div class="car-slide" style="min-height:380px;">
+          <img data-src="https://static.wixstatic.com/media/940f31_8dbd459ce1524ffd9169fecaea5b802a~mv2.jpg"
+            alt="Resultado do desafio 45 dias de destralhe" width="1200" height="675" loading="lazy" decoding="async">
         </div>
       </div>
+      <button type="button" class="car-seta ant" onclick="slideTo((ci+TOTAL-1)%TOTAL)" aria-label="Imagem anterior"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
+      <button type="button" class="car-seta prox" onclick="slideTo((ci+1)%TOTAL)" aria-label="Próxima imagem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
+      <div class="car-dots">
+        <button class="cdot active" onclick="slideTo(0)" aria-label="Ir para imagem 1 do carrossel"></button>
+        <button class="cdot" onclick="slideTo(1)" aria-label="Ir para imagem 2 do carrossel"></button>
+        <button class="cdot" onclick="slideTo(2)" aria-label="Ir para imagem 3 do carrossel"></button>
+        <button class="cdot" onclick="slideTo(3)" aria-label="Ir para imagem 4 do carrossel"></button>
+        <button class="cdot" onclick="slideTo(4)" aria-label="Ir para imagem 5 do carrossel"></button>
+        <button class="cdot" onclick="slideTo(5)" aria-label="Ir para imagem 6 do carrossel"></button>
+        <button type="button" class="car-pause" id="car-pause" aria-label="Pausar a troca automática das imagens" aria-pressed="false"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"/></svg></button>
+      </div>
+      <div class="car-cap">O guia tem <strong>45 missões</strong>, uma por dia, e <strong>duas versões</strong> (digital e físico + digital).</div>
+    </div>    </div>
     </div>
   </div>
 </section>
@@ -3205,7 +3235,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 <div class="curva-div c-escura" aria-hidden="true"></div>
 <!-- GARANTIA -->
-<section class="sec dark">
+<section class="sec dark" id="garantia">
   <div class="inner">
     <div class="gar-grid">
       <div class="gar-img">
@@ -3378,30 +3408,64 @@ if(qv){
 }
 
 /* CARROSSEL — 6 slides */
-var ci=0,TOTAL=6,loaded=[true,false,false,false,false,false];
-function loadSlide(i){
-  if(loaded[i])return;
-  var imgs=document.querySelectorAll('.car-slide img');
-  if(imgs[i]&&imgs[i].dataset.src){imgs[i].src=imgs[i].dataset.src;loaded[i]=true;}
+var ci=0,TOTAL=document.querySelectorAll('#slides .car-slide').length||6,loaded=[];
+for(var li=0;li<TOTAL;li++){loaded.push(li===0);}
+var carTimer=null,carPaused=false,carHover=false,carFocus=false;
+var carReduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* reinicia a contagem a cada troca, inclusive quando a pessoa clica num ponto */
+function carStart(){
+  if(carReduced||carPaused||carHover||carFocus) return;
+  clearInterval(carTimer);
+  carTimer=setInterval(function(){slideTo((ci+1)%TOTAL);},4000);
 }
-function slideTo(i){
-  ci=i;loadSlide(i);loadSlide((i+1)%TOTAL);
-  document.getElementById('slides').style.transform='translateX(-'+(i*100)+'%)';
-  document.querySelectorAll('.cdot').forEach(function(d,j){d.classList.toggle('active',j===i);});
-}
-var carTimer=setInterval(function(){slideTo((ci+1)%TOTAL);},4000);
-function toggleCarAutoplay(){
-  var btn=document.getElementById('car-pause-btn');
-  if(carTimer){
-    clearInterval(carTimer);carTimer=null;
-    btn.innerHTML='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5 L9 5 L1 9.5 Z"/></svg>';
-    btn.setAttribute('aria-label','Retomar troca automática de imagens');btn.setAttribute('aria-pressed','true');
-  }else{
-    carTimer=setInterval(function(){slideTo((ci+1)%TOTAL);},4000);
-    btn.innerHTML='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg>';
-    btn.setAttribute('aria-label','Pausar troca automática de imagens');btn.setAttribute('aria-pressed','false');
+function loadSlide(i){if(loaded[i])return;var imgs=document.querySelectorAll('.car-slide img');if(imgs[i]&&imgs[i].dataset.src){imgs[i].src=imgs[i].dataset.src;loaded[i]=true;}}
+function slideTo(i){ci=i;loadSlide(i);loadSlide((i+1)%TOTAL);document.getElementById('slides').style.transform='translateX(-'+(i*100)+'%)';document.querySelectorAll('.cdot').forEach(function(d,j){d.classList.toggle('active',j===i);});
+  carStart();}
+carStart();
+
+/* CARROSSEL — pausa, passar com o dedo e setas do teclado */
+(function(){
+  var wrap=document.getElementById('slides');
+  var box=wrap&&wrap.closest('.car-wrap');
+  if(!box) return;
+  var btn=document.getElementById('car-pause');
+  function stop(){ clearInterval(carTimer); }
+  function setPaused(p){
+    carPaused=p;
+    if(btn){
+      btn.setAttribute('aria-pressed',p?'true':'false');
+      btn.setAttribute('aria-label',p?'Retomar a troca automática das imagens':'Pausar a troca automática das imagens');
+    }
+    if(p){ stop(); } else { carStart(); }
   }
-}
+  if(btn){
+    if(carReduced){ btn.hidden=true; }
+    btn.addEventListener('click',function(){ setPaused(!carPaused); });
+  }
+  /* pausa enquanto o mouse está em cima ou o foco de teclado está dentro do carrossel */
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    box.addEventListener('mouseenter',function(){ carHover=true; stop(); });
+    box.addEventListener('mouseleave',function(){ carHover=false; carStart(); });
+  }
+  box.addEventListener('focusin',function(e){
+    if(e.target.matches&&e.target.matches(':focus-visible')){ carFocus=true; stop(); }
+  });
+  box.addEventListener('focusout',function(){ carFocus=false; carStart(); });
+  /* deslizar para o lado no celular */
+  var x0=null,y0=null;
+  box.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+  box.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)*1.5){ slideTo(dx<0?(ci+1)%TOTAL:(ci-1+TOTAL)%TOTAL); }
+  },{passive:true});
+  /* setas do teclado */
+  box.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ slideTo((ci+1)%TOTAL); }
+    else if(e.key==='ArrowLeft'){ slideTo((ci-1+TOTAL)%TOTAL); }
+  });
+})();
+
 
 /* FAQ */
 function faq(btn){var open=btn.parentElement.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');}
