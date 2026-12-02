@@ -246,6 +246,7 @@ fbq('track','ViewContent',{content_ids:['viajante-minimalista'],content_type:'pr
 </script>
 
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/literata-opsz.woff2" as="font" type="font/woff2" crossorigin>
 <style id="fontes-locais">
 @font-face{font-family:'Literata';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/literata-opsz.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -1257,6 +1258,339 @@ html[data-tema="natal"] .cupom-code{color:#FFF6E0;}
   .t-counter .t-stat-label{font-size:9.5px!important;letter-spacing:.1em!important;margin-top:5px!important;line-height:1.3;text-align:center;}
 }
 </style>
+<style id="viaj1-base">
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;}
+.hero-proof{font-size:14.5px;font-weight:600;color:var(--terra-text,#6B3D1C);margin-bottom:28px;line-height:1.4;}
+</style>
+<style id="viaj2-ok">/* etapa 2 aplicada */</style>
+<style id="viaj3-estilo">
+/* Viajante no padrão da home: estrutura e espaçamento; cores e fontes do livro mantidas */
+/* aliases de cor do Viajante */
+:root{--bg-page:#FAFAF8;--ink-muted-light:#9A9A94;--sec-v:40px;}
+
+/* ===== etapa 2: faixa de números + prova rápida no padrão da home ===== */
+.stat{padding:8px 32px;}
+.stat-num{font-size:26px;font-variant-numeric:tabular-nums;}
+.stat-lbl{font-size:12px;line-height:1.45;}
+.prova-rapida{margin:0;background:var(--bg-page);padding:44px 0 44px;text-align:center;}
+.prova-rapida .inner{max-width:760px;padding:0 var(--sec-h);}
+.pr-stars{display:block;color:var(--salmon-dark);letter-spacing:.2em;font-size:15px;margin-bottom:12px;}
+.prova-rapida blockquote{margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(20px,2.4vw,27px);line-height:1.4;color:var(--ink);text-wrap:balance;}
+.prova-rapida figcaption{margin-top:14px;font-size:14px;color:var(--ink-soft);}
+.prova-rapida figcaption span{margin-left:10px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--ink-muted-light);white-space:nowrap;}
+@media(max-width:720px){
+  .stats-bar{padding:24px 18px;}
+  .stat{padding:10px 8px;}
+  .stat-num{font-size:23px;}
+  .prova-rapida{padding:36px 0 36px;}
+  .prova-rapida .inner{padding:0 22px;}
+  .prova-rapida blockquote{font-size:20px;}
+  .prova-rapida figcaption span{display:inline-block;margin:6px 0 0 0;}
+}
+
+
+/* ===== etapa 3: seção "Você se identifica com isso?" no padrão da home ===== */
+.agit-dark{position:relative;overflow:hidden;isolation:isolate;}
+.agit-dark::before,.agit-dark::after{content:'';position:absolute;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23C9B8F0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 270 C80 270 90 200 150 200 C210 200 200 250 250 230 C300 210 290 130 330 110' stroke-dasharray='5 8'/%3E%3Cpath d='M330 110 L380 70 L300 90 L330 110 L340 150 L350 100'/%3E%3Cpath d='M300 90 L330 110'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.09;}
+.agit-dark::before{left:-90px;bottom:-60px;width:360px;height:270px;transform:rotate(-12deg);}
+.agit-dark::after{right:-90px;top:-50px;width:320px;height:240px;transform:rotate(14deg) scaleX(-1);}
+.agit-dark .sec-eyebrow{font-size:12px;color:var(--purple-light);}
+.agit-dark .sec-h2{font-size:34px;line-height:1.35;color:#FAF6F2;margin-bottom:28px;text-wrap:balance;}
+.agit-dark .sec-h2 em{font-style:italic;color:var(--purple-light);}
+.agit-dark .agit-problem{gap:22px;align-items:stretch;border-radius:16px!important;padding:20px 22px;}
+.agit-dark .agit-problem-icon-badge{width:auto;height:auto;border-radius:0;background:none;border:0;border-right:.5px solid rgba(155,123,232,.32);padding:2px 22px 2px 2px;align-items:flex-start;color:var(--purple-light);}
+.agit-dark .agit-problem-icon-badge svg{width:30px;height:30px;stroke-width:1.2;}
+.agit-dark .agit-problem:hover{border-color:rgba(155,123,232,.3);}
+.agit-dark .agit-virada{background:none;border:0;border-left:0;border-radius:0;border-top:.5px solid rgba(155,123,232,.25);padding:24px 0 0;font-size:26px;line-height:1.5;color:var(--purple-light);}
+@media(max-width:720px){
+  .agit-dark .sec-h2{font-size:25px;}
+  .agit-dark .agit-problem{gap:16px;padding:16px;}
+  .agit-dark .agit-problem-icon-badge{padding-right:16px;}
+  .agit-dark .agit-problem-icon-badge svg{width:26px;height:26px;}
+  .agit-dark .agit-virada{font-size:24px;text-align:center;}
+  .agit-dark::before{width:240px;height:180px;left:-70px;bottom:-40px;}
+  .agit-dark::after{width:200px;height:150px;right:-70px;top:-30px;}
+}
+
+
+/* ===== etapa 5: "para quem é" no padrão da home (lista com marcadores + divisor) ===== */
+.ramo-div{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px;height:44px;margin:-22px 0;pointer-events:none;}
+.ramo-div i{flex:0 1 170px;height:1px;background:linear-gradient(90deg,transparent,rgba(196,149,106,.65));}
+.ramo-div i:last-child{background:linear-gradient(270deg,transparent,rgba(196,149,106,.65));}
+.ramo-div svg{flex:none;display:block;}
+@media(max-width:640px){.ramo-div i{flex-basis:60px;}}
+
+
+/* ===== etapa 6: autores no padrão da home ===== */
+.author-card{border:1px solid transparent;border-radius:16px;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#FFCF9D,#C4956A 40%,rgba(196,149,106,.18)) border-box;
+  box-shadow:0 14px 32px rgba(107,61,28,.13);}
+.author-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(107,61,28,.2);}
+.author-header::after{background:linear-gradient(180deg,transparent 50%,rgba(20,16,12,.78) 100%);}
+.author-label{font-size:12px;color:rgba(255,255,255,.78);letter-spacing:.02em;}
+.author-name{font-size:20px;}
+.media-wrap{margin-top:36px;text-align:center;}
+.media-label{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:12px;}
+.media-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 28px;}
+.mbadge{background:var(--ink);color:var(--cream-dark);font-size:11px;font-weight:500;padding:5px 12px;border-radius:4px;}
+.sec.cream .t-cta{margin-top:8px!important;}
+@media(max-width:720px){.media-wrap{margin-top:28px;}.media-label{font-size:11.5px;letter-spacing:.1em;}}
+
+
+/* ===== etapa 9: depoimentos no padrão da home ===== */
+.t-sec{padding-top:80px;padding-bottom:80px;}
+.t-sec > .inner > .sec-eyebrow{display:block;text-align:center;font-size:11px;letter-spacing:.18em;margin-bottom:18px;}
+.t-sec > .inner > .sec-eyebrow::before{display:none;}
+.t-sec > .inner > .sec-h2{font-size:38px;line-height:1.2;letter-spacing:normal;max-width:720px!important;margin:0 auto 16px!important;}
+.t-sec .t-sub-dep{margin:0 auto 56px;max-width:none;}
+.t-sec .t-counter{margin-bottom:56px;padding:24px 0;}
+.t-sec .stories-label{display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.14em;margin-bottom:16px;}
+.t-sec .t-card .t-text{font-size:16px;line-height:1.8;margin-bottom:22px;}
+.t-sec .t-stars{margin-bottom:14px;}
+.t-sec .t-quote-mark{margin-bottom:16px;}
+@media(max-width:720px){
+  .t-sec{padding-top:44px;padding-bottom:44px;}
+  .t-sec > .inner > .sec-h2{font-size:25px;}
+  .t-sec .t-sub-dep{margin-bottom:32px;}
+  .t-sec .t-counter{margin-bottom:32px;padding:16px 0;}
+  .t-sec .t-card.featured{padding:16px;}
+  .t-sec .t-card .t-text{font-size:15px;line-height:1.55;margin-bottom:12px;}
+  .t-sec .t-stars{margin-bottom:8px;}
+}
+
+
+/* ===== etapa 10: bônus no padrão da home ===== */
+.bonus-valor-box{display:block;padding:24px 28px;margin-bottom:24px;}
+.bvx{font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);margin:0;}
+.bvx-old{position:relative;display:inline-block;color:rgba(255,255,255,.5);font-weight:600;}
+.bvx-old::after{content:'';position:absolute;left:-3px;top:54%;height:2px;width:0;background:var(--terra);border-radius:2px;transition:width .55s cubic-bezier(.4,0,.2,1) .45s;}
+.bonus-valor-box.in-view .bvx-old::after{width:calc(100% + 6px);}
+.bvx-new{font-family:var(--font-display);font-size:26px;font-weight:700;color:#FFCF9D;letter-spacing:.01em;}
+@media(prefers-reduced-motion:reduce){.bvx-old::after{transition:none;width:calc(100% + 6px);}}
+@media(max-width:720px){.bvx{font-size:15px;}.bvx-new{font-size:23px;}.bonus-valor-box{padding:20px 22px;}}
+.bonus-list{gap:12px;}
+.anchor-strip{color:var(--ink);font-size:14px;letter-spacing:0;padding:16px var(--sec-h);}
+.bonus-num{color:var(--ink);}
+.bonus-title{font-size:14.5px;font-weight:700;}
+.bonus-val{font-size:13px;color:var(--ink-muted-light);}
+#bonus .grid2 > div:last-child > img{border-radius:16px!important;box-shadow:0 20px 44px rgba(0,0,0,.14);}
+.vip-extra{margin-top:20px;background:var(--cream);border:1px solid #FFCF9D;border-radius:16px!important;padding:24px;}
+.vip-extra-badge{background:#FFCF9D;color:var(--ink);padding:4px 14px;margin-bottom:14px;}
+.vip-extra h4{font-size:22px!important;line-height:1.35;margin:0 0 12px!important;}
+.vip-extra p{font-size:14px!important;line-height:1.75!important;margin-bottom:10px!important;}
+.vip-extra-highlight{margin-top:16px;padding-top:16px;border-top:1px solid #EADFCF;gap:11px;}
+.vip-hl-item{font-size:14px;}
+@media(max-width:720px){.vip-extra p{font-size:15.5px!important;}.bonus-title{font-size:15.5px;}}
+
+
+/* ===== etapa 11: âncora de preço + oferta de Natal no padrão da home ===== */
+.ancora-sec{padding:24px var(--sec-h);text-align:center;border-bottom:0;}
+.ancora-inner{max-width:640px;}
+.ancora-compare{text-align:left;max-width:320px;color:var(--ink-soft);}
+.urg-timer{margin-bottom:28px;}
+.urg-sep{margin-bottom:16px;}
+.urg-bonus-tag{border-radius:22px!important;text-align:center;}
+@media(max-width:720px){
+  .ancora-sec{padding:24px 18px;}
+  .ancora-compare{text-align:center;}
+  .urg-bonus-tag{padding-left:12px!important;padding-right:12px!important;}
+  .urg-bonus-tag span{font-size:13px;line-height:1.4;}
+}
+
+
+/* ===== etapa 12: cards de preço no padrão da home ===== */
+#versoes .precos{margin-top:28px;}
+@media(min-width:721px){#versoes .precos{gap:44px;}}
+.pc-feats li.no{color:#B0A09A;text-decoration:line-through;}
+.pc-feats li.no::before{content:"✕";color:#B0A09A;font-weight:700;}
+.pc .dest-tag{text-align:center;}
+@media(max-width:720px){.pc .dest-tag{font-size:12px;padding:8px 14px;}}
+.pc-btn{letter-spacing:.02em;}
+.pc-urgency-note{margin-top:12px!important;}
+@media(max-width:720px){.pc-urgency-note{margin-top:6px!important;}}
+
+
+/* ===== etapa 13: garantia + FAQ no padrão da home ===== */
+.curva-div{position:relative;z-index:3;height:34px;margin-top:-33px;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.curva-div.c-escura{background:var(--ink)}
+@media(max-width:640px){.curva-div{height:24px;margin-top:-23px;}}
+.faq-list{margin-top:28px;}
+.faq-q,.faq-a-inner{padding-left:0;}
+section:has(.faq-list) > .inner > .sec-h2{margin-top:0!important;}
+@media(min-width:721px){section:has(.faq-list) > .inner > .sec-h2{text-align:left!important;}}
+@media(max-width:720px){.gar-grid{gap:24px;}}
+
+
+/* ===== etapa 14: rodapé no padrão da home ===== */
+.footer{position:relative;overflow:hidden;isolation:isolate;}
+.footer::before{content:'';position:absolute;z-index:-1;pointer-events:none;right:-80px;bottom:-50px;width:300px;height:225px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23C9B8F0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 270 C80 270 90 200 150 200 C210 200 200 250 250 230 C300 210 290 130 330 110' stroke-dasharray='5 8'/%3E%3Cpath d='M330 110 L380 70 L300 90 L330 110 L340 150 L350 100'/%3E%3Cpath d='M300 90 L330 110'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.12;transform:rotate(-10deg);}
+@media(min-width:721px){.footer-divider{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.footer-divider > span{text-align:right;}}
+@media(max-width:720px){.footer::before{width:200px;height:150px;right:-60px;bottom:-30px;}}
+
+
+/* ===== etapa 1: barra do topo + hero no padrão da home ===== */
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}
+/* barra do topo: selo do tema igual ao da home */
+.urgency-badge{background:var(--tema-destaque,#F6E3B4)!important;color:#7E1019!important;border-radius:999px!important;}
+/* hero: ornamento próprio do Viajante (avião de papel e trilha tracejada), no lugar das folhas da home */
+.sec-hero{position:relative;overflow:hidden;isolation:isolate;}
+.sec-hero::before,.sec-hero::after{content:'';position:absolute;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:contain;}
+.sec-hero::before{right:-110px;top:-70px;width:300px;height:225px;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23C4956A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 270 C80 270 90 200 150 200 C210 200 200 250 250 230 C300 210 290 130 330 110' stroke-dasharray='5 8'/%3E%3Cpath d='M330 110 L380 70 L300 90 L330 110 L340 150 L350 100'/%3E%3Cpath d='M300 90 L330 110'/%3E%3C/g%3E%3C/svg%3E");transform:rotate(14deg);}
+.sec-hero::after{left:-90px;bottom:-50px;width:280px;height:210px;opacity:.55;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23C4956A' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 270 C80 270 90 200 150 200 C210 200 200 250 250 230 C300 210 290 130 330 110' stroke-dasharray='5 8'/%3E%3Cpath d='M330 110 L380 70 L300 90 L330 110 L340 150 L350 100'/%3E%3Cpath d='M300 90 L330 110'/%3E%3C/g%3E%3C/svg%3E");transform:rotate(-12deg) scaleX(-1);}
+/* sem entrada animada nem pulso no botão da hero (igual à home) */
+.sec-hero .btn-gold{animation:none!important;}
+.hero-img-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;}
+/* eyebrow e prova social como na home */
+.sec-hero .eyebrow{font-size:12px;letter-spacing:.16em;margin-bottom:16px;}
+.hero-proof{font-size:14.5px;font-weight:600;color:var(--rose-text,#8A5540);margin-bottom:28px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;line-height:1.4;}
+.hero-note::before{display:none!important;}
+.hero-note{font-size:13px;color:#5C4A42;line-height:1.55;align-items:flex-start;}
+.hero-badge svg{width:15px;height:15px;flex-shrink:0;}
+@media(min-width:721px){
+  .sec-hero .hero-grid{gap:64px;}
+  .hero-sub{font-size:19px;line-height:1.75;margin-bottom:20px;max-width:560px;}
+  .hero-h1{line-height:1.12;letter-spacing:-.018em;margin-bottom:20px;}
+  .hero-badges{justify-content:center;margin-top:20px;}
+}
+@media(max-width:720px){
+  .sec-hero{padding:0 0 var(--sec-v,40px);}
+  .sec-hero > .inner{padding-left:0!important;padding-right:0!important;max-width:none!important;}
+  .sec-hero .hero-grid > div:not(.hero-img-wrap):not(.hero-video-wrap){text-align:center;padding:14px 18px 4px!important;}
+  .sec-hero .eyebrow::before{display:none;}
+  .sec-hero .eyebrow{letter-spacing:.12em;}
+  .sec-hero::before{width:150px;height:112px;right:-30px;top:-14px;opacity:.28;}
+  .sec-hero::after{width:140px;height:105px;left:-30px;bottom:-14px;opacity:.28;}
+  .hero-grid .eyebrow,.hero-grid .hero-note,.hero-grid .hero-proof{justify-content:center;text-align:center;}
+  .hero-img-wrap{order:-1;width:100%;margin:0;padding:0;}
+  .hero-img-wrap img{max-height:400px!important;width:auto!important;max-width:100%;margin:0 auto 4px;}
+  .hero-img-wrap .hero-badges{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 auto;width:max-content;max-width:100%;position:relative;z-index:2;}
+  .hero-img-wrap .hero-badge{font-size:12px;padding:6px 10px;justify-content:center;text-align:center;}
+  .hero-h1{margin-bottom:20px;}
+  .hero-sub{margin-bottom:20px;}
+  .hero-proof{margin-bottom:22px;}
+}
+
+
+/* ===== motivos ===== */
+.bonus-num{color:#fff;}
+.sec-eyebrow{font-size:12px;}
+.sec-h2{letter-spacing:-.01em;}
+section:has(.motivos-grid) > .inner > .sec-eyebrow,#conteudo > .inner > .sec-eyebrow,section:has(#carTrack) > .inner > .sec-eyebrow,section:has(.para-grid) > .inner > .sec-eyebrow{justify-content:center;}
+section:has(.motivos-grid) > .inner > .sec-h2,#conteudo > .inner > .sec-h2,section:has(#carTrack) > .inner > .sec-h2,section:has(.para-grid) > .inner > .sec-h2{text-align:center;max-width:900px;margin:10px auto 20px;}
+.motivos-grid{max-width:900px;margin:28px auto 0;gap:16px;}
+.motivo-card{border:1px solid transparent;border-radius:16px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#FFCF9D,#C4956A 40%,rgba(196,149,106,.18)) border-box;box-shadow:0 14px 32px rgba(107,61,28,.13);transition:transform .25s ease,box-shadow .25s ease;padding:22px 20px;display:grid;grid-template-columns:40px 1fr;column-gap:15px;align-items:start;}
+.motivo-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(107,61,28,.2);}
+.motivo-num{grid-row:1 / 3;font-size:30px;line-height:1;margin:0;padding-top:1px;font-style:italic;}
+.motivo-title,.motivo-desc{grid-column:2;}
+.motivo-title{font-size:15.5px;margin-bottom:5px;}
+.motivo-desc{font-size:14px;line-height:1.55;}
+@media(max-width:720px){.motivos-grid{gap:12px;margin-top:22px;}.motivo-card{padding:18px 16px;column-gap:14px;grid-template-columns:36px 1fr;}.motivo-num{font-size:28px;}.motivo-desc{font-size:15.5px;}}
+/* ===== para quem é: lista com marcadores como na home ===== */
+.for-grid{display:flex;flex-direction:column;gap:0;margin-top:28px;position:relative;padding-left:36px;}
+.for-grid::before{content:'';position:absolute;left:11px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--terra),rgba(196,149,106,.12));}
+.for-card{background:none;border:none;border-bottom:.5px solid rgba(26,26,26,.16);padding:20px 0;display:block;position:relative;border-radius:0!important;transform:none!important;}
+.for-card:last-child{border-bottom:none;}
+.for-card:hover{border-color:rgba(26,26,26,.16);}
+.for-icon{position:absolute;left:-36px;top:22px;width:24px;height:24px;margin:0;border-radius:50%;background:var(--cream);border:1.5px solid var(--terra);box-shadow:none;color:var(--purple);transition:background .3s ease;}
+.for-icon svg{width:12px;height:12px;}
+.for-icon svg circle{display:none;}
+.for-card:hover .for-icon{background:var(--terra);color:#fff;}
+.for-text{font-family:var(--font-display);font-size:19px;font-style:italic;color:var(--ink);line-height:1.55;transition:color .3s ease;}
+.for-card:hover .for-text{color:var(--purple);}
+.para-col-left .pullquote{border-left:0;border:1px solid rgba(107,61,28,.3);border-radius:12px;padding:16px 22px;background:rgba(255,255,255,.55);}
+@media(max-width:720px){.for-text{font-size:18px;}.for-card{padding:18px 0;}}
+/* ===== capítulos ===== */
+.cap-grid{max-width:1000px;margin:28px auto 0;gap:14px;}
+.cap-card{border:1px solid transparent;border-radius:16px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(140deg,#FFCF9D,#C4956A 40%,rgba(196,149,106,.18)) border-box;box-shadow:0 14px 32px rgba(107,61,28,.13);transition:transform .25s ease,box-shadow .25s ease;padding:16px 18px;gap:14px;align-items:center;}
+.cap-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(107,61,28,.2);}
+.cap-num{min-width:44px;width:44px;height:auto;background:none;border:0;border-right:.5px solid rgba(196,149,106,.5);border-radius:0;font-size:20px;line-height:1;padding:2px 12px 2px 0;justify-content:flex-start;font-style:italic;}
+.cap-title{font-size:14px;font-weight:600;line-height:1.45;}
+@media(max-width:720px){.cap-card{padding:14px 14px;gap:12px;}.cap-num{min-width:36px;width:36px;font-size:17px;padding-right:9px;}.cap-title{font-size:13px;}}
+/* ===== carrossel "livro por dentro" ===== */
+.car-box{background:var(--ink);border-radius:20px;overflow:hidden;border:1px solid rgba(196,149,106,.28);box-shadow:0 20px 46px rgba(0,0,0,.22);max-width:900px;margin:28px auto 0;position:relative;}
+.car-box .carousel-outer{margin:0;gap:0;display:block;position:relative;}
+.car-box .car-track-wrap{border-radius:0!important;}
+.car-box .car-slide img{border-radius:0;height:460px;}
+.car-seta{position:absolute;top:calc(50% - 16px);z-index:3;width:32px;height:32px;padding:0;border:none;border-radius:50%;background:rgba(20,20,18,.38);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;}
+.car-seta svg{width:14px;height:14px;display:block;}
+.car-seta.ant{left:8px;}.car-seta.prox{right:8px;}
+.car-seta:hover{opacity:1;background:rgba(20,20,18,.6);}
+.car-seta:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:2px;}
+.car-box .car-dots{padding:16px 16px 6px;gap:7px;align-items:center;}
+.car-box .car-dot::after{width:7px;height:7px;background:#4F403A;}
+.car-box .car-dot.active::after{background:var(--purple-light);width:20px;border-radius:4px;transform:translate(-50%,-50%);}
+.car-box .car-pause{background:none;border:none;color:#9A8A83;margin-left:6px;}
+.car-box .car-pause:hover{background:none;color:var(--purple-light);}
+.car-box .car-pause[hidden]{display:none;}
+.car-cap{padding:8px 20px 18px;font-size:13px;color:#B0A09A;text-align:center;line-height:1.5;}
+.car-cap strong{color:var(--cream-dark);font-weight:600;}
+@media(max-width:720px){
+  .car-box{margin:24px calc(50% - 50vw) 0;border-radius:0;border-left:0;border-right:0;max-width:none;}
+  .car-box .car-slide img{height:300px;}
+  .car-box .car-dots{padding:9px 16px 7px;}
+  .car-cap{padding:4px 14px 12px;font-size:14px;}
+  .car-seta{width:28px;height:28px;opacity:.62;}.car-seta.ant{left:6px;}.car-seta.prox{right:6px;}
+}
+@media(prefers-reduced-motion:reduce){.car-track{transition:none;}}
+
+</style>
+<style id="viaj4-ok">
+.anim-up{transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);will-change:opacity,transform;}
+.hero-img-wrap.anim-up{transform:translateY(28px);}
+.anim-up.in-view{transform:translateY(0);}
+.d1.in-view{transition-delay:.07s;}.d2.in-view{transition-delay:.14s;}.d3.in-view{transition-delay:.21s;}.d4.in-view{transition-delay:.28s;}.d5.in-view{transition-delay:.35s;}
+@media(prefers-reduced-motion:reduce){.anim-up{opacity:1!important;transform:none!important;transition:none!important;}}
+.coupon-applied-note{display:none;max-width:420px;margin:16px auto 0;text-align:center;font-size:13px;font-weight:600;color:#3D6B3D;background:#E3EFE3;border:1px solid #B8D4B8;border-radius:14px;padding:8px 18px;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;}
+.coupon-applied-note.show{display:block;opacity:1;transform:translateY(0);}
+</style>
+<link rel="preload" as="image" fetchpriority="high" href="https://static.wixstatic.com/media/940f31_8b2ad335f36546139dc1d4e004a13b5e~mv2.avif">
+<style id="viaj5-cards">
+/* as 3 fotos dos cards na mesma proporção (756 por 616, a do modelo da home) */
+.pc .pc-img{aspect-ratio:756 / 616!important;}
+.pc .pc-img .pc-img-link{display:block;height:100%;}
+.pc .pc-img img{width:100%!important;height:100%!important;object-fit:cover!important;}
+#versao-digital .pc-img img,#versao-fisica .pc-img img{object-position:50% 60%!important;}
+#versao-combo .pc-img img{object-position:50% 50%!important;}
+</style>
+<style id="viaj-transplant">
+/* valores estruturais da home aplicados ao Viajante (cores e fontes do livro preservadas) */
+@media(min-width:721px){
+.sec-hero .eyebrow{gap:10px!important}
+.hero-h1{font-size:44.8px!important;line-height:49.28px!important;letter-spacing:-0.8064px!important}
+.hero-sub{max-width:551.371px!important}
+.hero-proof{line-height:23.2px!important}
+.stats-inner{max-width:1120px!important}
+.stat-num{font-weight:400!important}
+.t-sub-dep{margin-bottom:0px!important}
+.t-counter{margin-bottom:56px!important}
+.t-stat-label{font-weight:500!important}
+.gar-grid{max-width:760px!important}
+.faq-q{padding-right:0px!important}
+.faq-a-inner{padding-right:0px!important}
+.footer-divider{gap:normal!important}
+}
+@media(max-width:720px){
+.hero-grid{gap:0px!important}
+.sec-hero .eyebrow{letter-spacing:1.92px!important;margin-bottom:10px!important;gap:10px!important}
+.hero-proof{line-height:23.2px!important;margin-bottom:28px!important}
+.hero-note{font-size:14.5px!important;line-height:22.475px!important}
+.stats-bar{padding-right:18px!important;padding-left:18px!important}
+.stats-inner{gap:20px 8px!important;max-width:1120px!important}
+.stat-num{font-weight:400!important}
+.t-sub-dep{margin-bottom:0px!important}
+.t-counter{margin-bottom:32px!important}
+.t-stat-label{font-weight:500!important}
+#bonus .sec-eyebrow{letter-spacing:1.92px!important;gap:10px!important}
+#versoes .sec-eyebrow{letter-spacing:1.92px!important}
+.gar-grid{max-width:760px!important}
+section:has(.faq-list) .sec-eyebrow{letter-spacing:1.92px!important}
+.faq-q{padding-right:0px!important}
+.faq-a-inner{padding-right:0px!important}
+}
+</style>
 </head>
 <body>
 
@@ -1292,8 +1626,8 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <section class="sec-hero" id="main-content">
   <div class="inner">
     <div class="hero-grid">
-      <div class="hero-img-wrap anim-up d1">
-        <img src="https://static.wixstatic.com/media/940f31_cf769766855c49a0a93ab5e4d777f002~mv2.webp"
+      <div class="hero-img-wrap">
+        <img src="https://static.wixstatic.com/media/940f31_8b2ad335f36546139dc1d4e004a13b5e~mv2.avif"
           alt="Livro Viajante Minimalista: guia prático de viagens de Alexandre Chahoud"
           width="684" height="449" loading="eager" fetchpriority="high" decoding="sync">
         <div class="hero-badges" style="margin-top:16px;justify-content:center;">
@@ -1304,13 +1638,14 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         </div>
       </div>
       <div>
-        <div class="hero-seal anim-up d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 12.5 3.5 10.2l1.2-1.7 3.2.5 2.4-2.4L4.7 4.3 6.4 2.6l8.1 1.9 2.6-2.6a2.2 2.2 0 0 1 3.1 3.1l-2.6 2.6 1.9 8.1-1.7 1.7-2.3-5.6-2.4 2.4.5 3.2-1.7 1.2-2.3-6.8Z"/></svg> Guia prático</div>
-        <h1 class="hero-h1 anim-up d2">Viajante Minimalista: aprenda a planejar, economizar e <em>viajar com <span class="rotate-word-wrap"><span id="rotate-word" class="rotate-word">leveza.</span></span></em></h1>
-        <p class="hero-sub anim-up d2">Aprenda a se organizar financeiramente, planejar cada detalhe e viajar com mais leveza, gastando menos e aproveitando muito mais.</p>
-        <div class="anim-up d3">
+        <div class="eyebrow">Alexandre Chahoud e Mariana Moraes</div>
+        <h1 class="hero-h1">Viajante Minimalista: aprenda a planejar, economizar e <em>viajar com <span class="rotate-word-wrap"><span id="rotate-word" class="rotate-word">leveza.</span></span></em></h1>
+        <p class="hero-sub">Aprenda a se organizar financeiramente, planejar cada detalhe e viajar com mais leveza, gastando menos e aproveitando muito mais.</p>
+        <div class="hero-proof">Mais de 50 mil exemplares dos livros do Seja Minimalista, em 15 países</div>
+        <div>
           <a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Quero meu Viajante Minimalista</a>
         </div>
-        <div class="hero-note anim-up d3">Compra segura · Garantia incondicional de 7 dias</div>
+        <div class="hero-note">Compra segura pela Eduzz · Cartão, Pix ou boleto · Garantia incondicional de 7 dias</div>
       </div>
     </div>
   </div>
@@ -1318,13 +1653,22 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="stats-inner">
+  <div class="stats-inner" style="padding:0;">
     <div class="stat"><div class="stat-num">⭐ 4,9</div><div class="stat-lbl">avaliação<br>média</div></div>
     <div class="stat"><div class="stat-num">100%</div><div class="stat-lbl">prático<br>passo a passo</div></div>
     <div class="stat"><div class="stat-num">15</div><div class="stat-lbl">países<br>alcançados</div></div>
     <div class="stat"><div class="stat-num">Vitalício</div><div class="stat-lbl">acesso<br>sem prazo</div></div>
   </div>
 </div>
+
+<!-- PROVA CURTA, LOGO ABAIXO DOS NÚMEROS (trecho de depoimento que já existe na seção de depoimentos) -->
+<figure class="prova-rapida">
+  <div class="inner">
+    <span class="pr-stars" aria-label="5 estrelas">★★★★★</span>
+    <blockquote>“Estou planejando uma viagem pela Europa e nem sabia como começar, o livro foi como uma luz no fim do túnel.”</blockquote>
+    <figcaption>Carla M. <span>Versão Digital</span></figcaption>
+  </div>
+</figure>
 
 <!-- AGITAÇÃO -->
 <section class="sec warm agit-dark">
@@ -1344,7 +1688,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <!-- COLUNA DIREITA -->
       <div class="agit-right anim-up d2">
         <div class="agit-img-wrap">
-          <img src="https://static.wixstatic.com/media/940f31_24dc2bc636384642a28049e5f998a7ab~mv2.jpg"
+          <img src="https://static.wixstatic.com/media/940f31_ff49cc20c4974c3e84c1bee5c91a0d89~mv2.avif"
             alt="Viajante Minimalista: conteúdo do livro em dispositivos" width="699" height="492" loading="lazy" decoding="async">
         </div>
         <div class="agit-virada">“O problema não é falta de dinheiro. É falta de organização e planejamento. E isso tem solução.”</div>
@@ -1383,6 +1727,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </section>
 
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#C4956A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h30" stroke-dasharray="2 3"/><path d="M42 20c10-1 18-9 30-9l10-5 3 2-6 5 14 2-9 5-12 1-10 8-4-1 4-8-14 1c-4 1-6 1-6-1z"/></svg><i></i></div>
 <!-- PARA QUEM É -->
 <section class="sec" style="background:#FFAF80;">
   <div class="inner">
@@ -1394,7 +1739,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="para-col-left">
         <div class="for-grid">
           <div class="for-card anim-up d2"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Nunca mais quer adiar a viagem dos sonhos</div></div>
-          <div class="for-card anim-up d3"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Quer viagens transformadoras, inesquecíveis e significativas</div></div>
+          <div class="for-card anim-up d3"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Quer viagens inesquecíveis e significativas</div></div>
           <div class="for-card anim-up d2"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Nunca mais quer gastar mais do que o necessário</div></div>
           <div class="for-card anim-up d3"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Quer voltar com uma mala cheia de memórias e experiências únicas</div></div>
         </div>
@@ -1530,21 +1875,22 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   <div class="inner">
     <div class="sec-eyebrow anim-up d1">Veja o livro por dentro</div>
     <h2 class="sec-h2 anim-up d1">Conteúdo prático para <em>cada etapa da sua viagem</em></h2>
-    <div class="carousel-outer anim-up d2">
-      <button class="car-btn car-prev" onclick="carMove(-1)" aria-label="Anterior">&#8592;</button>
+    <div class="car-box anim-up d2" id="car-box">
+    <div class="carousel-outer">
+      <button type="button" class="car-seta ant" onclick="carMove(-1)" aria-label="Imagem anterior"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
       <div class="car-track-wrap">
         <div class="car-track" id="carTrack">
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_9da8968608594b718e5b0fb3c9296445~mv2.jpg" alt="Viajante Minimalista: perguntas básicas para definir uma compra de viagem" loading="lazy" decoding="async"></div>
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_721621aed2c64245802a789db1af0fa1~mv2.jpg" alt="Viajante Minimalista: gastos com a viagem, os 5 pilares do custo final" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_ebcb3b51cd1240339cb936c40f57aa04~mv2.jpg" alt="Viajante Minimalista: como se planejar financeiramente para viajar" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_37c94adbe31a426e851cd43268f7eac6~mv2.jpg" alt="Viajante Minimalista: método das três canetas coloridas" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_b0555669291f486bae5545e0336f29b1~mv2.jpg" alt="Viajante Minimalista: como montar uma bagagem minimalista" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_6bee50e6487645f48243d826ffd52673~mv2.jpg" alt="Viajante Minimalista: dicas para comer bem durante a viagem" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_b75140ce948c43818466130ad7abf555~mv2.jpg" alt="Viajante Minimalista: como levar dinheiro em viagens internacionais" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_477ada98983447da961d4f3dcb1793c5~mv2.jpg" alt="Viajante Minimalista: apps essenciais que facilitam sua vida na viagem" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_ebcb3b51cd1240339cb936c40f57aa04~mv2.jpg" alt="Viajante Minimalista: como se planejar financeiramente para viajar" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_37c94adbe31a426e851cd43268f7eac6~mv2.jpg" alt="Viajante Minimalista: método das três canetas coloridas" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_b0555669291f486bae5545e0336f29b1~mv2.jpg" alt="Viajante Minimalista: como montar uma bagagem minimalista" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_6bee50e6487645f48243d826ffd52673~mv2.jpg" alt="Viajante Minimalista: dicas para comer bem durante a viagem" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_b75140ce948c43818466130ad7abf555~mv2.jpg" alt="Viajante Minimalista: como levar dinheiro em viagens internacionais" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_477ada98983447da961d4f3dcb1793c5~mv2.jpg" alt="Viajante Minimalista: apps essenciais que facilitam sua vida na viagem" loading="lazy" decoding="async"></div>
         </div>
       </div>
-      <button class="car-btn car-next" onclick="carMove(1)" aria-label="Próximo">&#8594;</button>
+      <button type="button" class="car-seta prox" onclick="carMove(1)" aria-label="Próxima imagem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
     </div>
     <div class="car-dots" id="carDots">
       <button class="car-dot active" onclick="carGo(0)" aria-label="Ir para imagem 1"></button>
@@ -1556,6 +1902,8 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <button class="car-dot" onclick="carGo(6)" aria-label="Ir para imagem 7"></button>
       <button class="car-dot" onclick="carGo(7)" aria-label="Ir para imagem 8"></button>
       <button class="car-pause" id="car-pause-btn" onclick="toggleCarAutoplay()" aria-label="Pausar troca automática de imagens" aria-pressed="false"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg></button>
+    </div>
+      <div class="car-cap">O livro possui <strong>versão digital e física</strong>. Estude, aplique e consulte sempre que precisar.</div>
     </div>
     <div style="text-align:center;margin-top:28px;">
       <a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Garantir meu exemplar →</a>
@@ -1579,7 +1927,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           <div class="author-name"><strong>Alexandre Chahoud.</strong></div>
         </div>
         <div class="author-body">
-          <p class="author-text">Sou o Alexandre Chahoud, criador do Seja Minimalista. Desde 2018 trago conteúdo diário sobre minimalismo para <strong>mais de 200 mil pessoas</strong> no Instagram <strong>@seja.minimalista</strong>, ajudando pessoas a viverem com mais leveza, menos excesso e mais intenção em cada escolha. Escrevi <strong>5 livros</strong>, incluindo o best-seller <strong>Seja Minimalista</strong>, que juntos passaram de <strong>50 mil cópias em 15 países</strong>. Neste livro, eu trago o olhar minimalista, e a Mariana, a experiência de quem desenha roteiros pelo mundo. <strong>Acredito que viajar é um dos investimentos mais transformadores da vida, e que qualquer pessoa pode realizar a viagem dos sonhos com organização, planejamento e a mentalidade certa, sem precisar gastar uma fortuna ou esperar o “momento perfeito” que talvez nunca chegue.</strong></p>
+          <p class="author-text">Sou o Alexandre Chahoud, criador do Seja Minimalista. Desde 2018 trago conteúdo diário sobre minimalismo para <strong>mais de 200 mil pessoas</strong> no Instagram <strong>@seja.minimalista</strong>, ajudando pessoas a viverem com mais leveza, menos excesso e mais intenção em cada escolha. Escrevi <strong>5 livros</strong>, incluindo o best-seller <strong>Seja Minimalista</strong>, que juntos passaram de <strong>50 mil cópias em 15 países</strong>. Neste livro, eu trago o olhar minimalista, e a Mariana, a experiência de quem desenha roteiros pelo mundo. <strong>Acredito que viajar é um dos investimentos que mais mudam a vida, e que qualquer pessoa pode realizar a viagem dos sonhos com organização, planejamento e a mentalidade certa, sem precisar gastar uma fortuna ou esperar o “momento perfeito” que talvez nunca chegue.</strong></p>
         </div>
       </div>
 
@@ -1602,17 +1950,17 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#C4956A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h30" stroke-dasharray="2 3"/><path d="M42 20c10-1 18-9 30-9l10-5 3 2-6 5 14 2-9 5-12 1-10 8-4-1 4-8-14 1c-4 1-6 1-6-1z"/></svg><i></i></div>
 <!-- BÔNUS -->
 <section id="bonus" class="sec" style="background:#FAFAF8;">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>
         <div class="sec-eyebrow anim-up d1">Comprando hoje você recebe de presente</div>
-        <h2 class="sec-h2 anim-up d1">Acesso à Área VIP + bônus digitais exclusivos</h2>
+        <h2 class="sec-h2 anim-up d1">Acesso à Área VIP + 6 bônus digitais</h2>
 
         <div class="bonus-valor-box anim-up d2">
-          <div class="bonus-valor-left">Tudo isso valeria:<br><strong>R$ 197 em bônus digitais, inclusos sem custo adicional</strong></div>
-          <div class="bonus-valor-right"><span class="bonus-was">R$ 197,00</span><span class="bonus-gratis">Grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg></span></div>
+          <p class="bvx">Os 6 bônus juntos valem <span class="bvx-old">R$ 197</span>.<br>Hoje você paga <strong class="bvx-new">R$ 0,00</strong> por eles.</p>
         </div>
 
         <div class="bonus-list anim-up d3">
@@ -1629,11 +1977,11 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         <img src="https://static.wixstatic.com/media/940f31_05fb396bf8cd4739908671d71fba4773~mv2.png"
           alt="Área VIP Seja Minimalista" loading="lazy" decoding="async"
           style="width:100%;border-radius:10px;display:block;margin-bottom:18px;">
-        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:18px;">A Área VIP contém conteúdos extras e é atualizada com frequência.</p>
+        <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:18px;">Planners, ebooks e videoaulas já disponíveis na Área VIP.</p>
         <div class="vip-extra">
           <div class="vip-extra-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Conteúdo em expansão</div>
-          <h4 style="font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--ink);margin:10px 0 8px;">Os bônus acima são apenas uma parte do que você recebe.</h4>
-          <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px;">Na Área VIP você também acessa materiais extras exclusivos: planners, exercícios, videoaulas e desafios complementares.</p>
+          <h4 style="font-family:var(--font-display);font-size:16px;font-weight:400;color:var(--ink);margin:10px 0 8px;">A Área VIP tem mais do que os 6 bônus.</h4>
+          <p style="font-size:13px;color:var(--ink-soft);line-height:1.65;margin-bottom:14px;">Lá você encontra também outros materiais de apoio, como planners, exercícios e videoaulas.</p>
           <div class="vip-extra-highlight"><div class="vip-hl-item"><span class="vip-hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Acesso vitalício à Área VIP</div><div class="vip-hl-item"><span class="vip-hl-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span>Atualizações sem custo adicional</div></div>
         </div>
         <div style="text-align:center;margin-top:24px;">
@@ -1644,9 +1992,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </section>
 
-<div class="anchor-strip">Tudo isso: R$ 197 em bônus, inclusos com a sua compra hoje, sem custo adicional.</div>
+<div class="anchor-strip">Os 6 bônus e a Área VIP estão inclusos nas três versões do livro.</div>
 
 
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#C4956A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h30" stroke-dasharray="2 3"/><path d="M42 20c10-1 18-9 30-9l10-5 3 2-6 5 14 2-9 5-12 1-10 8-4-1 4-8-14 1c-4 1-6 1-6-1z"/></svg><i></i></div>
 <!-- DEPOIMENTOS -->
 <section class="sec" style="background:#B8D8E8;">
   <div class="inner">
@@ -1696,10 +2045,9 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <div class="ancora-sec">
   <div class="ancora-inner">
     <div class="ancora-price-line">
-      <div class="ancora-calc">R$ 0,25 <em style="font-size:14px;font-style:normal;font-family:-apple-system,sans-serif;color:var(--ink-muted)">por dia</em><span>menos que um café, pelo guia completo</span></div>
-      <div class="ancora-sep">·</div>
+      <div class="ancora-calc">R$ 0,21 <em style="font-size:14px;font-style:normal;font-family:-apple-system,sans-serif;color:var(--ink-muted)">por dia</em><span>no primeiro ano de leitura</span></div>
     </div>
-    <div class="ancora-compare"><strong>Uma agência de viagens cobra R$ 300–800</strong> só para planejar o roteiro. Por R$ 0,25 por dia você tem o método completo para consultar sempre que quiser.</div>
+    <div class="ancora-compare"><strong>Um pagamento único, sem mensalidade.</strong> Você lê, aplica, guarda e volta quando for planejar a próxima viagem.</div>
   </div>
 </div>
 
@@ -1707,8 +2055,8 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <div class="urgency-section">
   <div class="inner">
     <div class="urg-label">Oferta de Natal com bônus inclusos</div>
-    <h3 class="urg-h3">Garanta o seu com frete grátis e todos os bônus.</h3>
-    <p class="urg-p">Esta condição inclui bônus digitais exclusivos liberados para quem comprar enquanto esta página estiver ativa.</p>
+    <h3 class="urg-h3">O frete grátis e os bônus digitais fazem parte da oferta de Natal.</h3>
+    <p class="urg-p">Quando a oferta terminar, o livro continua à venda, mas o frete grátis e os bônus digitais (R$ 197 no total) podem deixar de ser incluídos.</p>
     <div class="urg-timer">
       <div class="urg-unit"><span class="urg-digit" id="urg-h">00</span><span class="urg-dlabel">horas</span></div>
       <span class="urg-sep">:</span>
@@ -1716,7 +2064,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <span class="urg-sep">:</span>
       <div class="urg-unit"><span class="urg-digit" id="urg-s">00</span><span class="urg-dlabel">seg</span></div>
     </div>
-    <div><a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Ver versões disponíveis ↓</a></div>
+    <div><a class="btn-gold" href="#versoes" onclick="irParaVersoes(event)">Garantir meu exemplar com bônus</a></div>
   </div>
 </div>
 
@@ -1724,12 +2072,13 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 <section class="sec" id="versoes" style="background:#F0EBF8;">
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Escolha sua versão</div>
-    <h2 class="sec-h2" style="text-align:center;max-width:480px;margin:10px auto 24px;">Comece sua jornada de viajante minimalista hoje.</h2>
+    <h2 class="sec-h2" style="text-align:center;max-width:520px;margin:10px auto 0;">Livro Viajante Minimalista digital, físico ou os dois.</h2>
+    <div id="coupon-applied-note" class="coupon-applied-note" role="status" aria-live="polite">Cupom GANHEI10 copiado. Cole no carrinho para 10% de desconto.</div>
     <div class="precos">
       <div class="pc" id="versao-digital">
         <div class="dest-tag muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Mais acessível</div>
         <div class="pc-img">
-          <a class="pc-img-link" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_1bc9368190324eb5a45aad359f4e013f~mv2.jpg/v1/crop/x_83,y_0,w_368,h_380/fill/w_359,h_371,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/digital.jpg"
+          <a class="pc-img-link" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_436b30dd6aee44a196562c9c7c050a23~mv2.avif"
             alt="Viajante Minimalista: Digital" width="359" height="371" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
@@ -1743,6 +2092,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             <li>Celular, tablet ou computador</li>
             <li>Bônus digitais inclusos</li>
             <li>Acesso vitalício</li>
+            <li class="no">Livro físico</li>
           </ul>
           <a class="pc-btn dark" href="https://chk.eduzz.com/1152731?pf=1&cupom=GANHEI10">Quero o Digital + Bônus</a>
         </div>
@@ -1750,7 +2100,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="pc" id="versao-fisica">
         <div class="dest-tag muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg> Ideal para presentear</div>
         <div class="pc-img">
-          <a class="pc-img-link" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_96f971cdf36b40769a057e88a48c3169~mv2.jpg/v1/crop/x_0,y_8,w_491,h_351/fill/w_477,h_341,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/fisico.jpg"
+          <a class="pc-img-link" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_b6915609df3f4deba6a079576cac6614~mv2.avif"
             alt="Viajante Minimalista: Físico" width="477" height="341" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
@@ -1763,6 +2113,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
             <li>Enviado pelos Correios</li>
             <li>Bônus digitais inclusos</li>
             <li>Acesso vitalício</li>
+            <li class="no">Livro digital</li>
           </ul>
           <a class="pc-btn dark" href="https://chk.eduzz.com/1222443?pf=1&cupom=GANHEI10">Quero o Físico + Bônus</a>
         </div>
@@ -1770,7 +2121,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <div class="pc dest" id="versao-combo">
         <div class="dest-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s4.5 3.8 4.5 8.2a4.5 4.5 0 0 1-9 0c0-1.5.7-2.8 1.5-3.7 0 1.3.8 2.2 1.6 2.2 1 0 1.6-.9 1.4-2.4C11.7 5.6 12 3 12 3Z"/><path d="M12 21a5.6 5.6 0 0 0 5.6-5.6"/></svg> Melhor custo-benefício · 40% OFF</div>
         <div class="pc-img">
-          <a class="pc-img-link" href="https://chk.eduzz.com/1804896?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_4f79cb9b99e84a74859bd236fa5cc881~mv2.jpg"
+          <a class="pc-img-link" href="https://chk.eduzz.com/1804896?pf=1&cupom=GANHEI10" tabindex="-1" aria-hidden="true"><img src="https://static.wixstatic.com/media/940f31_691273d85cb64d4fb3de8dc4a9002e6d~mv2.avif"
             alt="Viajante Minimalista: Combo" width="400" height="400" loading="lazy" decoding="async"></a>
         </div>
         <div class="pc-body">
@@ -1791,6 +2142,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </section>
 
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <!-- GARANTIA -->
 <section class="sec dark">
   <div class="inner">
@@ -1813,12 +2165,12 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="sec-eyebrow">Perguntas frequentes</div>
     <h2 class="sec-h2">Ainda tem dúvidas? Veja as respostas mais frequentes.</h2>
     <div class="faq-list">
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso ter muito dinheiro para viajar?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Não. O livro ensina exatamente como se organizar financeiramente para viajar dentro da sua realidade, o foco é gastar o mínimo necessário e aproveitar o máximo possível.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O livro funciona para qualquer destino?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim. O método é aplicável a qualquer viagem, nacional ou internacional, mochilão ou viagem mais confortável. O que muda é o seu perfil de viajante, e o livro te ajuda a descobrir o seu.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Posso parcelar a compra?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim, em até 12x no cartão de crédito. No Pix e boleto é à vista com o valor cheio.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Quando recebo o livro digital?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Imediatamente após a confirmação do pagamento por cartão ou Pix. O acesso chega no e-mail da compra. No boleto, em até 3 dias úteis após a compensação.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Como rastreio o livro físico?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Após o despacho você recebe o código de rastreio dos Correios no e-mail. O prazo médio de entrega é de 10 dias úteis após o envio. Frete grátis para todo o Brasil.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Tem garantia?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim, 7 dias de garantia incondicional. Se por qualquer motivo não gostar, é só me avisar, devolvo 100% sem pergunta, sem formulário complicado.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso ter muito dinheiro para viajar?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Não. O livro ensina exatamente como se organizar financeiramente para viajar dentro da sua realidade, o foco é gastar o mínimo necessário e aproveitar o máximo possível.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O livro funciona para qualquer destino?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Sim. O método é aplicável a qualquer viagem, nacional ou internacional, mochilão ou viagem mais confortável. O que muda é o seu perfil de viajante, e o livro te ajuda a descobrir o seu.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Posso parcelar a compra?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Sim, em até 12x no cartão de crédito. No Pix e boleto é à vista com o valor cheio.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Quando recebo o livro digital?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Imediatamente após a confirmação do pagamento por cartão ou Pix. O acesso chega no e-mail da compra. No boleto, em até 3 dias úteis após a compensação.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Como rastreio o livro físico?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Após o despacho você recebe o código de rastreio dos Correios no e-mail. O prazo médio de entrega é de 10 dias úteis após o envio. Frete grátis para todo o Brasil.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Tem garantia?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Sim, 7 dias de garantia incondicional. Se por qualquer motivo não gostar, é só me avisar, devolvo 100% sem pergunta, sem formulário complicado.</div></div></div>
     </div>
     <div style="text-align:center;margin-top:40px;">
       <p style="font-family:var(--font-display);font-size:18px;color:var(--ink-soft);margin-bottom:20px;font-style:italic;">Sua próxima viagem dos sonhos começa com uma decisão.</p>
@@ -1827,6 +2179,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   </div>
 </section>
 
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <!-- RODAPÉ -->
 <footer class="footer">
   <div class="inner">
@@ -1892,8 +2245,12 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </div>
 
 <script>
-function irParaVersoes(e){
-  if(e)e.preventDefault();
+function irParaVersoes(e, fromCoupon){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(fromCoupon){
+    var nota=document.getElementById("coupon-applied-note");
+    if(nota){ nota.classList.add("show"); clearTimeout(nota._hideTimer); nota._hideTimer=setTimeout(function(){nota.classList.remove("show");},6000); }
+  }
   var isMobile = window.matchMedia('(max-width:720px)').matches;
   var el = document.getElementById(isMobile ? 'versao-fisica' : 'versoes');
   if(!el) return;
@@ -1972,6 +2329,19 @@ function irParaVersoes(e){
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els = document.querySelectorAll('.anim-up');
+  /* quando a entrada termina, tira .anim-up e o atraso: o card volta a ter o hover e a transição próprios */
+  function liberarReveal(el){
+    var feito=false;
+    function limpar(){
+      if(feito) return; feito=true;
+      el.removeEventListener('transitionend',onEnd);
+      el.classList.remove('anim-up','d1','d2','d3','d4','d5');
+      el.style.transitionDelay='';
+    }
+    function onEnd(e){ if(e.target===el && e.propertyName==='opacity') limpar(); }
+    el.addEventListener('transitionend',onEnd);
+    setTimeout(limpar,1700);
+  }
   if(reduced || !('IntersectionObserver' in window)){
     els.forEach(function(el){ el.classList.add('in-view'); });
     return;
@@ -1980,6 +2350,7 @@ function irParaVersoes(e){
     entries.forEach(function(entry){
       if(entry.isIntersecting){
         entry.target.classList.add('in-view');
+        liberarReveal(entry.target);
         io.unobserve(entry.target);
       }
     });
@@ -2217,10 +2588,10 @@ function copiarCupom(e){
     medir();
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(codigo)
-        .then(function(){ feedback(true); medirCopia(); })
-        .catch(function(){ var ok=copiaAntiga(); feedback(ok); if(ok) medirCopia(); });
+        .then(function(){ feedback(true); medirCopia(); irParaVersoes(null,true); })
+        .catch(function(){ var ok=copiaAntiga(); feedback(ok); if(ok){ medirCopia(); irParaVersoes(null,true); } });
     } else {
-      var ok=copiaAntiga(); feedback(ok); if(ok) medirCopia();
+      var ok=copiaAntiga(); feedback(ok); if(ok){ medirCopia(); irParaVersoes(null,true); }
     }
   }
   function deveCopiar(alvo){
@@ -2271,6 +2642,92 @@ function copiarCupom(e){
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('cards-fora',!e.isIntersecting); }); },{rootMargin:'60px'});
   document.querySelectorAll('.pc').forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+/* contadores animados da faixa de números (mesmo comportamento da home) */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    var raw=el.textContent.trim();
+    var m=raw.match(/^([^\\d]*)(\\d[\\d.,]*)([^\\d]*)$/); if(!m) return;
+    var prefix=m[1],numStr=m[2],suffix=m[3];
+    var hasComma=numStr.indexOf(',')>-1;
+    var clean=numStr.replace(/\\./g,'').replace(',','.');
+    var target=parseFloat(clean); if(isNaN(target)) return;
+    var decimals=hasComma?(clean.split('.')[1]||'').length:0;
+    function fmt(v){var s=v.toFixed(decimals); if(decimals>0) s=s.replace('.',','); return prefix+s+suffix;}
+    if(reduced){el.textContent=fmt(target);return;}
+    var start=null,dur=1400;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e);
+      if(p<1) requestAnimationFrame(step); else el.textContent=fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  var els=document.querySelectorAll('.stats-bar .stat-num');
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){animateCount(x.target);o.unobserve(x.target);}});},{threshold:.5});
+    els.forEach(function(el){o.observe(el);});
+  } else { els.forEach(animateCount); }
+})();
+</script>
+<script>
+/* carrossel "livro por dentro": mesmo comportamento da home (pausa, mouse/foco, deslizar, setas do teclado, só roda à vista) */
+(function(){
+  var track=document.getElementById('carTrack'), box=document.getElementById('car-box');
+  if(!track||!box) return;
+  var TOTAL=track.children.length, idx=0, timer=null, paused=false, hover=false, focus=false, visible=true;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ if(typeof carTimer!=='undefined'&&carTimer){ clearInterval(carTimer); carTimer=null; } }catch(e){}
+  var btn=document.getElementById('car-pause-btn');
+  var ICON_PAUSE='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg>';
+  var ICON_PLAY='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5 L9 5 L1 9.5 Z"/></svg>';
+  var imgs=track.querySelectorAll('img');
+  function carga(i){ var im=imgs[(i+TOTAL)%TOTAL]; if(im&&im.dataset&&im.dataset.src){ im.src=im.dataset.src; im.removeAttribute('data-src'); } }
+  function render(){
+    carga(idx); carga(idx+1);
+    track.style.transform='translateX(-'+idx*100+'%)';
+    box.querySelectorAll('.car-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
+  }
+  function start(){
+    clearInterval(timer); timer=null;
+    if(reduced||paused||hover||focus||!visible) return;
+    timer=setInterval(function(){ go((idx+1)%TOTAL,true); },4000);
+  }
+  function go(i,auto){ idx=(i+TOTAL)%TOTAL; render(); start(); }
+  window.carUpdate=render;
+  window.carMove=function(d){ go(idx+d); };
+  window.carGo=function(i){ go(i); };
+  window.toggleCarAutoplay=function(){
+    paused=!paused;
+    if(btn){ btn.innerHTML=paused?ICON_PLAY:ICON_PAUSE; btn.setAttribute('aria-pressed',paused?'true':'false');
+      btn.setAttribute('aria-label',paused?'Retomar troca automática de imagens':'Pausar troca automática de imagens'); }
+    start();
+  };
+  if(btn&&reduced) btn.hidden=true;
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    box.addEventListener('mouseenter',function(){ hover=true; start(); });
+    box.addEventListener('mouseleave',function(){ hover=false; start(); });
+  }
+  box.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches(':focus-visible')){ focus=true; start(); } });
+  box.addEventListener('focusout',function(){ focus=false; start(); });
+  var x0=null,y0=null;
+  box.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+  box.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){ go(idx+(dx<0?1:-1)); }
+  },{passive:true});
+  box.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') go(idx+1); else if(e.key==='ArrowLeft') go(idx-1);
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible=en[0].isIntersecting; start(); },{threshold:.2}).observe(box);
+  }
+  render(); start();
 })();
 </script>
 </body>
