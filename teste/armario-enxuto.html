@@ -1357,6 +1357,26 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   .motivo-desc{font-size:15.5px;line-height:1.55;grid-row:auto;grid-column:auto;}
 }
 </style>
+<style id="etapa5-paraquem">
+/* ===== etapa 5: "para quem é" no padrão da home (lista com marcadores + divisor) ===== */
+.ramo-div{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:14px;height:44px;margin:-22px 0;pointer-events:none;}
+.ramo-div i{flex:0 1 170px;height:1px;background:linear-gradient(90deg,transparent,rgba(196,136,111,.65));}
+.ramo-div i:last-child{background:linear-gradient(270deg,transparent,rgba(196,136,111,.65));}
+.ramo-div svg{flex:none;display:block;}
+@media(max-width:640px){.ramo-div i{flex-basis:60px;}}
+.qual-cards{display:flex;flex-direction:column;gap:0;margin-top:28px;position:relative;padding-left:36px;}
+.qual-cards::before{content:'';position:absolute;left:11px;top:10px;bottom:10px;width:1px;background:linear-gradient(180deg,var(--rose),rgba(196,136,111,.12));}
+.qual-card{background:none;border:none;padding:20px 0;display:block;position:relative;border-bottom:.5px solid var(--border);border-radius:0!important;}
+.qual-card:last-child{border-bottom:none;}
+.qual-check{position:absolute;left:-36px;top:22px;width:24px;height:24px;border-radius:50%;background:var(--cream);border:1.5px solid var(--rose);display:flex;align-items:center;justify-content:center;transition:background .3s ease;}
+.qual-check svg{width:10px;height:10px;stroke:var(--rose-text);stroke-width:2.5;fill:none;transition:stroke .3s ease;}
+.qual-card:hover .qual-check{background:var(--rose);}
+.qual-card:hover .qual-check svg{stroke:#fff;}
+.qual-text{font-family:var(--font-display);font-size:19px;font-style:italic;color:var(--ink);line-height:1.55;transition:color .3s ease;}
+.qual-card:hover .qual-text{color:var(--rose-text);}
+.sec.alt .pullquote{border-left:0;border:1px solid rgba(196,136,111,.45);border-radius:12px;padding:16px 22px;background:rgba(196,136,111,.07);}
+@media(max-width:720px){.qual-text{font-size:18px;}.qual-card{padding:18px 0;}}
+</style>
 </head>
 <body>
 
@@ -1505,17 +1525,18 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- PARA QUEM É -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#C4886F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 7.5c0-3 3.2-3.8 3.7-1.6.4 1.8-1.7 2.2-3.7 3.9"/><path d="M60 10l-24 12q-2 1.3 0 2h48q2-1.3 0-2L60 10z"/></svg><i></i></div>
 <section class="sec alt">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>
         <div class="sec-eyebrow anim-up d1">Este livro foi escrito para você</div>
         <h2 class="sec-h2 anim-up d1">Para quem quer se vestir com confiança, sem complicação.</h2>
-        <div class="for-grid">
-          <div class="for-card anim-up d2"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Está cansada de se sentir mal quando veste suas roupas</div></div>
-          <div class="for-card anim-up d3"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Fica horas olhando pro armário “perdida” e acaba vestindo sempre as mesmas peças</div></div>
-          <div class="for-card anim-up d2"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Tem dúvidas sobre o que usar em ocasiões importantes</div></div>
-          <div class="for-card anim-up d3"><div class="for-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2 11 15l5-6"/></svg></div><div class="for-text">Quer ter seu próprio estilo mas não sabe como montar um armário que funciona</div></div>
+        <div class="qual-cards">
+          <div class="qual-card anim-up d2"><div class="qual-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><div class="qual-text">Está cansada de se sentir mal quando veste suas roupas</div></div>
+          <div class="qual-card anim-up d2"><div class="qual-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><div class="qual-text">Fica horas olhando pro armário “perdida” e acaba vestindo sempre as mesmas peças</div></div>
+          <div class="qual-card anim-up d2"><div class="qual-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><div class="qual-text">Tem dúvidas sobre o que usar em ocasiões importantes</div></div>
+          <div class="qual-card anim-up d2"><div class="qual-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div><div class="qual-text">Quer ter seu próprio estilo mas não sabe como montar um armário que funciona</div></div>
         </div>
         <div style="margin-top:28px;"><a class="btn-rose anim-up d4" href="#versoes" onclick="irParaVersoes(event)">Esse é o meu caso, quero começar</a></div>
       </div>
