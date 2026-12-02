@@ -1530,6 +1530,13 @@ section:has(.faq-list) > .inner > .sec-h2{margin-top:0!important;}
 @media(min-width:721px){section:has(.faq-list) > .inner > .sec-h2{text-align:left!important;}}
 @media(max-width:720px){.gar-grid{gap:24px;}}
 </style>
+<style id="etapa14-rodape">
+/* ===== etapa 14: rodapé no padrão da home ===== */
+.footer{position:relative;overflow:hidden;isolation:isolate;}
+.footer::before{content:'';position:absolute;z-index:-1;pointer-events:none;right:-80px;bottom:-50px;width:300px;height:225px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Cg fill='none' stroke='%23E8C4B4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M200 112 C200 70 238 62 244 92 C248 112 222 112 214 128'/%3E%3Cpath d='M214 128 L40 226 Q22 238 44 244 L356 244 Q378 238 360 226 L214 128'/%3E%3Cpath d='M60 244 C90 236 150 236 200 244' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;opacity:.12;transform:rotate(-10deg);}
+@media(min-width:721px){.footer-divider{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.footer-divider > span{text-align:right;}}
+@media(max-width:720px){.footer::before{width:200px;height:150px;right:-60px;bottom:-30px;}}
+</style>
 </head>
 <body>
 
@@ -2075,6 +2082,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- RODAPÉ -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <footer class="footer">
   <div class="inner">
     <div class="footer-grid">
