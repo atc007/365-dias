@@ -8,7 +8,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1C1C1A">
 <!-- Segurança -->
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -2747,6 +2747,10 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   .t-counter .t-stat-label{font-size:9.5px!important;letter-spacing:.1em!important;margin-top:5px!important;line-height:1.3;text-align:center;}
 }
 </style>
+<style id="coupon-note">
+.coupon-applied-note{display:none;max-width:420px;margin:16px auto 0;text-align:center;font-size:13px;font-weight:600;color:#3D6B3D;background:#E3EFE3;border:1px solid #B8D4B8;border-radius:20px;padding:8px 18px;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;}
+.coupon-applied-note.show{display:block;opacity:1;transform:translateY(0);}
+</style>
 </head><style id="tema-natal">
 /* ══ TEMA NATAL: barra vermelha com pisca-pisca e flocos, cupom e faixa de oferta combinando ══ */
 html[data-tema="natal"]{
@@ -3254,6 +3258,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Escolha sua versão</div>
     <h2 class="sec-h2" style="text-align:center;max-width:520px;margin:10px auto 0;">Livro 365 Dias Minimalistas em PDF (digital), físico ou os dois.</h2>
+    <div id="coupon-applied-note" class="coupon-applied-note" role="status" aria-live="polite">Cupom GANHEI10 copiado. Cole no carrinho para 10% de desconto.</div>
     <div class="precos">
       <div class="pc" id="versao-digital">
         <div class="dest-badge muted"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M14.3 9.4c-.4-.7-1.3-1.1-2.3-1.1-1.4 0-2.3.7-2.3 1.7 0 2.4 4.8 1.2 4.8 3.7 0 1.1-1 1.9-2.5 1.9-1.2 0-2.1-.5-2.5-1.2"/><path d="M12 6.8v10.4"/></svg> Mais acessível</span></div>
@@ -3455,7 +3460,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 <script>
 /* SCROLL */
-function irParaVersoes(e){
+function irParaVersoes(e, fromCoupon){
   if(e) e.preventDefault();
   var isMobile = window.matchMedia('(max-width:720px)').matches;
   var el = document.getElementById(isMobile ? 'versao-fisica' : 'versoes');
@@ -3488,6 +3493,14 @@ function irParaVersoes(e){
     }
     el.classList.add('pc-highlight');
     setTimeout(function(){el.classList.remove('pc-highlight');},1800);
+  }
+  if(fromCoupon){
+    var note=document.getElementById('coupon-applied-note');
+    if(note){
+      note.classList.add('show');
+      clearTimeout(note._hideTimer);
+      note._hideTimer=setTimeout(function(){note.classList.remove('show');},6000);
+    }
   }
 }
 
