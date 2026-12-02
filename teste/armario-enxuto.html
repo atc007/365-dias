@@ -1537,6 +1537,17 @@ section:has(.faq-list) > .inner > .sec-h2{margin-top:0!important;}
 @media(min-width:721px){.footer-divider{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;}.footer-divider > span{text-align:right;}}
 @media(max-width:720px){.footer::before{width:200px;height:150px;right:-60px;bottom:-30px;}}
 </style>
+<style id="etapa15-movimento">
+/* ===== etapa 15: movimento de entrada igual ao da home ===== */
+.anim-up{transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);will-change:opacity,transform;}
+.anim-up.in-view{transform:translateY(0);}
+.d1.in-view{transition-delay:.07s;}.d2.in-view{transition-delay:.14s;}.d3.in-view{transition-delay:.21s;}.d4.in-view{transition-delay:.28s;}.d5.in-view{transition-delay:.35s;}
+@media(prefers-reduced-motion:reduce){.anim-up{opacity:1!important;transform:none!important;transition:none!important;}}
+</style>
+<style id="etapa15-cupom-nota">
+.coupon-applied-note{display:none;max-width:420px;margin:16px auto 0;text-align:center;font-size:13px;font-weight:600;color:#3D6B3D;background:#E3EFE3;border:1px solid #B8D4B8;border-radius:14px;padding:8px 18px;opacity:0;transform:translateY(-6px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;}
+.coupon-applied-note.show{display:block;opacity:1;transform:translateY(0);}
+</style>
 </head>
 <body>
 
@@ -1796,10 +1807,10 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         <div class="car-track" id="carTrack">
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_0093452946b84168b75df6aa979e08f9~mv2.jpg" alt="Interior do livro Armário Enxuto: página 1" loading="lazy" decoding="async"></div>
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_52a0b24d31a2447d8ffe9b30d06d6fa6~mv2.jpg" alt="Interior do livro Armário Enxuto: página 2" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_12e89dec2b054bb58eb77208f11c191f~mv2.jpg" alt="Interior do livro Armário Enxuto: página 3" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_1070052ee3644b299d7263f27b3efc78~mv2.jpg" alt="Interior do livro Armário Enxuto: página 4" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_01370172ed17402787c6fb88072ec0f7~mv2.jpg" alt="Interior do livro Armário Enxuto: página 5" loading="lazy" decoding="async"></div>
-          <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_d674809512fc45dfabc6588303049c0b~mv2.jpg" alt="Interior do livro Armário Enxuto: página 6" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_12e89dec2b054bb58eb77208f11c191f~mv2.jpg" alt="Interior do livro Armário Enxuto: página 3" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_1070052ee3644b299d7263f27b3efc78~mv2.jpg" alt="Interior do livro Armário Enxuto: página 4" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_01370172ed17402787c6fb88072ec0f7~mv2.jpg" alt="Interior do livro Armário Enxuto: página 5" loading="lazy" decoding="async"></div>
+          <div class="car-slide"><img data-src="https://static.wixstatic.com/media/940f31_d674809512fc45dfabc6588303049c0b~mv2.jpg" alt="Interior do livro Armário Enxuto: página 6" loading="lazy" decoding="async"></div>
         </div>
       </div>
       <button type="button" class="car-seta prox" onclick="carMove(1)" aria-label="Próxima imagem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
@@ -1966,6 +1977,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
   <div class="inner">
     <div class="sec-eyebrow" style="justify-content:center;">Escolha sua versão</div>
     <h2 class="sec-h2" style="text-align:center;max-width:520px;margin:10px auto 0;">Livro Armário Enxuto digital, físico ou os dois.</h2>
+    <div id="coupon-applied-note" class="coupon-applied-note" role="status" aria-live="polite">Cupom GANHEI10 copiado. Cole no carrinho para 10% de desconto.</div>
     <div class="precos" style="max-width:960px;">
 
       <!-- DIGITAL -->
@@ -2158,8 +2170,12 @@ function toggleCarAutoplay(){
   }
 }
 
-function irParaVersoes(e){
-  if(e)e.preventDefault();
+function irParaVersoes(e, fromCoupon){
+  if(e&&e.preventDefault)e.preventDefault();
+  if(fromCoupon){
+    var nota=document.getElementById("coupon-applied-note");
+    if(nota){ nota.classList.add("show"); clearTimeout(nota._hideTimer); nota._hideTimer=setTimeout(function(){nota.classList.remove("show");},6000); }
+  }
   var isMobile = window.matchMedia('(max-width:720px)').matches;
   var el = document.getElementById(isMobile ? 'versao-fisica' : 'versoes');
   if(!el) return;
@@ -2353,6 +2369,19 @@ function irParaVersoes(e){
 (function(){
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els = document.querySelectorAll('.anim-up');
+  /* quando a entrada termina, tira .anim-up e o atraso: o card volta a ter o hover e a transição próprios */
+  function liberarReveal(el){
+    var feito=false;
+    function limpar(){
+      if(feito) return; feito=true;
+      el.removeEventListener('transitionend',onEnd);
+      el.classList.remove('anim-up','d1','d2','d3','d4','d5');
+      el.style.transitionDelay='';
+    }
+    function onEnd(e){ if(e.target===el && e.propertyName==='opacity') limpar(); }
+    el.addEventListener('transitionend',onEnd);
+    setTimeout(limpar,1700);
+  }
   if(reduced || !('IntersectionObserver' in window)){
     els.forEach(function(el){ el.classList.add('in-view'); });
     return;
@@ -2361,6 +2390,7 @@ function irParaVersoes(e){
     entries.forEach(function(entry){
       if(entry.isIntersecting){
         entry.target.classList.add('in-view');
+        liberarReveal(entry.target);
         io.unobserve(entry.target);
       }
     });
@@ -2550,10 +2580,10 @@ function copiarCupom(e){
     medir();
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(codigo)
-        .then(function(){ feedback(true); medirCopia(); })
-        .catch(function(){ var ok=copiaAntiga(); feedback(ok); if(ok) medirCopia(); });
+        .then(function(){ feedback(true); medirCopia(); irParaVersoes(null,true); })
+        .catch(function(){ var ok=copiaAntiga(); feedback(ok); if(ok){ medirCopia(); irParaVersoes(null,true); } });
     } else {
-      var ok=copiaAntiga(); feedback(ok); if(ok) medirCopia();
+      var ok=copiaAntiga(); feedback(ok); if(ok){ medirCopia(); irParaVersoes(null,true); }
     }
   }
   function deveCopiar(alvo){
@@ -2647,7 +2677,10 @@ function copiarCupom(e){
   var btn=document.getElementById('car-pause-btn');
   var ICON_PAUSE='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg>';
   var ICON_PLAY='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5 L9 5 L1 9.5 Z"/></svg>';
+  var imgs=track.querySelectorAll('img');
+  function carga(i){ var im=imgs[(i+TOTAL)%TOTAL]; if(im&&im.dataset&&im.dataset.src){ im.src=im.dataset.src; im.removeAttribute('data-src'); } }
   function render(){
+    carga(idx); carga(idx+1);
     track.style.transform='translateX(-'+idx*100+'%)';
     box.querySelectorAll('.car-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
   }
