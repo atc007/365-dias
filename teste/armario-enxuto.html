@@ -1283,6 +1283,27 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   .hero-proof{margin-bottom:22px;}
 }
 </style>
+<style id="etapa2-stats">
+/* ===== etapa 2: faixa de números + prova rápida no padrão da home ===== */
+.stat{padding:8px 32px;}
+.stat-num{font-size:26px;font-variant-numeric:tabular-nums;}
+.stat-lbl{font-size:12px;line-height:1.45;}
+.prova-rapida{margin:0;background:var(--bg-page);padding:44px 0 44px;text-align:center;}
+.prova-rapida .inner{max-width:760px;padding:0 var(--sec-h);}
+.pr-stars{display:block;color:var(--rose-dark);letter-spacing:.2em;font-size:15px;margin-bottom:12px;}
+.prova-rapida blockquote{margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(20px,2.4vw,27px);line-height:1.4;color:var(--ink);text-wrap:balance;}
+.prova-rapida figcaption{margin-top:14px;font-size:14px;color:var(--ink-soft);}
+.prova-rapida figcaption span{margin-left:10px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;font-size:12px;color:var(--ink-muted-light);white-space:nowrap;}
+@media(max-width:720px){
+  .stats-bar{padding:24px 18px;}
+  .stat{padding:10px 8px;}
+  .stat-num{font-size:23px;}
+  .prova-rapida{padding:36px 0 36px;}
+  .prova-rapida .inner{padding:0 22px;}
+  .prova-rapida blockquote{font-size:20px;}
+  .prova-rapida figcaption span{display:inline-block;margin:6px 0 0 0;}
+}
+</style>
 </head>
 <body>
 
@@ -1345,13 +1366,22 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="inner">
+  <div class="inner" style="padding:0;">
     <div class="stat"><div class="stat-num">+140</div><div class="stat-lbl">páginas de<br>conteúdo prático</div></div>
     <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">capítulos de<br>autoconhecimento</div></div>
     <div class="stat"><div class="stat-num">⭐ 4,9</div><div class="stat-lbl">avaliação<br>média</div></div>
-    <div class="stat"><div class="stat-num">Vitalício</div><div class="stat-lbl">acesso<br>sem prazo</div></div>
+    <div class="stat"><div class="stat-num">15</div><div class="stat-lbl">países<br>alcançados</div></div>
   </div>
 </div>
+
+<!-- PROVA CURTA, LOGO ABAIXO DOS NÚMEROS (depoimento que já existe na seção de depoimentos) -->
+<figure class="prova-rapida">
+  <div class="inner">
+    <span class="pr-stars" aria-label="5 estrelas">★★★★★</span>
+    <blockquote>“Os exercícios do livro me ajudaram a entender meu estilo de verdade. Nunca mais comprei por impulso.”</blockquote>
+    <figcaption>Juliana M., Belo Horizonte, MG <span>Livro Físico</span></figcaption>
+  </div>
+</figure>
 
 <!-- AGITAÇÃO — O PROBLEMA -->
 <section class="sec agit-sec agit-dark">
@@ -2336,6 +2366,36 @@ function copiarCupom(e){
   if(!('IntersectionObserver' in window)) return;
   var io=new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('cards-fora',!e.isIntersecting); }); },{rootMargin:'60px'});
   document.querySelectorAll('.pc').forEach(function(c){ io.observe(c); });
+})();
+</script>
+<script>
+/* contadores animados da faixa de números (mesmo comportamento da home) */
+(function(){
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el){
+    var raw=el.textContent.trim();
+    var m=raw.match(/^([^\d]*)(\d[\d.,]*)([^\d]*)$/); if(!m) return;
+    var prefix=m[1],numStr=m[2],suffix=m[3];
+    var hasComma=numStr.indexOf(',')>-1;
+    var clean=numStr.replace(/\./g,'').replace(',','.');
+    var target=parseFloat(clean); if(isNaN(target)) return;
+    var decimals=hasComma?(clean.split('.')[1]||'').length:0;
+    function fmt(v){var s=v.toFixed(decimals); if(decimals>0) s=s.replace('.',','); return prefix+s+suffix;}
+    if(reduced){el.textContent=fmt(target);return;}
+    var start=null,dur=1400;
+    function step(ts){
+      if(!start) start=ts;
+      var p=Math.min((ts-start)/dur,1),e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e);
+      if(p<1) requestAnimationFrame(step); else el.textContent=fmt(target);
+    }
+    requestAnimationFrame(step);
+  }
+  var els=document.querySelectorAll('.stats-bar .stat-num');
+  if('IntersectionObserver' in window){
+    var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){animateCount(x.target);o.unobserve(x.target);}});},{threshold:.5});
+    els.forEach(function(el){o.observe(el);});
+  } else { els.forEach(animateCount); }
 })();
 </script>
 </body>
