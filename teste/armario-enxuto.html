@@ -1518,6 +1518,18 @@ section:has(#carTrack) > .inner > .sec-h2{text-align:center;max-width:1040px;mar
 .pc-urgency-note{margin-top:12px!important;}
 @media(max-width:720px){.pc-urgency-note{margin-top:6px!important;}}
 </style>
+<style id="etapa13-garantia-faq">
+/* ===== etapa 13: garantia + FAQ no padrão da home ===== */
+.curva-div{position:relative;z-index:3;height:34px;margin-top:-33px;pointer-events:none;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C240 2 480 2 720 22 S1200 42 1440 14 V40 H0Z'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+.curva-div.c-escura{background:var(--ink)}
+@media(max-width:640px){.curva-div{height:24px;margin-top:-23px;}}
+.faq-list{margin-top:28px;}
+.faq-q,.faq-a-inner{padding-left:0;}
+section:has(.faq-list) > .inner > .sec-h2{margin-top:0!important;}
+@media(min-width:721px){section:has(.faq-list) > .inner > .sec-h2{text-align:left!important;}}
+@media(max-width:720px){.gar-grid{gap:24px;}}
+</style>
 </head>
 <body>
 
@@ -2025,6 +2037,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- GARANTIA -->
+<div class="curva-div c-escura" aria-hidden="true"></div>
 <section class="sec dark">
   <div class="inner">
     <div class="gar-grid">
@@ -2046,13 +2059,13 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="sec-eyebrow">Perguntas frequentes</div>
     <h2 class="sec-h2">Tire suas dúvidas</h2>
     <div class="faq-list">
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O livro é para qualquer tipo de corpo?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim. O livro aborda os diferentes biotipos e como cada silhueta pode construir um armário funcional e estiloso do seu jeito, sem padrão imposto, sem julgamento.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso ter muito dinheiro para montar um armário enxuto?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Não. O método ensina a comprar melhor e menos, não mais. O foco é qualidade, funcionalidade e conexão com o seu estilo. Você vai economizar dinheiro, não gastar mais.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Posso parcelar a compra?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim. O pagamento por cartão de crédito pode ser parcelado em até 12x. No Pix e boleto é à vista com o valor cheio.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Quando recebo o livro digital?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Imediatamente após a confirmação do pagamento no cartão ou Pix. No boleto, em até 3 dias úteis após a compensação. O acesso chega no e-mail informado na compra.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O acesso digital tem prazo?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Não. O acesso é vitalício: você compra uma vez e pode consultar para sempre. Ótimo para rever os capítulos sempre que precisar renovar o armário.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso me desfazer de tudo que tenho?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Não. O método não é radical. Você mantém o que ama e faz sentido para a sua vida hoje, sem extremismos, no seu ritmo. O livro te ajuda a tomar decisões com mais clareza, não a jogar tudo fora.</div></div></div>
-      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Como rastreio o livro físico?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Após o despacho você recebe o código de rastreio dos Correios no e-mail da compra. O prazo médio de entrega é de 10 dias úteis. Frete grátis para todo o Brasil.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O livro é para qualquer tipo de corpo?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Sim. O livro aborda os diferentes biotipos e como cada silhueta pode construir um armário funcional e estiloso do seu jeito, sem padrão imposto, sem julgamento.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso ter muito dinheiro para montar um armário enxuto?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Não. O método ensina a comprar melhor e menos, não mais. O foco é qualidade, funcionalidade e conexão com o seu estilo. Você vai economizar dinheiro, não gastar mais.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Posso parcelar a compra?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Sim. O pagamento por cartão de crédito pode ser parcelado em até 12x. No Pix e boleto é à vista com o valor cheio.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Quando recebo o livro digital?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Imediatamente após a confirmação do pagamento no cartão ou Pix. No boleto, em até 3 dias úteis após a compensação. O acesso chega no e-mail informado na compra.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O acesso digital tem prazo?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Não. O acesso é vitalício: você compra uma vez e pode consultar para sempre. Ótimo para rever os capítulos sempre que precisar renovar o armário.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso me desfazer de tudo que tenho?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Não. O método não é radical. Você mantém o que ama e faz sentido para a sua vida hoje, sem extremismos, no seu ritmo. O livro te ajuda a tomar decisões com mais clareza, não a jogar tudo fora.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Como rastreio o livro físico?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-a"><div class="faq-a-inner">Após o despacho você recebe o código de rastreio dos Correios no e-mail da compra. O prazo médio de entrega é de 10 dias úteis. Frete grátis para todo o Brasil.</div></div></div>
     </div>
     <div style="text-align:center;margin-top:40px;">
       <p style="font-family:var(--font-display);font-size:18px;color:var(--ink-soft);margin-bottom:20px;font-style:italic;">Sua relação com o guarda-roupa muda quando você muda sua relação com você mesma.</p>
