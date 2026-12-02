@@ -1415,6 +1415,36 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   .cap-roman{width:52px;min-width:52px;font-size:20px;}
 }
 </style>
+<style id="etapa8-carrossel">
+/* ===== etapa 8: carrossel "livro por dentro" no padrão da home ===== */
+section:has(#carTrack) > .inner > .sec-eyebrow{justify-content:center;}
+section:has(#carTrack) > .inner > .sec-h2{text-align:center;max-width:900px;margin:10px auto 20px;}
+.car-box{background:var(--ink);border-radius:20px;overflow:hidden;border:1px solid rgba(196,136,111,.28);box-shadow:0 20px 46px rgba(0,0,0,.22);max-width:900px;margin:28px auto 0;position:relative;}
+.car-box .carousel-outer{margin:0;gap:0;display:block;position:relative;}
+.car-box .car-track-wrap{border-radius:0!important;}
+.car-box .car-slide img{border-radius:0;height:460px;}
+.car-seta{position:absolute;top:calc(50% - 16px);z-index:3;width:32px;height:32px;padding:0;border:none;border-radius:50%;background:rgba(20,20,18,.38);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:.72;transition:opacity .2s,background .2s;-webkit-tap-highlight-color:transparent;}
+.car-seta svg{width:14px;height:14px;display:block;}
+.car-seta.ant{left:8px;}.car-seta.prox{right:8px;}
+.car-seta:hover{opacity:1;background:rgba(20,20,18,.6);}
+.car-seta:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:2px;}
+.car-box .car-dots{padding:16px 16px 6px;gap:7px;align-items:center;}
+.car-box .car-dot::after{width:7px;height:7px;background:#4F403A;}
+.car-box .car-dot.active::after{background:var(--rose);width:20px;border-radius:4px;transform:translate(-50%,-50%);}
+.car-box .car-pause{background:none;border:none;color:#9A8A83;margin-left:6px;}
+.car-box .car-pause:hover{background:none;color:var(--rose-light);}
+.car-box .car-pause[hidden]{display:none;}
+.car-cap{padding:8px 20px 18px;font-size:13px;color:#B0A09A;text-align:center;line-height:1.5;}
+.car-cap strong{color:var(--cream-dark);font-weight:600;}
+@media(max-width:720px){
+  .car-box{margin:24px calc(50% - 50vw) 0;border-radius:0;border-left:0;border-right:0;max-width:none;}
+  .car-box .car-slide img{height:300px;}
+  .car-box .car-dots{padding:9px 16px 7px;}
+  .car-cap{padding:4px 14px 12px;font-size:14px;}
+  .car-seta{width:28px;height:28px;opacity:.62;}.car-seta.ant{left:6px;}.car-seta.prox{right:6px;}
+}
+@media(prefers-reduced-motion:reduce){.car-track{transition:none;}}
+</style>
 </head>
 <body>
 
@@ -1667,8 +1697,9 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <h2 class="sec-h2 anim-up d1">Conteúdo recheado de <em>exercícios, checklists e orientações práticas</em></h2>
 
     <!-- CARROSSEL -->
-    <div class="carousel-outer anim-up d2">
-      <button class="car-btn car-prev" onclick="carMove(-1)" aria-label="Anterior">&#8592;</button>
+    <div class="car-box anim-up d2" id="car-box">
+    <div class="carousel-outer">
+      <button type="button" class="car-seta ant" onclick="carMove(-1)" aria-label="Imagem anterior"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
       <div class="car-track-wrap">
         <div class="car-track" id="carTrack">
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_0093452946b84168b75df6aa979e08f9~mv2.jpg" alt="Interior do livro Armário Enxuto: página 1" loading="lazy" decoding="async"></div>
@@ -1679,7 +1710,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
           <div class="car-slide"><img src="https://static.wixstatic.com/media/940f31_d674809512fc45dfabc6588303049c0b~mv2.jpg" alt="Interior do livro Armário Enxuto: página 6" loading="lazy" decoding="async"></div>
         </div>
       </div>
-      <button class="car-btn car-next" onclick="carMove(1)" aria-label="Próximo">&#8594;</button>
+      <button type="button" class="car-seta prox" onclick="carMove(1)" aria-label="Próxima imagem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
     </div>
 
     <!-- DOTS -->
@@ -1692,12 +1723,13 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
       <button class="car-dot" onclick="carGo(5)" aria-label="Ir para imagem 6"></button>
       <button class="car-pause" id="car-pause-btn" onclick="toggleCarAutoplay()" aria-label="Pausar troca automática de imagens" aria-pressed="false"><svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg></button>
     </div>
+      <div class="car-cap">O livro possui <strong>versão digital e física</strong>. Estude, aplique e consulte sempre que precisar.</div>
+    </div>
 
     <div style="text-align:center;margin-top:32px;">
       <a class="btn-rose" href="#versoes" onclick="irParaVersoes(event)">Quero meu Armário Enxuto</a>
     </div>
 
-    <p style="text-align:center;font-size:14px;color:var(--ink-soft);margin-top:16px;">O livro possui versão digital e física. Estude, aplique e consulte sempre que precisar.</p>
   </div>
 </section>
 
@@ -2508,6 +2540,59 @@ function copiarCupom(e){
     var o=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){animateCount(x.target);o.unobserve(x.target);}});},{threshold:.5});
     els.forEach(function(el){o.observe(el);});
   } else { els.forEach(animateCount); }
+})();
+</script>
+<script>
+/* carrossel "livro por dentro": mesmo comportamento da home (pausa, mouse/foco, deslizar, setas do teclado, só roda à vista) */
+(function(){
+  var track=document.getElementById('carTrack'), box=document.getElementById('car-box');
+  if(!track||!box) return;
+  var TOTAL=track.children.length, idx=0, timer=null, paused=false, hover=false, focus=false, visible=true;
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{ if(typeof carTimer!=='undefined'&&carTimer){ clearInterval(carTimer); carTimer=null; } }catch(e){}
+  var btn=document.getElementById('car-pause-btn');
+  var ICON_PAUSE='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><rect x="1" y="0.5" width="3" height="9"/><rect x="6" y="0.5" width="3" height="9"/></svg>';
+  var ICON_PLAY='<svg width="9" height="9" viewBox="0 0 10 10" fill="currentColor"><path d="M1 0.5 L9 5 L1 9.5 Z"/></svg>';
+  function render(){
+    track.style.transform='translateX(-'+idx*100+'%)';
+    box.querySelectorAll('.car-dot').forEach(function(d,i){d.classList.toggle('active',i===idx);});
+  }
+  function start(){
+    clearInterval(timer); timer=null;
+    if(reduced||paused||hover||focus||!visible) return;
+    timer=setInterval(function(){ go((idx+1)%TOTAL,true); },4000);
+  }
+  function go(i,auto){ idx=(i+TOTAL)%TOTAL; render(); start(); }
+  window.carUpdate=render;
+  window.carMove=function(d){ go(idx+d); };
+  window.carGo=function(i){ go(i); };
+  window.toggleCarAutoplay=function(){
+    paused=!paused;
+    if(btn){ btn.innerHTML=paused?ICON_PLAY:ICON_PAUSE; btn.setAttribute('aria-pressed',paused?'true':'false');
+      btn.setAttribute('aria-label',paused?'Retomar troca automática de imagens':'Pausar troca automática de imagens'); }
+    start();
+  };
+  if(btn&&reduced) btn.hidden=true;
+  if(window.matchMedia&&window.matchMedia('(hover: hover)').matches){
+    box.addEventListener('mouseenter',function(){ hover=true; start(); });
+    box.addEventListener('mouseleave',function(){ hover=false; start(); });
+  }
+  box.addEventListener('focusin',function(e){ if(e.target.matches&&e.target.matches(':focus-visible')){ focus=true; start(); } });
+  box.addEventListener('focusout',function(){ focus=false; start(); });
+  var x0=null,y0=null;
+  box.addEventListener('touchstart',function(e){ var t=e.touches[0]; x0=t.clientX; y0=t.clientY; },{passive:true});
+  box.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.5){ go(idx+(dx<0?1:-1)); }
+  },{passive:true});
+  box.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight') go(idx+1); else if(e.key==='ArrowLeft') go(idx-1);
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){ visible=en[0].isIntersecting; start(); },{threshold:.2}).observe(box);
+  }
+  render(); start();
 })();
 </script>
 </body>
