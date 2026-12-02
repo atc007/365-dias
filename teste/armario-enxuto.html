@@ -1328,6 +1328,35 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   .agit-dark::after{width:200px;height:150px;right:-70px;top:-30px;}
 }
 </style>
+<style id="etapa4-motivos">
+/* ===== etapa 4: "5 motivos" no padrão dos cards de capítulos da home ===== */
+.sec-eyebrow{font-size:12px;}
+.sec-h2{letter-spacing:-.01em;}
+.sec.cream > .inner > .sec-eyebrow{justify-content:center;}
+.sec.cream > .inner > .sec-h2{text-align:center;max-width:900px;margin:10px auto 20px;}
+.motivos-grid{max-width:900px;margin:28px auto 0;gap:16px;}
+.motivo-card{
+  border:1px solid transparent;border-radius:16px!important;
+  background:linear-gradient(#fff,#fff) padding-box,
+             linear-gradient(140deg,#EBC9B8,#C4886F 40%,rgba(196,136,111,.18)) border-box;
+  box-shadow:0 14px 32px rgba(138,85,64,.13);
+  padding:22px 20px;display:flex;gap:15px;align-items:flex-start;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.motivo-card:hover{transform:translateY(-5px);box-shadow:0 22px 46px rgba(138,85,64,.2);}
+.motivo-num{font-size:30px;min-width:40px;margin:0;line-height:1;padding-top:1px;color:var(--rose-text);flex-shrink:0;}
+.motivo-card > .motivo-title,.motivo-card > .motivo-desc{display:block;}
+.motivo-text{flex:1;}
+.motivo-title{font-size:15.5px;margin-bottom:5px;}
+.motivo-desc{font-size:14px;line-height:1.55;}
+@media(max-width:720px){
+  .motivos-grid{gap:12px;margin-top:22px;}
+  .motivo-card{padding:18px 16px;display:flex;gap:14px;}
+  .motivo-num{font-size:28px;min-width:36px;grid-row:auto;grid-column:auto;padding-top:1px;}
+  .motivo-title{font-size:15.5px;margin-bottom:4px;grid-row:auto;grid-column:auto;}
+  .motivo-desc{font-size:15.5px;line-height:1.55;grid-row:auto;grid-column:auto;}
+}
+</style>
 </head>
 <body>
 
@@ -1453,28 +1482,23 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <div class="motivos-grid">
       <div class="motivo-card anim-up d2">
         <div class="motivo-num">01</div>
-        <div class="motivo-title">Facilita a organização</div>
-        <div class="motivo-desc">Com menos roupas, você sabe exatamente o que tem e onde está. Sem aquela sensação de caos toda manhã.</div>
+        <div class="motivo-text"><div class="motivo-title">Facilita a organização</div><div class="motivo-desc">Com menos roupas, você sabe exatamente o que tem e onde está. Sem aquela sensação de caos toda manhã.</div></div>
       </div>
       <div class="motivo-card anim-up d3">
         <div class="motivo-num">02</div>
-        <div class="motivo-title">Economiza dinheiro</div>
-        <div class="motivo-desc">Armário enxuto significa comprar menos e melhor. Fim das compras impulsivas e do desperdício financeiro.</div>
+        <div class="motivo-text"><div class="motivo-title">Economiza dinheiro</div><div class="motivo-desc">Armário enxuto significa comprar menos e melhor. Fim das compras impulsivas e do desperdício financeiro.</div></div>
       </div>
       <div class="motivo-card anim-up d2">
         <div class="motivo-num">03</div>
-        <div class="motivo-title">Reduz o desperdício</div>
-        <div class="motivo-desc">Menos produção de roupa que nunca vai ser usada. Um impacto positivo no seu bolso e no meio ambiente.</div>
+        <div class="motivo-text"><div class="motivo-title">Reduz o desperdício</div><div class="motivo-desc">Menos produção de roupa que nunca vai ser usada. Um impacto positivo no seu bolso e no meio ambiente.</div></div>
       </div>
       <div class="motivo-card anim-up d3">
         <div class="motivo-num">04</div>
-        <div class="motivo-title">Te deixa mais estilosa</div>
-        <div class="motivo-desc">Com menos peças, você se concentra no que realmente gosta. Um guarda-roupa coeso que reflete sua personalidade.</div>
+        <div class="motivo-text"><div class="motivo-title">Te deixa mais estilosa</div><div class="motivo-desc">Com menos peças, você se concentra no que realmente gosta. Um guarda-roupa coeso que reflete sua personalidade.</div></div>
       </div>
       <div class="motivo-card motivo-full anim-up d2">
         <div class="motivo-num">05</div>
-        <div class="motivo-title">Menos estresse, mais confiança</div>
-        <div class="motivo-desc">Chega de estresse matinal e da sensação de “não ter nada para vestir”. Você vai sair de casa se sentindo exatamente quem é.</div>
+        <div class="motivo-text"><div class="motivo-title">Menos estresse, mais confiança</div><div class="motivo-desc">Chega de estresse matinal e da sensação de “não ter nada para vestir”. Você vai sair de casa se sentindo exatamente quem é.</div></div>
       </div>
     </div>
   </div>
