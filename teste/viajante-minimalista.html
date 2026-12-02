@@ -1546,6 +1546,11 @@ section:has(.motivos-grid) > .inner > .sec-h2,#conteudo > .inner > .sec-h2,secti
 .coupon-applied-note.show{display:block;opacity:1;transform:translateY(0);}
 </style>
 <link rel="preload" as="image" fetchpriority="high" href="https://static.wixstatic.com/media/940f31_8b2ad335f36546139dc1d4e004a13b5e~mv2.avif">
+<style id="viaj5-cards">
+/* fotos dos cards digital e físico aparecem inteiras, sem recorte */
+#versao-digital .pc-img,#versao-fisica .pc-img{aspect-ratio:auto!important;}
+#versao-digital .pc-img img,#versao-fisica .pc-img img{height:auto!important;object-fit:contain!important;}
+</style>
 <style id="viaj-transplant">
 /* valores estruturais da home aplicados ao Viajante (cores e fontes do livro preservadas) */
 @media(min-width:721px){
