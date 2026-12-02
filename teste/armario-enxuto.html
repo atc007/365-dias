@@ -1467,6 +1467,29 @@ section:has(#carTrack) > .inner > .sec-h2{text-align:center;max-width:1040px;mar
   .t-sec .t-stars{margin-bottom:8px;}
 }
 </style>
+<style id="etapa10-bonus">
+/* ===== etapa 10: bônus no padrão da home ===== */
+.bonus-valor-box{display:block;padding:24px 28px;margin-bottom:24px;}
+.bvx{font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);margin:0;}
+.bvx-old{position:relative;display:inline-block;color:rgba(255,255,255,.5);font-weight:600;}
+.bvx-old::after{content:'';position:absolute;left:-3px;top:54%;height:2px;width:0;background:var(--rose);border-radius:2px;transition:width .55s cubic-bezier(.4,0,.2,1) .45s;}
+.bonus-valor-box.in-view .bvx-old::after{width:calc(100% + 6px);}
+.bvx-new{font-family:var(--font-display);font-size:26px;font-weight:700;color:var(--rose-light);letter-spacing:.01em;}
+@media(prefers-reduced-motion:reduce){.bvx-old::after{transition:none;width:calc(100% + 6px);}}
+@media(max-width:720px){.bvx{font-size:15px;}.bvx-new{font-size:23px;}.bonus-valor-box{padding:20px 22px;}}
+.bonus-list{gap:12px;}
+.bonus-num{color:var(--ink);}
+.bonus-title{font-size:14.5px;font-weight:700;}
+.bonus-val{font-size:13px;color:var(--ink-muted-light);}
+#bonus .grid2 > div:last-child > img{border-radius:16px!important;box-shadow:0 20px 44px rgba(0,0,0,.14);}
+.vip-extra{margin-top:20px;background:var(--cream);border:1px solid #E8C4B4;border-radius:16px!important;padding:24px;}
+.vip-extra-badge{background:var(--rose-light);color:var(--ink);padding:4px 14px;margin-bottom:14px;}
+.vip-extra h4{font-size:22px!important;line-height:1.35;margin:0 0 12px!important;}
+.vip-extra p{font-size:14px!important;line-height:1.75!important;margin-bottom:10px!important;}
+.vip-extra-highlight{margin-top:16px;padding-top:16px;border-top:1px solid #E8D4CA;gap:11px;}
+.vip-hl-item{font-size:14px;}
+@media(max-width:720px){.vip-extra p{font-size:15.5px!important;}.bonus-title{font-size:15.5px;}}
+</style>
 </head>
 <body>
 
@@ -1822,17 +1845,17 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
 </section>
 
 <!-- BÔNUS -->
+<div class="ramo-div" aria-hidden="true"><i></i><svg viewBox="0 0 120 32" width="156" height="42" fill="none" stroke="#C4886F" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M60 7.5c0-3 3.2-3.8 3.7-1.6.4 1.8-1.7 2.2-3.7 3.9"/><path d="M60 10l-24 12q-2 1.3 0 2h48q2-1.3 0-2L60 10z"/></svg><i></i></div>
 <section id="bonus" class="sec" style="background:var(--cream);">
   <div class="inner">
     <div class="grid2" style="align-items:start;">
       <div>
         <div class="sec-eyebrow anim-up d1">O que vem junto</div>
-        <h2 class="sec-h2 anim-up d1">Acesso à Área VIP + bônus digitais exclusivos</h2>
+        <h2 class="sec-h2 anim-up d1">Acesso à Área VIP + 6 bônus digitais</h2>
 
         <!-- BOX VALOR TOTAL -->
         <div class="bonus-valor-box anim-up d2">
-          <div class="bonus-valor-left">Tudo isso valeria:<br><strong>R$ 197 em bônus digitais, inclusos sem custo adicional</strong></div>
-          <div class="bonus-valor-right"><span class="bonus-was">R$ 197,00</span><span class="bonus-gratis">Grátis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="1.8"/><path d="M3 9h18v3.5H3z"/><path d="M12 9v11"/><path d="M12 9S9.6 9 8.4 8.2a2 2 0 1 1 2.3-3.3C11.6 5.6 12 9 12 9Z"/><path d="M12 9s2.4 0 3.6-.8a2 2 0 1 0-2.3-3.3C12.4 5.6 12 9 12 9Z"/></svg></span></div>
+          <p class="bvx">Os 6 bônus juntos valem <span class="bvx-old">R$ 197</span>.<br>Hoje você paga <strong class="bvx-new">R$ 0,00</strong> por eles.</p>
         </div>
 
         <!-- LISTA DE BÔNUS -->
