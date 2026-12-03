@@ -2619,8 +2619,8 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
             alt="Inside Be Minimalist, mental minimalism" width="596" height="387" loading="lazy" decoding="async">
         </div>
       </div>
-      <button type="button" class="car-seta ant" onclick="slideTo((ci+TOTAL-1)%TOTAL)" aria-label="Imagem anterior"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
-      <button type="button" class="car-seta prox" onclick="slideTo((ci+1)%TOTAL)" aria-label="Próxima imagem"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
+      <button type="button" class="car-seta ant" onclick="slideTo((ci+TOTAL-1)%TOTAL)" aria-label="Previous image"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.5 4.5 7 9 11.5"/></svg></button>
+      <button type="button" class="car-seta prox" onclick="slideTo((ci+1)%TOTAL)" aria-label="Next image"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2.5 9.5 7 5 11.5"/></svg></button>
       <div class="car-dots">
         <button class="cdot active" onclick="slideTo(0)" aria-label="Go to carousel image 1"></button>
         <button class="cdot" onclick="slideTo(1)" aria-label="Go to carousel image 2"></button>
@@ -2629,7 +2629,7 @@ p,.sec-p,.t-text,.faq-a-inner,.cap-desc,.dif-desc,.qual-text{text-wrap:pretty;}
         <button class="cdot" onclick="slideTo(4)" aria-label="Go to carousel image 5"></button>
         <button class="cdot" onclick="slideTo(5)" aria-label="Go to carousel image 6"></button>
         <button class="cdot" onclick="slideTo(6)" aria-label="Go to carousel image 7"></button>
-        <button type="button" class="car-pause" id="car-pause" aria-label="Pausar a troca automática das imagens" aria-pressed="false"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"/></svg></button>
+        <button type="button" class="car-pause" id="car-pause" aria-label="Pause automatic image rotation" aria-pressed="false"><svg class="i-pause" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.6" height="9" rx=".6"/><rect x="7.4" y="1.5" width="2.6" height="9" rx=".6"/></svg><svg class="i-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"/></svg></button>
       </div>
       <div class="car-cap"><svg class="car-cap-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/><path d="M8.5 10.5h4M10.5 8.5v4"/></svg>Pages from the English edition · Click to enlarge</div>
     </div>    </div>
@@ -3197,7 +3197,7 @@ carStart();
     carPaused=p;
     if(btn){
       btn.setAttribute('aria-pressed',p?'true':'false');
-      btn.setAttribute('aria-label',p?'Retomar a troca automática das imagens':'Pausar a troca automática das imagens');
+      btn.setAttribute('aria-label',p?'Resume automatic image rotation':'Pause automatic image rotation');
     }
     if(p){ stop(); } else { carStart(); }
   }
