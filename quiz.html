@@ -89,7 +89,7 @@ fbq('track', 'PageView');
   }
   .serif{font-family:Georgia,"Times New Roman",serif;}
 
-  /* FUNDO (estático e leve, sem animação nem blur) */
+  /* FUNDO (estático e leve: sem animação nem blur) */
   body{background:
   radial-gradient(900px 650px at 0% 0%,rgba(201,169,110,.20),transparent 70%),
   radial-gradient(900px 650px at 100% 100%,rgba(107,75,200,.16),transparent 70%),
@@ -465,7 +465,7 @@ fbq('track', 'PageView');
   }
   .also-like:hover .also-like-arrow{ transform:translateX(4px); }
 
-  /* COMBOS : CTA de desconto, destacado em vermelho */
+  /* COMBOS, CTA de desconto, destacado em vermelho */
   .combo-divider{
     height:1px;
     background:var(--card-border);
@@ -610,50 +610,50 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script>
 /* ---------- DADOS DOS PRODUTOS ---------- */
-/* ATENÇÃO, confira e ajuste os slugs/URLs de cada produto antes de publicar */
+/* ATENÇÃO: confira e ajuste os slugs/URLs de cada produto antes de publicar */
 const PRODUCTS = {
-  "seja-minimalista", {
-    name, "Seja Minimalista",
-    tag, "O ponto de partida",
-    desc, "O guia para uma vida mais leve e mais feliz. Mais de 150 páginas com exercícios, checklists e orientações práticas pra desapegar do que não faz sentido e recomeçar com clareza sobre o que realmente importa.",
-    url, "https://sejaminimalista.com.br/",
-    cover, "https://static.wixstatic.com/media/940f31_d1a80e4473714d99aa11c1fe5d709f2c~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2011_04AM.jpeg"
+  "seja-minimalista": {
+    name: "Seja Minimalista",
+    tag: "O ponto de partida",
+    desc: "O guia para uma vida mais leve e mais feliz. Mais de 150 páginas com exercícios, checklists e orientações práticas pra desapegar do que não faz sentido e recomeçar com clareza sobre o que realmente importa.",
+    url: "https://sejaminimalista.com.br/",
+    cover: "https://static.wixstatic.com/media/940f31_d1a80e4473714d99aa11c1fe5d709f2c~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2011_04AM.jpeg"
   },
-  "365-dias", {
-    name, "365 Dias Minimalistas",
-    tag, "Constância, um dia de cada vez",
-    desc, "Uma página por dia, uma reflexão, uma frase de autor e uma prática simples, tudo em uma única página. 365 pequenos passos que criam o hábito de viver mais leve, sem precisar de grandes mudanças de uma vez.",
-    url, "https://sejaminimalista.com.br/365-dias/",
-    cover, "https://static.wixstatic.com/media/940f31_4a3bcea6d0604339995c5adf76ad8ba6~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20September%2001%2C%202025%20-%203_31PM.jpeg"
+  "365-dias": {
+    name: "365 Dias Minimalistas",
+    tag: "Constância, um dia de cada vez",
+    desc: "Uma página por dia: uma reflexão, uma frase de autor e uma prática simples, tudo em uma única página. 365 pequenos passos que criam o hábito de viver mais leve, sem precisar de grandes mudanças de uma vez.",
+    url: "https://sejaminimalista.com.br/365-dias/",
+    cover: "https://static.wixstatic.com/media/940f31_4a3bcea6d0604339995c5adf76ad8ba6~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20September%2001%2C%202025%20-%203_31PM.jpeg"
   },
-  "viajante-minimalista", {
-    name, "Viajante Minimalista",
-    tag, "Levar menos, viver mais",
-    desc, "O guia prático pra planejar viagens incríveis de forma simples e leve. Viaje mais com menos, menos coisas na mala, menos estresse na organização e mais presença em cada experiência.",
-    url, "https://sejaminimalista.com.br/viajante-minimalista/",
-    cover, "https://static.wixstatic.com/media/940f31_41d333b25e6a41d0aeef62be6fcc8e38~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2010_58AM.jpeg"
+  "viajante-minimalista": {
+    name: "Viajante Minimalista",
+    tag: "Levar menos, viver mais",
+    desc: "O guia prático pra planejar viagens incríveis de forma simples e leve. Viaje mais com menos: menos coisas na mala, menos estresse na organização e mais presença em cada experiência.",
+    url: "https://sejaminimalista.com.br/viajante-minimalista/",
+    cover: "https://static.wixstatic.com/media/940f31_41d333b25e6a41d0aeef62be6fcc8e38~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2010_58AM.jpeg"
   },
-  "armario-enxuto", {
-    name, "Armário Enxuto",
-    tag, "Um guarda-roupa que faz sentido",
-    desc, "Faça as pazes com o seu visual. O método de Fabianna Carraro e Alexandre Chahoud pra montar um armário com menos peças e se vestir, todo dia, com muito mais confiança.",
-    url, "https://sejaminimalista.com.br/armario-enxuto/",
-    cover, "https://static.wixstatic.com/media/940f31_15755753bb5648a1b9c935287442ca3a~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2011_00AM.jpeg"
+  "armario-enxuto": {
+    name: "Armário Enxuto",
+    tag: "Um guarda-roupa que faz sentido",
+    desc: "Faça as pazes com o seu visual. O método de Fabianna Carraro e Alexandre Chahoud pra montar um armário com menos peças e se vestir, todo dia, com muito mais confiança.",
+    url: "https://sejaminimalista.com.br/armario-enxuto/",
+    cover: "https://static.wixstatic.com/media/940f31_15755753bb5648a1b9c935287442ca3a~mv2.jpeg/v1/crop/x_0,y_188,w_864,h_808/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2011_00AM.jpeg"
   },
-  "destralhe", {
-    name, "45 Dias de Destralhe",
-    tag, "Resolver o excesso de uma vez",
-    desc, "Uma missão por dia, 45 missões simples pra deixar sua casa mais leve, uma por dia, no seu ritmo. Ao final dos 45 dias, você mal vai reconhecer seus espaços.",
-    url, "https://sejaminimalista.com.br/45-dias/",
-    cover, "https://static.wixstatic.com/media/940f31_7c3c504c1a15465cbbbe613882c29ca2~mv2.jpeg/v1/crop/x_470,y_0,w_753,h_704/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2010_52AM%20(1).jpeg"
+  "destralhe": {
+    name: "45 Dias de Destralhe",
+    tag: "Resolver o excesso de uma vez",
+    desc: "Uma missão por dia: 45 missões simples pra deixar sua casa mais leve, uma por dia, no seu ritmo. Ao final dos 45 dias, você mal vai reconhecer seus espaços.",
+    url: "https://sejaminimalista.com.br/45-dias/",
+    cover: "https://static.wixstatic.com/media/940f31_7c3c504c1a15465cbbbe613882c29ca2~mv2.jpeg/v1/crop/x_470,y_0,w_753,h_704/fill/w_306,h_286,al_c,q_90,usm_0.66_1.00_0.01,enc_avif,quality_auto/Generated%20Image%20August%2029%2C%202025%20-%2010_52AM%20(1).jpeg"
   },
-  "manual-do-ansioso", {
-    name, "O Manual do Ansioso",
-    tag, "Para quando a cabeça não desliga",
-    desc, "Meu livro digital ilustrado, com 70 páginas, explicações acessíveis e ferramentas práticas pra entender a ansiedade e lidar melhor com os pensamentos do dia a dia.",
-    nota, " O livro é um apoio de leitura e não substitui acompanhamento profissional.",
-    url, "https://sejaminimalista.com.br/ansioso",
-    cover, "https://static.wixstatic.com/media/940f31_078ce2c28ae149e7b8a0beb324878f65~mv2.avif"
+  "manual-do-ansioso": {
+    name: "O Manual do Ansioso",
+    tag: "Para quando a cabeça não desliga",
+    desc: "Meu livro digital ilustrado, com 70 páginas, explicações acessíveis e ferramentas práticas pra entender a ansiedade e lidar melhor com os pensamentos do dia a dia.",
+    nota: " O livro é um apoio de leitura e não substitui acompanhamento profissional.",
+    url: "https://sejaminimalista.com.br/ansioso",
+    cover: "https://static.wixstatic.com/media/940f31_078ce2c28ae149e7b8a0beb324878f65~mv2.avif"
   }
 };
 
@@ -662,60 +662,60 @@ const PRODUCTS = {
    pra decidir o resultado de forma mais direta (menos empate entre produtos). */
 const QUESTIONS = [
   {
-    eyebrow, "Pergunta 1 de 4",
-    title, "O que mais te incomoda no seu dia a dia agora?",
-    options, [
-      { label, "Tenho coisas demais em casa e não sei nem por onde destralhar", scores, { "destralhe", 4 } },
-      { label, "Meu guarda-roupa está cheio, mas eu nunca tenho o que vestir", scores, { "armario-enxuto", 4 } },
-      { label, "Viajo (ou quero viajar) e a organização da mala sempre me estressa", scores, { "viajante-minimalista", 4 } },
-      { label, "Minha rotina é bagunçada, sem nenhum hábito que se sustente", scores, { "365-dias", 4 } },
-      { label, "Não sei nem por onde começar, quero entender o minimalismo de verdade", scores, { "seja-minimalista", 4 } },
-      { label, "Minha cabeça não desliga, e a ansiedade pesa no meu dia a dia", scores, { "manual-do-ansioso", 4 } },
-      { label, "Todas as opções acima : sinto que está tudo bagunçado ao mesmo tempo", scores, { "seja-minimalista", 4 }, pinLast, true }
+    eyebrow: "Pergunta 1 de 4",
+    title: "O que mais te incomoda no seu dia a dia agora?",
+    options: [
+      { label: "Tenho coisas demais em casa e não sei nem por onde destralhar", scores: { "destralhe": 4 } },
+      { label: "Meu guarda-roupa está cheio, mas eu nunca tenho o que vestir", scores: { "armario-enxuto": 4 } },
+      { label: "Viajo (ou quero viajar) e a organização da mala sempre me estressa", scores: { "viajante-minimalista": 4 } },
+      { label: "Minha rotina é bagunçada, sem nenhum hábito que se sustente", scores: { "365-dias": 4 } },
+      { label: "Não sei nem por onde começar, quero entender o minimalismo de verdade", scores: { "seja-minimalista": 4 } },
+      { label: "Minha cabeça não desliga, e a ansiedade pesa no meu dia a dia", scores: { "manual-do-ansioso": 4 } },
+      { label: "Todas as opções acima, sinto que está tudo bagunçado ao mesmo tempo", scores: { "seja-minimalista": 4 }, pinLast: true }
     ]
   },
   {
-    eyebrow, "Pergunta 2 de 4",
-    title, "Quando você tenta resolver isso, o que mais costuma acontecer?",
-    options, [
-      { label, "Começo a separar as coisas, mas não consigo terminar a organização da casa", scores, { "destralhe", 3 } },
-      { label, "Tiro algumas roupas, mas logo o guarda-roupa volta a ficar cheio e difícil de usar", scores, { "armario-enxuto", 3 } },
-      { label, "Tento viajar com menos, mas sempre fico na dúvida sobre o que levar", scores, { "viajante-minimalista", 3 } },
-      { label, "Começo uma rotina nova, mas depois de alguns dias acabo abandonando", scores, { "365-dias", 3 } },
-      { label, "Consumo conteúdo sobre minimalismo, mas continuo sem saber como transformar a ideia em prática", scores, { "seja-minimalista", 3 } },
-      { label, "Fico preso em preocupações e pensamentos que não param, mesmo quando tento relaxar", scores, { "manual-do-ansioso", 3 } },
-      { label, "Um pouco de tudo isso : começo várias coisas e não sei nem por onde focar primeiro", scores, { "seja-minimalista", 3 }, pinLast, true }
+    eyebrow: "Pergunta 2 de 4",
+    title: "Quando você tenta resolver isso, o que mais costuma acontecer?",
+    options: [
+      { label: "Começo a separar as coisas, mas não consigo terminar a organização da casa", scores: { "destralhe": 3 } },
+      { label: "Tiro algumas roupas, mas logo o guarda-roupa volta a ficar cheio e difícil de usar", scores: { "armario-enxuto": 3 } },
+      { label: "Tento viajar com menos, mas sempre fico na dúvida sobre o que levar", scores: { "viajante-minimalista": 3 } },
+      { label: "Começo uma rotina nova, mas depois de alguns dias acabo abandonando", scores: { "365-dias": 3 } },
+      { label: "Consumo conteúdo sobre minimalismo, mas continuo sem saber como transformar a ideia em prática", scores: { "seja-minimalista": 3 } },
+      { label: "Fico preso em preocupações e pensamentos que não param, mesmo quando tento relaxar", scores: { "manual-do-ansioso": 3 } },
+      { label: "Um pouco de tudo isso, começo várias coisas e não sei nem por onde focar primeiro", scores: { "seja-minimalista": 3 }, pinLast: true }
     ]
   },
   {
-    eyebrow, "Pergunta 3 de 4",
-    title, "Como você gostaria de começar essa mudança?",
-    options, [
-      { label, "Seguindo um passo a passo pra destralhar a casa, avançando um pouco a cada dia", scores, { "destralhe", 2 } },
-      { label, "Aprendendo a decidir o que realmente merece ficar no meu guarda-roupa", scores, { "armario-enxuto", 2 } },
-      { label, "Aplicando o minimalismo especificamente nas minhas próximas viagens", scores, { "viajante-minimalista", 2 } },
-      { label, "Começando com pequenas ações que eu consiga repetir todos os dias", scores, { "365-dias", 2 } },
-      { label, "Primeiro entendendo os princípios do minimalismo antes de decidir o que mudar", scores, { "seja-minimalista", 2 } },
-      { label, "Aprendendo ferramentas práticas pra lidar com os pensamentos do dia a dia", scores, { "manual-do-ansioso", 2 } },
-      { label, "Ainda não sei : acho que preciso de uma visão geral antes de escolher uma área", scores, { "seja-minimalista", 2 }, pinLast, true }
+    eyebrow: "Pergunta 3 de 4",
+    title: "Como você gostaria de começar essa mudança?",
+    options: [
+      { label: "Seguindo um passo a passo pra destralhar a casa, avançando um pouco a cada dia", scores: { "destralhe": 2 } },
+      { label: "Aprendendo a decidir o que realmente merece ficar no meu guarda-roupa", scores: { "armario-enxuto": 2 } },
+      { label: "Aplicando o minimalismo especificamente nas minhas próximas viagens", scores: { "viajante-minimalista": 2 } },
+      { label: "Começando com pequenas ações que eu consiga repetir todos os dias", scores: { "365-dias": 2 } },
+      { label: "Primeiro entendendo os princípios do minimalismo antes de decidir o que mudar", scores: { "seja-minimalista": 2 } },
+      { label: "Aprendendo ferramentas práticas pra lidar com os pensamentos do dia a dia", scores: { "manual-do-ansioso": 2 } },
+      { label: "Ainda não sei, acho que preciso de uma visão geral antes de escolher uma área", scores: { "seja-minimalista": 2 }, pinLast: true }
     ]
   },
   {
-    eyebrow, "Pergunta 4 de 4",
-    title, "Qual resultado faria você terminar este quiz pensando \"era exatamente isso que eu precisava\"?",
-    options, [
-      { label, "Olhar pra minha casa e sentir que finalmente tenho menos coisas e mais espaço", scores, { "destralhe", 5 } },
-      { label, "Abrir meu guarda-roupa e saber exatamente o que vestir", scores, { "armario-enxuto", 5 } },
-      { label, "Viajar com uma mala mais leve e sem ficar pensando tanto nas coisas", scores, { "viajante-minimalista", 5 } },
-      { label, "Conseguir manter hábitos simples sem precisar recomeçar toda hora", scores, { "365-dias", 5 } },
-      { label, "Ter mais clareza sobre o que realmente importa e por onde começar", scores, { "seja-minimalista", 5 } },
-      { label, "Sentir a mente mais leve e ter ferramentas pra usar quando a ansiedade aparecer", scores, { "manual-do-ansioso", 5 } },
-      { label, "Ter uma visão clara de tudo, pra depois decidir por onde começar", scores, { "seja-minimalista", 5 }, pinLast, true }
+    eyebrow: "Pergunta 4 de 4",
+    title: "Qual resultado faria você terminar este quiz pensando \"era exatamente isso que eu precisava\"?",
+    options: [
+      { label: "Olhar pra minha casa e sentir que finalmente tenho menos coisas e mais espaço", scores: { "destralhe": 5 } },
+      { label: "Abrir meu guarda-roupa e saber exatamente o que vestir", scores: { "armario-enxuto": 5 } },
+      { label: "Viajar com uma mala mais leve e sem ficar pensando tanto nas coisas", scores: { "viajante-minimalista": 5 } },
+      { label: "Conseguir manter hábitos simples sem precisar recomeçar toda hora", scores: { "365-dias": 5 } },
+      { label: "Ter mais clareza sobre o que realmente importa e por onde começar", scores: { "seja-minimalista": 5 } },
+      { label: "Sentir a mente mais leve e ter ferramentas pra usar quando a ansiedade aparecer", scores: { "manual-do-ansioso": 5 } },
+      { label: "Ter uma visão clara de tudo, pra depois decidir por onde começar", scores: { "seja-minimalista": 5 }, pinLast: true }
     ]
   }
 ];
 
-/* Peso de cada pergunta, na ordem : usado no desempate (pergunta de maior peso decide) */
+/* Peso de cada pergunta, na ordem, usado no desempate (pergunta de maior peso decide) */
 const QUESTION_WEIGHTS = [4, 3, 2, 5];
 
 /* ---------- LÓGICA DO QUIZ ---------- */
@@ -770,7 +770,7 @@ function buildQuestions(){
 }
 buildQuestions();
 
-/* Ordem visual das capas na intro, Seja Minimalista no centro (posição de destaque),
+/* Ordem visual das capas na intro: Seja Minimalista no centro (posição de destaque),
    Viajante Minimalista na ponta (onde o Seja Minimalista ficava antes) */
 const COVER_ORDER = ['viajante-minimalista', '365-dias', 'seja-minimalista', 'manual-do-ansioso', 'armario-enxuto', 'destralhe'];
 
@@ -786,7 +786,7 @@ function buildCoversRow(){
 }
 buildCoversRow();
 
-/* ---------- SONS (sintetizados via Web Audio API : sem arquivos externos) ---------- */
+/* ---------- SONS (sintetizados via Web Audio API, sem arquivos externos) ---------- */
 let audioCtx = null;
 function getAudioCtx(){
   if (!audioCtx){
@@ -882,7 +882,7 @@ function showQuestion(index){
 }
 
 function selectOption(qIndex, opt, btnEl, block){
-  // feedback imediato, marca a opção escolhida, desabilita as outras e mostra o check
+  // feedback imediato: marca a opção escolhida, desabilita as outras e mostra o check
   block.querySelectorAll('.option').forEach(b => { b.disabled = true; });
   btnEl.classList.add('selected');
   playPop();
@@ -899,9 +899,9 @@ function answer(qIndex, opt){
   Object.keys(opt.scores).forEach(key => {
     scores[key] = (scores[key] || 0) + opt.scores[key];
   });
-  answersLog[qIndex] = { qIndex, qIndex, productKey, productKey, label, opt.label };
+  answersLog[qIndex] = { qIndex: qIndex, productKey: productKey, label: opt.label };
 
-  trackEvent('quiz_answer', { question_index, qIndex + 1 });
+  trackEvent('quiz_answer', { question_index: qIndex + 1 });
 
   if (qIndex + 1 < QUESTIONS.length){
     currentQ = qIndex + 1;
@@ -912,12 +912,12 @@ function answer(qIndex, opt){
 }
 
 function pickWinner(){
-  // A Pergunta 1 ("o que mais te incomoda hoje?") é a dor principal : ela é quem
+  // A Pergunta 1 ("o que mais te incomoda hoje?") é a dor principal, ela é quem
   // decide o produto. As perguntas seguintes servem pra confirmar/detalhar, não
   // pra "diluir" esse sinal com pontos somados de respostas de outros domínios.
   const dorDomain = answersLog[0] && answersLog[0].productKey;
 
-  // Exceção, se a pessoa sinalizou tanto "viagem" quanto "guarda-roupa" como
+  // Exceção: se a pessoa sinalizou tanto "viagem" quanto "guarda-roupa" como
   // problemas (em perguntas diferentes, mesmo que a dor principal seja só uma
   // delas), o caso dela é mais amplo do que um produto específico resolve :
   // o ideal é começar pela base, o Seja Minimalista.
@@ -928,7 +928,7 @@ function pickWinner(){
   return dorDomain || Object.keys(PRODUCTS)[0];
 }
 
-/* Produtos "de entrada", mais generalistas : usados como segunda sugestão
+/* Produtos "de entrada", mais generalistas, usados como segunda sugestão
    pra quem já recebeu uma recomendação específica (viagem ou guarda-roupa) */
 const GENERIC_PRODUCTS = ['seja-minimalista', '365-dias', 'destralhe', 'manual-do-ansioso'];
 
@@ -956,15 +956,15 @@ function showResult(){
   document.getElementById('resultTag').textContent = product.tag;
   document.getElementById('resultName').textContent = product.name;
 
-  // Explicação dinâmica, usa a dor (Pergunta 1) e o resultado desejado (Pergunta 4)
+  // Explicação dinâmica: usa a dor (Pergunta 1) e o resultado desejado (Pergunta 4)
   // que a pessoa de fato escolheu, além da descrição padrão do produto.
-  const dor = answersLog[0] ? answersLog[0].label.toLowerCase() , '';
-  const desejo = answersLog[3] ? answersLog[3].label.toLowerCase() , '';
+  const dor = answersLog[0] ? answersLog[0].label.toLowerCase() : '';
+  const desejo = answersLog[3] ? answersLog[3].label.toLowerCase() : '';
   const nomeFrase = product.name.replace(/^O\s/, '');
   let explicacao = product.desc;
   if (dor && desejo){
-    explicacao = 'Pelas suas respostas, o que mais parece te incomodar hoje é, ' + dor +
-      '. E o resultado que você busca é, ' + desejo +
+    explicacao = 'Pelas suas respostas, o que mais parece te incomodar hoje é: ' + dor +
+      '. E o resultado que você busca é: ' + desejo +
       '. Por isso, o ' + nomeFrase + ' faz mais sentido pra você agora.';
   }
   if (product.nota) explicacao += product.nota;
@@ -979,7 +979,7 @@ function showResult(){
   cta.href = url.toString();
   cta.textContent = 'Quero conhecer o ' + nomeFrase;
 
-  // "Você pode gostar também" : segunda sugestão, mais generalista
+  // "Você pode gostar também", segunda sugestão, mais generalista
   const secondKey = pickSecondSuggestion(winnerKey);
   const secondProduct = PRODUCTS[secondKey];
   document.getElementById('alsoLikeCover').src = secondProduct.cover;
@@ -995,9 +995,9 @@ function showResult(){
   secondUrl.searchParams.set('utm_campaign', 'quiz_livro_ideal');
   secondUrl.searchParams.set('utm_content', 'secundario-' + secondKey);
   alsoLikeCard.href = secondUrl.toString();
-  alsoLikeCard.onclick = () => trackEvent('quiz_also_like_click', { result_product, winnerKey, second_product, secondKey });
+  alsoLikeCard.onclick = () => trackEvent('quiz_also_like_click', { result_product: winnerKey, second_product: secondKey });
 
-  // CTA de combos : mesma passagem de UTM dos demais links do resultado
+  // CTA de combos, mesma passagem de UTM dos demais links do resultado
   const comboCta = document.getElementById('comboCta');
   const comboUrl = new URL(comboCta.href);
   comboUrl.searchParams.set('utm_source', 'instagram');
@@ -1005,12 +1005,12 @@ function showResult(){
   comboUrl.searchParams.set('utm_campaign', 'quiz_livro_ideal');
   comboUrl.searchParams.set('utm_content', 'combos_' + winnerKey);
   comboCta.href = comboUrl.toString();
-  comboCta.onclick = () => trackEvent('quiz_combo_click', { result_product, winnerKey });
+  comboCta.onclick = () => trackEvent('quiz_combo_click', { result_product: winnerKey });
 
   document.getElementById('screen-result').classList.add('active');
   playComplete();
 
-  trackEvent('quiz_complete', { result_product, winnerKey });
+  trackEvent('quiz_complete', { result_product: winnerKey });
 }
 
 function restartQuiz(){
