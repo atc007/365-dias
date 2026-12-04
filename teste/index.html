@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Capa do livro Seja Minimalista, de Alexandre Chahoud">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Seja Minimalista">
-<title>TESTE | Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial</title>
+<title>TESTE v3 | Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial</title>
 <meta name="description" content="Livro Seja Minimalista, de Alexandre Chahoud: exercícios e checklists para destralhar casa, mente, armário, celular e finanças. Versão digital (PDF) ou física.">
 <meta property="og:title" content="Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial">
 <meta property="og:description" content="Livro Seja Minimalista, de Alexandre Chahoud: exercícios e checklists para destralhar casa, mente, armário, celular e finanças. Versão digital (PDF) ou física.">
@@ -1037,7 +1037,18 @@ fbq('track', 'ViewContent', {
     var a=document.createElement('script'); a.async=true; a.src='https://www.googletagmanager.com/gtag/js?id=AW-336846858'; document.head.appendChild(a);
     var b=document.createElement('script'); b.async=true; b.src='https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(b);
   }
-  if(document.readyState==='complete') carregar(); else window.addEventListener('load',carregar);
+  var feito=false, evs=['scroll','touchstart','pointerdown','keydown'];
+  function disparar(){
+    if(feito) return; feito=true;
+    evs.forEach(function(e){ window.removeEventListener(e,disparar); });
+    carregar();
+  }
+  evs.forEach(function(e){ window.addEventListener(e,disparar,{passive:true}); });
+  /* quem não toca em nada: carrega 6 s depois do load */
+  function esperar(){ setTimeout(disparar,6000); }
+  if(document.readyState==='complete') esperar(); else window.addEventListener('load',esperar);
+  /* quem sai antes: dispara ao esconder a aba */
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') disparar(); });
 })();
 </script>
 <link rel="dns-prefetch" href="//chk.eduzz.com">
@@ -1518,6 +1529,12 @@ html[data-tema="black-friday"] .urgency-section{border-top:1px solid var(--tema-
   .pc-parc-destaque{animation:none!important;background-position:0 0!important;will-change:auto;}
   .car-slides{transition:none!important;}
 }
+</style>
+<style id="speed-skeleton">
+.story-card.skeleton{background:#e4dfd8;animation:none;}
+.story-card.skeleton::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(237,232,224,0) 30%,rgba(237,232,224,.9) 50%,rgba(237,232,224,0) 70%);transform:translateX(-100%);animation:story-shimmer-x 1.4s ease-in-out infinite;}
+@keyframes story-shimmer-x{to{transform:translateX(100%);}}
+@media(prefers-reduced-motion:reduce){.story-card.skeleton::after{animation:none;display:none;}}
 </style>
 <style id="anim-pausa">.anim-pausa.anim-pausa.anim-pausa{animation-play-state:paused!important;}</style>
 <style id="barra-cupom">
