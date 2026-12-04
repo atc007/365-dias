@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Capa do livro Seja Minimalista, de Alexandre Chahoud">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Seja Minimalista">
-<title>TESTE v3b | Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial</title>
+<title>TESTE v3c | Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial</title>
 <meta name="description" content="Livro Seja Minimalista, de Alexandre Chahoud: exercícios e checklists para destralhar casa, mente, armário, celular e finanças. Versão digital (PDF) ou física.">
 <meta property="og:title" content="Seja Minimalista: Livro de Alexandre Chahoud | Site Oficial">
 <meta property="og:description" content="Livro Seja Minimalista, de Alexandre Chahoud: exercícios e checklists para destralhar casa, mente, armário, celular e finanças. Versão digital (PDF) ou física.">
@@ -1044,8 +1044,8 @@ fbq('track', 'ViewContent', {
     carregar();
   }
   evs.forEach(function(e){ window.addEventListener(e,disparar,{passive:true}); });
-  /* quem não toca em nada: carrega 3 s depois do load */
-  function esperar(){ setTimeout(disparar,3000); }
+  /* quem não toca em nada: carrega 4 s depois do load */
+  function esperar(){ setTimeout(disparar,4000); }
   if(document.readyState==='complete') esperar(); else window.addEventListener('load',esperar);
   /* quem sai antes: dispara ao esconder a aba */
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') disparar(); });
