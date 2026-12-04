@@ -1049,8 +1049,8 @@ fbq('track', 'ViewContent', {
     carregar();
   }
   evs.forEach(function(e){ window.addEventListener(e,disparar,{passive:true}); });
-  /* quem não toca em nada: carrega 4 s depois do load */
-  function esperar(){ setTimeout(disparar,4000); }
+  /* quem não toca em nada: carrega 6 s depois do load */
+  function esperar(){ setTimeout(disparar,6000); }
   if(document.readyState==='complete') esperar(); else window.addEventListener('load',esperar);
   /* quem sai antes: dispara ao esconder a aba */
   document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') disparar(); });
