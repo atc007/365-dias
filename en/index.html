@@ -1016,8 +1016,27 @@ a:focus-visible,button:focus-visible,.badge-link:focus-visible,.faq-q:focus-visi
 @media (min-width:721px){.footer-grid{grid-template-columns:1.4fr 1fr;}}
 </style>
 
+<!-- Rastreio: Google tag e Meta Pixel baixam na primeira interação ou 6 s depois do load -->
+<script>
+(function(w,d){
+  var fila=[], feito=false, evs=['scroll','touchstart','pointerdown','keydown'];
+  w.__smDepois=function(fn){ if(feito){ fn(); } else { fila.push(fn); } };
+  function disparar(){
+    if(feito) return; feito=true;
+    evs.forEach(function(e){ w.removeEventListener(e,disparar); });
+    fila.forEach(function(f){ try{ f(); }catch(e){} });
+  }
+  evs.forEach(function(e){ w.addEventListener(e,disparar,{passive:true}); });
+  /* quem não toca em nada: dispara 6 s depois do load */
+  function esperar(){ setTimeout(disparar,6000); }
+  if(d.readyState==='complete') esperar(); else w.addEventListener('load',esperar);
+  /* quem sai antes: dispara ao esconder a aba */
+  d.addEventListener('visibilitychange',function(){ if(d.visibilityState==='hidden') disparar(); });
+})(window,document);
+</script>
+
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-336846858"></script>
+<script>__smDepois(function(){var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=AW-336846858';document.head.appendChild(g);});</script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -1032,9 +1051,7 @@ a:focus-visible,button:focus-visible,.badge-link:focus-visible,.faq-q:focus-visi
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src='https://connect.facebook.net/en_US/fbevents.js';
-s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+n.queue=[];__smDepois(function(){var t=b.createElement(e);t.async=!0;t.src='https://connect.facebook.net/en_US/fbevents.js';var s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)})}
 (window, document,'script');
 fbq('init', '239605191106043', {});
 fbq('track', 'PageView');

@@ -64,7 +64,18 @@ fbq('track','PageView');
     var a=document.createElement('script'); a.async=true; a.src='https://www.googletagmanager.com/gtag/js?id=AW-336846858'; document.head.appendChild(a);
     var b=document.createElement('script'); b.async=true; b.src='https://connect.facebook.net/en_US/fbevents.js'; document.head.appendChild(b);
   }
-  if(document.readyState==='complete') carregar(); else window.addEventListener('load',carregar);
+  var feito=false, evs=['scroll','touchstart','pointerdown','keydown'];
+  function disparar(){
+    if(feito) return; feito=true;
+    evs.forEach(function(e){ window.removeEventListener(e,disparar); });
+    carregar();
+  }
+  evs.forEach(function(e){ window.addEventListener(e,disparar,{passive:true}); });
+  /* quem não toca em nada: carrega 6 s depois do load */
+  function esperar(){ setTimeout(disparar,6000); }
+  if(document.readyState==='complete') esperar(); else window.addEventListener('load',esperar);
+  /* quem sai antes: dispara ao esconder a aba */
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') disparar(); });
 })();
 </script>
 <link rel="dns-prefetch" href="//chk.eduzz.com">
