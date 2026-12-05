@@ -68,11 +68,10 @@
 })();
 </script>
 
-<!-- Google tag — defer -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-JM7NSX9TDT"></script>
+<!-- Google tag: a fila nasce na hora, o gtag.js baixa na primeira interação ou 6 s depois do load -->
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JM7NSX9TDT');</script>
 
-<!-- Meta Pixel: a fila nasce na hora, o fbevents.js baixa depois do load -->
+<!-- Meta Pixel: a fila nasce na hora, o fbevents.js baixa junto com o gtag.js -->
 <script>
 (function(w,d){
   if(w.fbq) return;
@@ -82,8 +81,21 @@
   function carregar(){
     var t=d.createElement('script'); t.async=true; t.src='https://connect.facebook.net/en_US/fbevents.js';
     var f=d.getElementsByTagName('script')[0]; f.parentNode.insertBefore(t,f);
+    var g=d.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-JM7NSX9TDT';
+    f.parentNode.insertBefore(g,f);
   }
-  if(d.readyState==='complete') carregar(); else w.addEventListener('load',carregar);
+  var feito=false, evs=['scroll','touchstart','pointerdown','keydown'];
+  function disparar(){
+    if(feito) return; feito=true;
+    evs.forEach(function(e){ w.removeEventListener(e,disparar); });
+    carregar();
+  }
+  evs.forEach(function(e){ w.addEventListener(e,disparar,{passive:true}); });
+  /* quem não toca em nada: carrega 6 s depois do load */
+  function esperar(){ setTimeout(disparar,6000); }
+  if(d.readyState==='complete') esperar(); else w.addEventListener('load',esperar);
+  /* quem sai antes: dispara ao esconder a aba */
+  d.addEventListener('visibilitychange',function(){ if(d.visibilityState==='hidden') disparar(); });
   n('init','239605191106043');
   n('track','PageView');
   n('track','ViewContent',{content_name:'Links Bio Instagram',content_type:'page'});
