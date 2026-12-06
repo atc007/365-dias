@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="black-friday">
+<html lang="pt-BR" data-tema="natal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -421,18 +421,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 </style>
 <style id="tema-mes">
-/* TEMA DO MÊS: padrão = visual original (sem data-tema). Novembro = Black Friday. */
+/* TEMA DO MÊS: padrão = visual original (sem data-tema). Dezembro = Natal. */
 .tb-badge{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:var(--tema-selo-fundo,rgba(201,169,110,.15));color:var(--tema-selo-texto,#C9A96E)!important;border:1px solid var(--tema-selo-borda,transparent);}
 .tb-item .tb-badge,.tb-item .tb-badge .tema-nome{color:var(--tema-selo-texto,#C9A96E)!important;}
 .hero-eyebrow{display:none;}
 @media(max-width:720px){.topbar{flex-wrap:wrap;gap:8px 16px;}.topbar .tb-item:first-child{flex:0 0 100%;justify-content:center;}.topbar .tb-item:nth-child(2),.topbar .tb-item:nth-child(4){display:flex;}.topbar .tb-item:nth-child(3),.topbar .tb-item:nth-child(5){display:none;}}
-html[data-tema="black-friday"]{--gold:#E3C27A;--gold-soft:#F0D9A0;--tema-selo-fundo:#E3C27A;--tema-selo-texto:#1C1C1A;--tema-selo-borda:#E3C27A;}
-html[data-tema="black-friday"] body{background:
-  radial-gradient(900px 650px at 0% 0%,rgba(227,194,122,.22),transparent 70%),
-  radial-gradient(900px 650px at 100% 100%,rgba(227,194,122,.10),transparent 70%),
-  #0A0A09;}
-html[data-tema="black-friday"] #loader{background:#0A0A09;}
-html[data-tema="black-friday"] .topbar{background:#0A0A09;border-bottom-color:rgba(227,194,122,.35);}
+html[data-tema="natal"]{--gold:#F6E3B4;--gold-soft:#FBEFD6;--tema-selo-fundo:#F6E3B4;--tema-selo-texto:#7E1019;--tema-selo-borda:#F6E3B4;}
+html[data-tema="natal"] #loader{background:#7E1019;}
+html[data-tema="natal"] .topbar{background:linear-gradient(180deg,#B3202B 0%,#921824 100%);border-bottom-color:rgba(246,227,180,.55);}
+html[data-tema="natal"] .topbar .tb-item{color:#FBEFD6;}
 /* topo no celular: 2 linhas (selo com desconto + frete) */
 .tb-mob{display:none;}
 .tb-item .tb-t{color:inherit!important;}
@@ -447,26 +444,26 @@ html[data-tema="black-friday"] .topbar{background:#0A0A09;border-bottom-color:rg
   .tb-badge{font-size:10.5px;letter-spacing:.04em;padding:4px 10px;gap:0;}
   .tb-badge .tb-mob{margin-left:.1em;}
 }
-html[data-tema="black-friday"] .quick-nav{background:#D42B21;border-bottom-color:rgba(10,10,9,.28);box-shadow:0 4px 18px rgba(212,43,33,.35);}
-html[data-tema="black-friday"] .quick-nav a{color:#FFF;font-weight:700;}
-html[data-tema="black-friday"] .quick-nav a:hover{color:#FFF;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14);}
-html[data-tema="black-friday"] .quick-nav a.qn-cta{background:#0A0A09;color:var(--gold);border-color:#0A0A09;}
-html[data-tema="black-friday"] .quick-nav a.qn-cta:hover{background:#1C1C1A;color:var(--gold-soft);}
+html[data-tema="natal"] .quick-nav{background:#A31D28;border-bottom-color:rgba(246,227,180,.4);box-shadow:0 4px 18px rgba(163,29,40,.35);}
+html[data-tema="natal"] .quick-nav a{color:#FFF;font-weight:700;}
+html[data-tema="natal"] .quick-nav a:hover{color:#FFF;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.14);}
+html[data-tema="natal"] .quick-nav a.qn-cta{background:#7E1019;color:var(--gold);border-color:#7E1019;}
+html[data-tema="natal"] .quick-nav a.qn-cta:hover{background:#921824;color:var(--gold-soft);}
 /* menu do celular: setas + degradê deixam claro que há mais opções ao arrastar */
 .qn-seta{display:none;}
 @media(max-width:720px){
   .quick-nav{overflow:hidden;}
   .qn-seta{position:absolute;top:0;bottom:0;width:44px;padding:0;border:0;cursor:pointer;display:flex;align-items:center;z-index:2;opacity:0;pointer-events:none;transition:opacity .2s ease;-webkit-tap-highlight-color:transparent;}
-  .qn-seta span{width:26px;height:26px;border-radius:50%;background:#FFF;color:#D42B21;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35);}
+  .qn-seta span{width:26px;height:26px;border-radius:50%;background:#FFF;color:#A31D28;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.35);}
   .qn-seta svg{width:14px;height:14px;}
-  .qn-dir{right:0;justify-content:flex-end;padding-right:6px;background:linear-gradient(90deg,rgba(212,43,33,0),#D42B21 55%);}
-  .qn-esq{left:0;justify-content:flex-start;padding-left:6px;background:linear-gradient(270deg,rgba(212,43,33,0),#D42B21 55%);}
+  .qn-dir{right:0;justify-content:flex-end;padding-right:6px;background:linear-gradient(90deg,rgba(163,29,40,0),#A31D28 55%);}
+  .qn-esq{left:0;justify-content:flex-start;padding-left:6px;background:linear-gradient(270deg,rgba(163,29,40,0),#A31D28 55%);}
   .quick-nav.qn-mais-dir .qn-dir,.quick-nav.qn-mais-esq .qn-esq{opacity:1;pointer-events:auto;}
 }
 @media(prefers-reduced-motion:reduce){.qn-seta{transition:none;}}
-html[data-tema="black-friday"] .hero-eyebrow{display:inline-block;margin:0 auto 16px;padding:6px 16px;border-radius:999px;border:1px solid rgba(227,194,122,.55);color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
-html[data-tema="black-friday"] #scroll-freight{background:#0A0A09;color:#F5F1E8;border-top:1px solid rgba(227,194,122,.6);}
-html[data-tema="black-friday"] #scroll-freight strong{color:var(--gold);}
+html[data-tema="natal"] .hero-eyebrow{display:inline-block;margin:0 auto 16px;padding:6px 16px;border-radius:999px;border:1px solid rgba(246,227,180,.65);color:var(--gold);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;}
+html[data-tema="natal"] #scroll-freight{background:#7E1019;color:#FBEFD6;border-top:1px solid rgba(246,227,180,.6);}
+html[data-tema="natal"] #scroll-freight strong{color:var(--gold);}
 </style>
 
 <!-- Advanced Attribution — UTM Passthrough -->
@@ -539,7 +536,7 @@ window.addEventListener('load',function(){
 </div>
 
 <div class="topbar">
-  <div class="tb-item"><span class="tb-badge"><span class="tb-hg">⏳ </span><span class="tb-desk">Oferta especial </span><span class="tema-nome">Black Friday</span><span class="tb-mob"> - Descontos de até 40%</span></span></div>
+  <div class="tb-item"><span class="tb-badge"><span class="tb-hg">⏳ </span><span class="tb-desk">Oferta especial </span><span class="tema-nome">Natal</span><span class="tb-mob"> - Descontos de até 40%</span></span></div>
   <div class="tb-item"><div class="tb-dot"></div><span class="tb-t tb-desk">Frete grátis para todo o Brasil</span><span class="tb-t tb-mob">Frete grátis para todo Brasil</span></div>
   <div class="tb-item"><div class="tb-dot"></div>Cartão · Boleto · Pix</div>
   <div class="tb-item"><div class="tb-dot"></div>Descontos progressivos até 40%</div>
@@ -549,9 +546,9 @@ window.addEventListener('load',function(){
 <header class="hero" id="main-content"><div class="inner">
   <img class="hero-logo" src="https://static.wixstatic.com/media/940f31_64ea155fc0b8427e898318695ef5ad7e~mv2.png/v1/crop/x_44,y_0,w_906,h_187/fill/w_260,h_54,al_c,q_90,enc_avif,quality_auto/logo.png"
     alt="Seja Minimalista" width="260" height="54" loading="eager" decoding="async">
-  <div class="hero-eyebrow"><span class="tema-nome">Black Friday</span> Seja Minimalista</div>
+  <div class="hero-eyebrow"><span class="tema-nome">Natal</span> Seja Minimalista</div>
   <h1>Leve mais, <em>pague menos.</em></h1>
-  <p>Combos com até 40% de desconto na Black Friday, montados para cada momento da sua jornada minimalista. Ou escolha você mesmo os livros e planners do seu combo.</p>
+  <p>Combos com até 40% de desconto no Natal, montados para cada momento da sua jornada minimalista. Ou escolha você mesmo os livros e planners do seu combo.</p>
   <div class="hero-actions">
     <a class="btn-gold" href="#combos-completos" onclick="document.getElementById('combos-completos').scrollIntoView({behavior:'smooth'});return false;">Ver combos com desconto ↓</a>
     <a class="btn-ghost" href="https://sejaminimalista.com.br/monte-seu-combo">Monte seu combo personalizado →</a>
