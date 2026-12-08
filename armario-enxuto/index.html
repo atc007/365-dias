@@ -397,6 +397,9 @@ html,body{width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',san
 .hero-img-wrap img{max-width:100%;max-height:560px;width:auto;height:auto;display:block;margin:0 auto;border-radius:8px;box-shadow:0 20px 60px rgba(44,36,32,.15);}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose-text);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
 .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--rose);flex-shrink:0;}
+.hero-grid .eyebrow{flex-direction:column;align-items:flex-start;gap:4px;line-height:1.45;}
+.hero-grid .eyebrow::before{display:none;}
+.hero-grid .eyebrow-line1,.hero-grid .eyebrow-line2{display:block;}
 .hero-h1{font-family:var(--font-display);font-size:var(--h1);font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:18px;letter-spacing:-.01em;}
 .hero-h1 em{font-style:italic;color:var(--rose-dark);}
 .rotate-word-wrap{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:1.2em;}
