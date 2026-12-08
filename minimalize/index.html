@@ -8,14 +8,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<title>Minimalize: Agente de IA para Destralhar a Casa | Seja Minimalista</title>
+<title>Minimalize: Destralhe a Casa com IA | Seja Minimalista</title>
 <meta name="description" content="Minimalize é o agente de inteligência artificial do Seja Minimalista que analisa sua casa e guia o destralhe no seu ritmo. Acesso vitalício e garantia de 7 dias.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#1C1C1A">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-DNS-Prefetch-Control" content="on">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta property="og:title" content="Minimalize: Destralhe e organize sua casa com IA">
+<meta property="og:title" content="Minimalize: Destralhe a Casa com IA | Seja Minimalista">
 <meta property="og:description" content="Envie uma foto do seu cômodo. O Minimalize.IA analisa, identifica os excessos e te guia no destralhe, sem julgamento, no seu ritmo. Acesso vitalício.">
 <meta property="og:image" content="https://static.wixstatic.com/media/940f31_72a8a2628b3c4b55a6ac43905e3c9853~mv2.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Seja Minimalista">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Minimalize: Destralhe e organize sua casa com IA">
+<meta name="twitter:title" content="Minimalize: Destralhe a Casa com IA | Seja Minimalista">
 <meta name="twitter:description" content="Envie uma foto do seu cômodo. O Minimalize.IA analisa, identifica os excessos e te guia no destralhe, sem julgamento, no seu ritmo. Acesso vitalício.">
 <meta name="twitter:image" content="https://static.wixstatic.com/media/940f31_72a8a2628b3c4b55a6ac43905e3c9853~mv2.png">
 <meta name="twitter:image:alt" content="Minimalize.IA — agente de inteligência artificial para destralhar sua casa">
@@ -152,6 +152,22 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Não. O Minimalize.IA funciona com a conta gratuita do ChatGPT, sem necessidade de assinatura Plus. O curso incluso ensina como instalar e usar tudo do zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que é o Minimalize.IA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É um agente de inteligência artificial criado por Alexandre Chahoud a partir do método Seja Minimalista. Ele analisa os seus ambientes, identifica os excessos e guia o destralhe da sua casa, no seu ritmo e sem julgamento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como funciona o Minimalize.IA, passo a passo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Você mostra o ambiente com uma foto, o agente analisa e ajuda você a decidir o que sai, o que fica e por onde começar. Depois é com você: ele não decide por você, apenas guia. Você pode pausar e retomar de onde parou."
       }
     },
     {
@@ -342,6 +358,9 @@ html,body{width:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',san
 .hero-badge-link:hover{border-color:var(--gold);background:rgba(201,169,110,.15);color:var(--cream);}
 .eyebrow{font-size:var(--eyebrow);font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
 .eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--gold);flex-shrink:0;}
+.hero-grid .eyebrow{flex-direction:column;align-items:flex-start;gap:4px;line-height:1.45;}
+.hero-grid .eyebrow::before{display:none;}
+.hero-grid .eyebrow-line1,.hero-grid .eyebrow-line2{display:block;}
 .hero-h1{font-family:var(--font-display);font-size:var(--h1);font-weight:400;line-height:1.2;color:var(--cream);margin-bottom:20px;letter-spacing:-.01em;}
 .rotate-word-wrap{display:inline-block;position:relative;vertical-align:top;overflow:hidden;height:1.2em;text-align:left;}
 .rotate-word{display:inline-block;transition:opacity .35s ease,transform .35s ease;}
@@ -1379,7 +1398,7 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
         </div>
       </div>
       <div>
-        <div class="eyebrow">Criado por Alexandre Chahoud</div>
+        <div class="eyebrow"><span class="eyebrow-line1">Destralhe com IA:</span><span class="eyebrow-line2">criado por Alexandre Chahoud</span></div>
         <h1 class="hero-h1">Minimalize: decidir o que fica é a parte difícil. <span style="color:var(--gold);font-style:italic;">Você não precisa fazer isso <span class="rotate-word-wrap"><span id="rotate-word" class="rotate-word">sozinho.</span></span></span></h1>
         <p class="hero-sub">O Minimalize.IA conversa com você, olha as fotos dos seus ambientes e ajuda a decidir o que sai, o que fica e por onde começar. <strong>Ele não decide por você.</strong></p>
         <div class="hero-pills">
@@ -1905,6 +1924,8 @@ src="https://www.facebook.com/tr?id=239605191106043&amp;ev=PageView&amp;noscript
     <h2 class="sec-h2">Perguntas sobre o Minimalize.IA</h2>
     <div class="faq-list">
       <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Preciso ter o ChatGPT pago?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Não. O Minimalize.IA funciona com a conta gratuita do ChatGPT, sem necessidade de assinatura Plus. O curso incluso ensina como instalar e usar tudo do zero.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">O que é o Minimalize.IA?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">É um agente de inteligência artificial criado por Alexandre Chahoud a partir do método Seja Minimalista. Ele analisa os seus ambientes, identifica os excessos e guia o destralhe da sua casa, no seu ritmo e sem julgamento.</div></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Como funciona o Minimalize.IA, passo a passo?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Você mostra o ambiente com uma foto, o agente analisa e ajuda você a decidir o que sai, o que fica e por onde começar. Depois é com você: ele não decide por você, apenas guia. Você pode pausar e retomar de onde parou.</div></div></div>
       <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Não dá pra pedir isso ao ChatGPT sozinho?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Dá para pedir dicas de organização, sim. O que você não consegue pedir é um método que você não conhece. O Minimalize.IA carrega as perguntas, os critérios e a ordem que estão nos meus 5 livros, e conduz o processo do começo ao fim sem que você precise saber o que perguntar.</div></div></div>
       <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Posso analisar fotos dos meus ambientes?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim. Você pode enviar fotos dos cômodos e o agente analisa o espaço, identifica excessos e orienta o destralhe com base no que vê, sem julgamentos, sem críticas.</div></div></div>
       <div class="faq-item"><button class="faq-q" onclick="faq(this)" aria-expanded="false">Funciona para qualquer tamanho de casa?<div class="faq-icon" aria-hidden="true">+</div></button><div class="faq-a"><div class="faq-a-inner">Sim. O método se adapta à sua realidade, de um quarto a uma casa grande, morando sozinho ou com família. O agente entende o seu contexto antes de propor qualquer ação.</div></div></div>
