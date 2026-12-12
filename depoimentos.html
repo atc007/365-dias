@@ -485,7 +485,7 @@ window.addEventListener('load',function(){
   <p class="page-sub">Mensagens e fotos de quem já leu os livros e fez os guias. Aqui estão separados por livro, e no final você pode mandar o seu.</p>
 </section>
 
-<nav class="dp-pills" aria-label="Depoimentos por livro"><a href="#seja">Seja Minimalista</a><a href="#365">365 Dias Minimalistas</a><a href="#45">45 Dias de Destralhe</a><a href="#armario">Armário Enxuto</a><a href="#viajante">Viajante Minimalista</a><a href="#minimalize">Minimalize.IA</a></nav>
+<nav class="dp-pills" aria-label="Depoimentos por livro"><a href="#seja">Seja Minimalista</a><a href="#365">365 Dias Minimalistas</a><a href="#45">45 Dias de Destralhe</a><a href="#armario">Armário Enxuto</a><a href="#viajante">Viajante Minimalista</a></nav>
 
 <main class="wrap wide">
 <section class="dp-livro" id="seja" aria-labelledby="seja-t">
@@ -552,6 +552,7 @@ window.addEventListener('load',function(){
   </div>
   
 </section>
+<!-- Minimalize.IA desativado temporariamente (agentes do ChatGPT descontinuados). Para reativar, remova este comentário e recoloque o link "#minimalize" no menu de pílulas.
 <section class="dp-livro" id="minimalize" aria-labelledby="minimalize-t">
   <div class="dp-cab"><img src="https://static.wixstatic.com/media/940f31_9ceb0776e1784a919708c059e73b4e5d~mv2.jpg" alt="Capa de Minimalize.IA" width="64" height="86" loading="lazy" decoding="async"><div><h2 id="minimalize-t">Minimalize.IA</h2><p>O método guiado para destralhar com um agente de IA</p></div><a href="https://sejaminimalista.com.br/minimalize/">Conhecer o livro →</a></div>
   <div class="dp-grid">
@@ -566,6 +567,7 @@ window.addEventListener('load',function(){
   </div>
   
 </section>
+-->
 
 <section class="card dp-form" id="enviar" aria-labelledby="enviar-t">
   <h2 id="enviar-t">Já leu um dos livros? Conte como foi.</h2>
@@ -577,7 +579,7 @@ window.addEventListener('load',function(){
       <div class="campo"><label for="d-cidade">Cidade (opcional)</label><input id="d-cidade" name="cidade" type="text" autocomplete="address-level2"></div>
     </div>
     <div class="campo"><label for="d-email">E-mail (não será publicado)</label><input id="d-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="erro-msg">Informe um e-mail válido.</span></div>
-    <div class="campo"><label for="d-livro">Sobre qual livro?</label><select id="d-livro" name="livro" required><option value="">Escolha um</option><option value="Seja Minimalista">Seja Minimalista</option><option value="365 Dias Minimalistas">365 Dias Minimalistas</option><option value="45 Dias de Destralhe">45 Dias de Destralhe</option><option value="Armário Enxuto">Armário Enxuto</option><option value="Viajante Minimalista">Viajante Minimalista</option><option value="Minimalize.IA">Minimalize.IA</option><option value="Outro livro ou produto">Outro livro ou produto</option></select><span class="erro-msg">Escolha o livro.</span></div>
+    <div class="campo"><label for="d-livro">Sobre qual livro?</label><select id="d-livro" name="livro" required><option value="">Escolha um</option><option value="Seja Minimalista">Seja Minimalista</option><option value="365 Dias Minimalistas">365 Dias Minimalistas</option><option value="45 Dias de Destralhe">45 Dias de Destralhe</option><option value="Armário Enxuto">Armário Enxuto</option><option value="Viajante Minimalista">Viajante Minimalista</option><option value="Outro livro ou produto">Outro livro ou produto</option></select><span class="erro-msg">Escolha o livro.</span></div>
     <div class="campo"><label for="d-msg">Seu depoimento</label><textarea id="d-msg" name="mensagem" required placeholder="O que mudou para você depois de ler?"></textarea><span class="erro-msg">Escreva seu depoimento.</span></div>
     <label class="dp-chk" id="d-chk"><input type="checkbox" name="autorizo" required><span>Autorizo a publicação do meu depoimento, com meu nome e cidade, neste site e nas páginas dos livros.</span></label>
     <button class="btn" type="submit">Enviar meu depoimento</button>
