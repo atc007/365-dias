@@ -188,7 +188,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 
 /* BANNER DO MÊS */
-.top-banner{display:block;max-width:1920px;margin:0 auto;line-height:0;background:#0E0D0B;}
+.top-banner{display:block;width:100%;line-height:0;background:#0E0D0B;}
 .top-banner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;}
 .top-banner:focus-visible{outline:3px solid var(--gold-soft);outline-offset:-3px;}
 .page-hero{padding-top:36px;padding-bottom:24px;}
@@ -197,6 +197,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .top-banner img{aspect-ratio:4/5;}
   .page-hero{padding-top:28px;padding-bottom:20px;}
 }
+
+/* LARGURA TOTAL */
+:root{--sec-h:clamp(16px,1.6vw,32px);}
+.products-grid,.combo-banner,.footer-grid,.footer-divider{max-width:none;}
+.products-section{padding-top:28px;}
+@media(min-width:1200px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;}}
 </style>
 <style id="rodape-padrao">
 .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
