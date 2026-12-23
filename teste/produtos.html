@@ -234,10 +234,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .filter-btn,.cat-kits{flex-direction:column;gap:6px;min-height:86px;padding:10px 4px;font-size:15px;text-align:center;}
   .cat-kits small{font-size:12px;}
 }
-/* Telas muito largas: segura a altura do banner */
-@media(min-width:1921px){.top-banner img{aspect-ratio:auto;height:min(33.34vw,760px);}}
+/* Telas ultrawide: arte inteira, sem corte, com as laterais preenchidas pela própria imagem desfocada */
+@media(min-width:2281px){
+  .top-banner{position:relative;overflow:hidden;}
+  .top-banner::before{content:'';position:absolute;inset:-60px;background:var(--fundo) center/cover;filter:blur(40px);}
+  .top-banner img{position:relative;width:2280px;height:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+}
 
-/* CARROSSEL DE BANNERS (troca manual) */
+/* CARROSSEL DE BANNERS */
 .banners{position:relative;overflow:hidden;background:#0E0D0B;}
 .banners-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;}
 .banners-track::-webkit-scrollbar{display:none;}
@@ -412,18 +416,18 @@ window.addEventListener('load',function(){
   </nav>
 </header>
 
-<!-- CARROSSEL DE BANNERS: cada <a class="top-banner"> é um banner (link, imagem do celular, imagem do computador e alt) -->
+<!-- CARROSSEL DE BANNERS: cada <a class="top-banner"> é um banner (link, --fundo igual à imagem do computador, imagem do celular, imagem do computador e alt) -->
 <section class="banners" aria-roledescription="carrossel" aria-label="Destaques">
 <div class="banners-track" tabindex="-1">
 <!-- BANNER 1: Planner -->
-<a class="top-banner" href="https://sejaminimalista.com.br/planner/">
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif)" href="https://sejaminimalista.com.br/planner/">
   <picture>
     <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_5f7bcd9bdf8f470882281cd077ff7fa5~mv2.avif" width="1080" height="1350">
     <img src="https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif" width="1920" height="640" fetchpriority="high" alt="Comece 2027 com menos peso na agenda. Planner Minimalista Permanente, sem data fixa, com frete grátis. Conhecer o planner.">
   </picture>
 </a>
 <!-- BANNER 2: 365 Dias -->
-<a class="top-banner" href="https://sejaminimalista.com.br/365-dias/">
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_44d034e442e149de83a8f1ae64c45a5f~mv2.avif)" href="https://sejaminimalista.com.br/365-dias/">
   <picture>
     <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_d468b56232ce44b9bbfb48325cf8464a~mv2.avif" width="1080" height="1350">
     <img src="https://static.wixstatic.com/media/940f31_44d034e442e149de83a8f1ae64c45a5f~mv2.avif" width="1920" height="640" fetchpriority="low" decoding="async" alt="Um ano mais leve, uma página por dia. Livro 365 Dias Minimalistas, digital e físico, apenas 2 minutos por dia. Conhecer o livro.">
@@ -463,6 +467,22 @@ window.addEventListener('load',function(){
   t.addEventListener('scroll',function(){clearTimeout(espera);espera=setTimeout(parou,140);},{passive:true});
   addEventListener('resize',function(){t.scrollTo({left:atual*t.clientWidth,behavior:'auto'});});
   pintar();
+  /* TROCA AUTOMÁTICA: tempo em milissegundos */
+  var TEMPO=5000,relogio,mouse=false,foco=false,toque=false;
+  function agendar(){
+    clearTimeout(relogio);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    relogio=setTimeout(function(){if(!mouse&&!foco&&!toque&&!document.hidden)ir(atual+1);agendar();},TEMPO);
+  }
+  c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')mouse=true;});
+  c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){mouse=false;agendar();}});
+  c.addEventListener('focusin',function(e){foco=e.target.matches(':focus-visible');});
+  c.addEventListener('focusout',function(){foco=false;agendar();});
+  c.addEventListener('touchstart',function(){toque=true;},{passive:true});
+  c.addEventListener('touchend',function(){toque=false;agendar();},{passive:true});
+  c.addEventListener('touchcancel',function(){toque=false;agendar();},{passive:true});
+  document.addEventListener('visibilitychange',agendar);
+  agendar();
 })();
 </script>
 
