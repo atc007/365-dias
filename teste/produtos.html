@@ -236,6 +236,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 }
 /* Telas muito largas: segura a altura do banner */
 @media(min-width:1921px){.top-banner img{aspect-ratio:auto;height:min(33.34vw,760px);}}
+
+/* CARROSSEL DE BANNERS (troca manual) */
+.banners{position:relative;overflow:hidden;background:#0E0D0B;}
+.banners-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;}
+.banners-track::-webkit-scrollbar{display:none;}
+.banners .top-banner{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;}
+.banner-arrow{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(245,241,232,.4);background:rgba(14,13,11,.72);cursor:pointer;padding:0;}
+.banner-arrow.prev{left:10px;}
+.banner-arrow.next{right:10px;}
+.banner-arrow svg{width:22px;height:22px;fill:none;stroke:#F5F1E8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.banner-arrow:hover{border-color:var(--gold);background:#0E0D0B;}
+.banner-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;pointer-events:none;}
+.banner-dots button{pointer-events:auto;width:32px;height:32px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+.banner-dots button::before{content:'';width:10px;height:10px;border-radius:5px;background:rgba(245,241,232,.55);transition:width .2s,background .2s;}
+.banner-dots button[aria-current]::before{width:26px;background:var(--gold);}
+.banner-arrow:focus-visible,.banner-dots button:focus-visible{outline:3px solid var(--gold-soft);outline-offset:-2px;}
+.banners.unico .banner-arrow,.banners.unico .banner-dots{display:none;}
+@media(max-width:1199px){.banner-arrow{display:none;}}
 </style>
 <style id="rodape-padrao">
 .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
@@ -394,13 +412,56 @@ window.addEventListener('load',function(){
   </nav>
 </header>
 
-<!-- BANNER DO MÊS: trocar link, as duas imagens e o alt -->
+<!-- CARROSSEL DE BANNERS: cada <a class="top-banner"> é um banner (link, imagem do celular, imagem do computador e alt) -->
+<section class="banners" aria-roledescription="carrossel" aria-label="Destaques">
+<div class="banners-track" tabindex="-1">
+<!-- BANNER 1: Planner -->
 <a class="top-banner" href="https://sejaminimalista.com.br/planner/">
   <picture>
     <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_5f7bcd9bdf8f470882281cd077ff7fa5~mv2.avif" width="1080" height="1350">
     <img src="https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif" width="1920" height="640" fetchpriority="high" alt="Comece 2027 com menos peso na agenda. Planner Minimalista Permanente, sem data fixa, com frete grátis. Conhecer o planner.">
   </picture>
 </a>
+<!-- BANNER 2: 365 Dias -->
+<a class="top-banner" href="https://sejaminimalista.com.br/365-dias/">
+  <picture>
+    <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_d468b56232ce44b9bbfb48325cf8464a~mv2.avif" width="1080" height="1350">
+    <img src="https://static.wixstatic.com/media/940f31_44d034e442e149de83a8f1ae64c45a5f~mv2.avif" width="1920" height="640" fetchpriority="low" decoding="async" alt="Um ano mais leve, uma página por dia. Livro 365 Dias Minimalistas, digital e físico, apenas 2 minutos por dia. Conhecer o livro.">
+  </picture>
+</a>
+</div>
+<button class="banner-arrow prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="banner-arrow next" type="button" aria-label="Próximo banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="banner-dots"></div>
+</section>
+<script>
+(function(){
+  var c=document.querySelector('.banners'),t=c.querySelector('.banners-track'),n=t.children.length,d=c.querySelector('.banner-dots'),atual=0,i;
+  if(n<2){c.classList.add('unico');return;}
+  function ir(k){
+    k=(k+n)%n;
+    var suave=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    t.scrollTo({left:k*t.clientWidth,behavior:suave?'smooth':'auto'});
+  }
+  function marcar(){
+    atual=Math.round(t.scrollLeft/t.clientWidth);
+    for(var j=0;j<n;j++){
+      if(j===atual)d.children[j].setAttribute('aria-current','true');else d.children[j].removeAttribute('aria-current');
+      t.children[j].tabIndex=j===atual?0:-1;
+    }
+  }
+  for(i=0;i<n;i++)(function(k){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','Ver banner '+(k+1)+' de '+n);
+    b.onclick=function(){ir(k);};d.appendChild(b);
+  })(i);
+  c.querySelector('.prev').onclick=function(){ir(atual-1);};
+  c.querySelector('.next').onclick=function(){ir(atual+1);};
+  t.addEventListener('scroll',marcar,{passive:true});
+  addEventListener('resize',function(){t.scrollTo({left:atual*t.clientWidth,behavior:'auto'});});
+  marcar();
+})();
+</script>
 
 <!-- TÍTULO DA VITRINE -->
 <section class="page-hero" id="main-content">
