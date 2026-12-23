@@ -247,18 +247,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .banners-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;}
 .banners-track::-webkit-scrollbar{display:none;}
 .banners .top-banner{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;}
-.banner-arrow{position:absolute;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(245,241,232,.4);background:rgba(14,13,11,.72);cursor:pointer;padding:0;}
+.banner-arrow{position:absolute;z-index:3;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(245,241,232,.4);background:rgba(14,13,11,.72);cursor:pointer;padding:0;}
 .banner-arrow.prev{left:10px;}
 .banner-arrow.next{right:10px;}
 .banner-arrow svg{width:22px;height:22px;fill:none;stroke:#F5F1E8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .banner-arrow:hover{border-color:var(--gold);background:#0E0D0B;}
-.banner-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;pointer-events:none;}
-.banner-dots button{pointer-events:auto;width:32px;height:32px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
-.banner-dots button::before{content:'';width:10px;height:10px;border-radius:5px;background:rgba(245,241,232,.55);transition:width .2s,background .2s;}
+.banner-dots{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:flex;padding:0 6px;border-radius:999px;background:rgba(14,13,11,.72);}
+.banner-dots button{width:32px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+.banner-dots button::before{content:'';width:10px;height:10px;border-radius:5px;background:rgba(245,241,232,.7);transition:width .2s,background .2s;}
 .banner-dots button[aria-current]::before{width:26px;background:var(--gold);}
 .banner-arrow:focus-visible,.banner-dots button:focus-visible{outline:3px solid var(--gold-soft);outline-offset:-2px;}
 .banners.unico .banner-arrow,.banners.unico .banner-dots{display:none;}
 @media(max-width:1199px){.banner-arrow{display:none;}}
+@media(max-width:640px){.banner-dots{bottom:4px;}.banner-dots button{height:24px;}}
 </style>
 <style id="rodape-padrao">
 .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
