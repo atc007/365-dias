@@ -234,11 +234,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .filter-btn,.cat-kits{flex-direction:column;gap:6px;min-height:86px;padding:10px 4px;font-size:15px;text-align:center;}
   .cat-kits small{font-size:12px;}
 }
-/* Telas ultrawide: arte inteira, sem corte, com as laterais preenchidas pela própria imagem desfocada */
+/* Telas ultrawide: arte inteira, sem corte, com as bordas da própria imagem prolongadas até as laterais */
 @media(min-width:2281px){
   .top-banner{position:relative;overflow:hidden;}
-  .top-banner::before{content:'';position:absolute;inset:-60px;background:var(--fundo) center/cover;filter:blur(40px);}
-  .top-banner img{position:relative;width:2280px;height:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);}
+  .top-banner::before,.top-banner::after{content:'';position:absolute;inset:0 auto 0 0;width:calc(50% - 1060px);background:var(--fundo) 0 0/6000% 100% no-repeat;}
+  .top-banner::after{inset:0 0 0 auto;background-position:100% 0;}
+  .top-banner img{position:relative;z-index:1;width:2280px;height:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);}
 }
 
 /* CARROSSEL DE BANNERS */
