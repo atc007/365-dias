@@ -198,8 +198,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .page-hero{padding-top:28px;padding-bottom:20px;}
 }
 
-/* LARGURA TOTAL */
-:root{--sec-h:clamp(16px,1.6vw,32px);}
+/* LARGURA: banner de ponta a ponta; o resto usa a folga lateral --sec-h */
+:root{--sec-h:clamp(16px,5vw,200px);}
 .products-grid,.combo-banner,.footer-grid,.footer-divider{max-width:none;}
 .products-section{padding-top:28px;}
 @media(min-width:1200px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;}}
