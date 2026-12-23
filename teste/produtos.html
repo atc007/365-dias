@@ -203,6 +203,39 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 .products-grid,.combo-banner,.footer-grid,.footer-divider{max-width:none;}
 .products-section{padding-top:28px;}
 @media(min-width:1200px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;}}
+
+/* TÍTULO E CATEGORIAS */
+.page-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;text-align:left;padding-top:44px;padding-bottom:24px;}
+.page-h1{font-size:clamp(34px,3.2vw,60px);line-height:1.08;margin:0;}
+.page-h1 em{font-style:italic;color:var(--gold);}
+.page-sub{max-width:480px;margin:0;font-size:clamp(16px,1.05vw,19px);color:#C4BEB4;}
+.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:0;}
+.filter-btn,.cat-kits{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:12px 14px;border-radius:16px;font-family:inherit;font-size:clamp(16px,1.15vw,20px);font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none;}
+.filter-btn{background:rgba(255,255,255,.07);border:1px solid rgba(245,241,232,.22);}
+.filter-btn:hover{border-color:var(--gold);background:rgba(201,169,110,.14);}
+.filter-btn svg,.cat-kits svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.filter-btn.active{color:#1C1C1A;}
+.filter-btn.active svg{stroke:#1C1C1A;}
+.cat-kits{background:#C22A20;border:1px solid #C22A20;color:#FFF6F2;transition:filter .15s;}
+.cat-kits:hover{filter:brightness(1.1);}
+.cat-kits svg{stroke:#FFF6F2;}
+.cat-kits small{display:block;font-size:13px;font-weight:600;margin-top:2px;}
+.filter-btn:focus-visible,.cat-kits:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px;}
+@media(max-width:1000px){
+  .page-hero{display:block;}
+  .page-sub{margin-top:10px;max-width:620px;}
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:640px){
+  .page-hero{padding-top:28px;padding-bottom:18px;}
+  .page-h1{font-size:33px;}
+  .page-h1 em{display:block;}
+  .filters{gap:8px;}
+  .filter-btn,.cat-kits{flex-direction:column;gap:6px;min-height:86px;padding:10px 4px;font-size:15px;text-align:center;}
+  .cat-kits small{font-size:12px;}
+}
+/* Telas muito largas: segura a altura do banner */
+@media(min-width:1921px){.top-banner img{aspect-ratio:auto;height:min(33.34vw,760px);}}
 </style>
 <style id="rodape-padrao">
 .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
@@ -369,20 +402,20 @@ window.addEventListener('load',function(){
   </picture>
 </a>
 
-<!-- HERO -->
+<!-- TÍTULO DA VITRINE -->
 <section class="page-hero" id="main-content">
-  <div class="page-eyebrow">Linha completa</div>
-  <h1 class="page-h1">Todos os produtos<br><em style="font-style:italic;color:var(--gold);">Seja Minimalista</em></h1>
+  <h1 class="page-h1">Todos os produtos <em>Seja Minimalista</em></h1>
   <p class="page-sub">Guias, planners e devocionais para quem quer viver com mais leveza, propósito e organização, sem extremismos.</p>
 </section>
 
-<!-- FILTROS -->
-<div class="filters" role="group" aria-label="Filtrar produtos por categoria">
-  <button class="filter-btn active" onclick="filterProducts('todos',this)" aria-pressed="true">Todos</button>
-  <button class="filter-btn" onclick="filterProducts('livro',this)" aria-pressed="false">Livros</button>
-  <button class="filter-btn" onclick="filterProducts('planner',this)" aria-pressed="false">Planners</button>
-  <button class="filter-btn" onclick="filterProducts('devocional',this)" aria-pressed="false">Devocional</button>
-  <button class="filter-btn" onclick="filterProducts('digital',this)" aria-pressed="false">Cursos</button>
+<!-- CATEGORIAS -->
+<div class="filters" role="group" aria-label="Escolher categoria de produtos">
+  <button class="filter-btn active" onclick="filterProducts('todos',this)" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span>Todos</span></button>
+  <button class="filter-btn" onclick="filterProducts('livro',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Livros</span></button>
+  <button class="filter-btn" onclick="filterProducts('planner',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><span>Planners</span></button>
+  <button class="filter-btn" onclick="filterProducts('devocional',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><span>Devocional</span></button>
+  <button class="filter-btn" onclick="filterProducts('digital',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M10.200 9.200v5.600l4.600-2.800z"/></svg><span>Cursos</span></button>
+  <a class="cat-kits" href="https://sejaminimalista.com.br/combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16V12H4zM5.500 12v8h13v-8M12 8.500V20M12 8.500C9 8.500 7.500 7.300 7.500 5.900c0-2.500 3.700-2.300 4.500 2.600.8-4.900 4.500-5.100 4.500-2.600 0 1.400-1.500 2.600-4.500 2.600z"/></svg><span>Kits<small>até 40% off</small></span></a>
 </div>
 
 <!-- PRODUTOS -->
