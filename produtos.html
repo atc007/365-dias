@@ -32,7 +32,9 @@
 <link rel="canonical" href="https://sejaminimalista.com.br/produtos">
 <link rel="preconnect" href="https://static.wixstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://static.wixstatic.com">
-<link rel="preload" as="image" fetchpriority="high" href="https://static.wixstatic.com/media/940f31_72a8a2628b3c4b55a6ac43905e3c9853~mv2.png">
+<!-- BANNER DO MÊS: trocar também aqui quando mudar as imagens -->
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(min-width:641px)" href="https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif">
+<link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(max-width:640px)" href="https://static.wixstatic.com/media/940f31_5f7bcd9bdf8f470882281cd077ff7fa5~mv2.avif">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap">
@@ -184,6 +186,83 @@ body{font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-seri
 a,button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
 a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px;}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+
+/* BANNER DO MÊS */
+.top-banner{display:block;width:100%;line-height:0;background:#0E0D0B;}
+.top-banner img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;}
+.top-banner:focus-visible{outline:3px solid var(--gold-soft);outline-offset:-3px;}
+.page-hero{padding-top:36px;padding-bottom:24px;}
+.page-h1{font-size:clamp(28px,3.6vw,42px);}
+@media(max-width:640px){
+  .top-banner img{aspect-ratio:4/5;}
+  .page-hero{padding-top:28px;padding-bottom:20px;}
+}
+
+/* LARGURA: banner de ponta a ponta; o resto usa a folga lateral --sec-h */
+:root{--sec-h:clamp(16px,5vw,200px);}
+.products-grid,.combo-banner,.footer-grid,.footer-divider{max-width:none;}
+.products-section{padding-top:28px;}
+@media(min-width:1200px){.products-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;}}
+
+/* TÍTULO E CATEGORIAS */
+.page-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;text-align:left;padding-top:44px;padding-bottom:24px;}
+.page-h1{font-size:clamp(34px,3.2vw,60px);line-height:1.08;margin:0;}
+.page-h1 em{font-style:italic;color:var(--gold);}
+.page-sub{max-width:480px;margin:0;font-size:clamp(16px,1.05vw,19px);color:#C4BEB4;}
+.filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:0;}
+.filter-btn,.cat-kits{display:flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:12px 14px;border-radius:16px;font-family:inherit;font-size:clamp(16px,1.15vw,20px);font-weight:700;line-height:1.15;color:var(--ink);text-decoration:none;}
+.filter-btn{background:rgba(255,255,255,.07);border:1px solid rgba(245,241,232,.22);}
+.filter-btn:hover{border-color:var(--gold);background:rgba(201,169,110,.14);}
+.filter-btn svg,.cat-kits svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.filter-btn.active{color:#1C1C1A;}
+.filter-btn.active svg{stroke:#1C1C1A;}
+.cat-kits{background:#C22A20;border:1px solid #C22A20;color:#FFF6F2;transition:filter .15s;}
+.cat-kits:hover{filter:brightness(1.1);}
+.cat-kits svg{stroke:#FFF6F2;}
+.cat-kits small{display:block;font-size:13px;font-weight:600;margin-top:2px;}
+.filter-btn:focus-visible,.cat-kits:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px;}
+@media(max-width:1000px){
+  .page-hero{display:block;}
+  .page-sub{margin-top:10px;max-width:620px;}
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:640px){
+  .page-hero{padding-top:28px;padding-bottom:18px;}
+  .page-h1{font-size:33px;}
+  .page-h1 em{display:block;}
+  .filters{gap:8px;}
+  .filter-btn,.cat-kits{flex-direction:column;gap:6px;min-height:86px;padding:10px 4px;font-size:15px;text-align:center;}
+  .cat-kits small{font-size:12px;}
+}
+/* Telas ultrawide: arte inteira, sem corte, com as bordas da própria imagem prolongadas até as laterais */
+@media(min-width:2281px){
+  .top-banner{position:relative;overflow:hidden;}
+  .top-banner::before,.top-banner::after{content:'';position:absolute;inset:0 auto 0 0;width:calc(50% - 1060px);background:var(--fundo) 0 0/6000% 100% no-repeat;}
+  .top-banner::after{inset:0 0 0 auto;background-position:100% 0;}
+  .top-banner img{position:relative;z-index:1;width:2280px;height:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);}
+}
+
+/* BARRA DO TOPO em 1 linha no celular */
+@media(max-width:640px){.topbar{white-space:nowrap;}.topbar .so-web{display:none;}}
+
+/* CARROSSEL DE BANNERS */
+.banners{position:relative;overflow:hidden;background:#0E0D0B;}
+.banners-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;}
+.banners-track::-webkit-scrollbar{display:none;}
+.banners .top-banner{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;}
+.banner-arrow{position:absolute;z-index:3;top:50%;width:48px;height:48px;margin-top:-24px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(245,241,232,.4);background:rgba(14,13,11,.72);cursor:pointer;padding:0;}
+.banner-arrow.prev{left:10px;}
+.banner-arrow.next{right:10px;}
+.banner-arrow svg{width:22px;height:22px;fill:none;stroke:#F5F1E8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.banner-arrow:hover{border-color:var(--gold);background:#0E0D0B;}
+.banner-dots{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:flex;padding:0 6px;border-radius:999px;background:rgba(14,13,11,.72);}
+.banner-dots button{width:32px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;}
+.banner-dots button::before{content:'';width:10px;height:10px;border-radius:5px;background:rgba(245,241,232,.7);transition:width .2s,background .2s;}
+.banner-dots button[aria-current]::before{width:26px;background:var(--gold);}
+.banner-arrow:focus-visible,.banner-dots button:focus-visible{outline:3px solid var(--gold-soft);outline-offset:-2px;}
+.banners.unico .banner-arrow,.banners.unico .banner-dots{display:none;}
+@media(max-width:1199px){.banner-arrow{display:none;}}
+@media(max-width:640px){.banner-dots{bottom:4px;}.banner-dots button{height:24px;}}
 </style>
 <style id="rodape-padrao">
 .footer-legal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
@@ -325,7 +404,7 @@ window.addEventListener('load',function(){
 
 <!-- TOPBAR -->
 <div class="topbar">
-  📦 Frete grátis nos pedidos físicos · <a href="https://sejaminimalista.com.br/combos">Ver combos com desconto</a>
+  📦 Frete grátis nos <span class="so-web">pedidos </span>físicos · <a href="https://sejaminimalista.com.br/combos">Ver combos<span class="so-web"> com desconto</span></a>
 </div>
 
 <!-- HEADER -->
@@ -342,20 +421,105 @@ window.addEventListener('load',function(){
   </nav>
 </header>
 
-<!-- HERO -->
+<!-- CARROSSEL DE BANNERS: cada <a class="top-banner"> é um banner (link, --fundo igual à imagem do computador, imagem do celular, imagem do computador e alt) -->
+<section class="banners" aria-roledescription="carrossel" aria-label="Destaques">
+<div class="banners-track" tabindex="-1">
+<!-- BANNER 1: Planner -->
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif)" href="https://sejaminimalista.com.br/planner/">
+  <picture>
+    <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_5f7bcd9bdf8f470882281cd077ff7fa5~mv2.avif" width="1080" height="1350">
+    <img src="https://static.wixstatic.com/media/940f31_34fead743cc2411fae69e78f82f61e23~mv2.avif" width="1920" height="640" fetchpriority="high" alt="Comece 2027 com menos peso na agenda. Planner Minimalista Permanente, sem data fixa, com frete grátis. Conhecer o planner.">
+  </picture>
+</a>
+<!-- BANNER 2: Seja Minimalista -->
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_f90ef3442f7d475eb2c169299361d79a~mv2.avif)" href="https://sejaminimalista.com.br/">
+  <picture>
+    <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_92875741dd534be4aefcff61a096e7ed~mv2.avif" width="1080" height="1350">
+    <img src="https://static.wixstatic.com/media/940f31_f90ef3442f7d475eb2c169299361d79a~mv2.avif" width="1920" height="640" fetchpriority="low" decoding="async" alt="Menos excesso, mais espaço para viver. Livro Seja Minimalista, digital e físico, mais de 25 mil livros vendidos. Conhecer o livro.">
+  </picture>
+</a>
+<!-- BANNER 3: 365 Dias -->
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_44d034e442e149de83a8f1ae64c45a5f~mv2.avif)" href="https://sejaminimalista.com.br/365-dias/">
+  <picture>
+    <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_d468b56232ce44b9bbfb48325cf8464a~mv2.avif" width="1080" height="1350">
+    <img src="https://static.wixstatic.com/media/940f31_44d034e442e149de83a8f1ae64c45a5f~mv2.avif" width="1920" height="640" fetchpriority="low" decoding="async" alt="Um ano mais leve, uma página por dia. Livro 365 Dias Minimalistas, digital e físico, apenas 2 minutos por dia. Conhecer o livro.">
+  </picture>
+</a>
+<!-- BANNER 4: 45 Dias de Destralhe -->
+<a class="top-banner" style="--fundo:url(https://static.wixstatic.com/media/940f31_26eef5302fba4f819f501636f04588e8~mv2.avif)" href="https://sejaminimalista.com.br/45-dias/">
+  <picture>
+    <source media="(max-width:640px)" srcset="https://static.wixstatic.com/media/940f31_0cdbc4acf7bd4d4494e8c91f6d8ed6cd~mv2.avif" width="1080" height="1350">
+    <img src="https://static.wixstatic.com/media/940f31_26eef5302fba4f819f501636f04588e8~mv2.avif" width="1920" height="640" fetchpriority="low" decoding="async" alt="Destralhe a casa sem perder o fim de semana. Guia 45 Dias de Destralhe, digital e físico, 45 missões, uma por dia. Conhecer o guia.">
+  </picture>
+</a>
+</div>
+<button class="banner-arrow prev" type="button" aria-label="Banner anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="banner-arrow next" type="button" aria-label="Próximo banner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="banner-dots"></div>
+</section>
+<script>
+(function(){
+  var c=document.querySelector('.banners'),t=c.querySelector('.banners-track'),n=t.children.length,d=c.querySelector('.banner-dots'),atual=0,i;
+  if(n<2){c.classList.add('unico');return;}
+  var espera;
+  function pintar(){
+    for(var j=0;j<n;j++){
+      if(j===atual)d.children[j].setAttribute('aria-current','true');else d.children[j].removeAttribute('aria-current');
+      t.children[j].tabIndex=j===atual?0:-1;
+    }
+  }
+  function ir(k){
+    atual=(k+n)%n;pintar();
+    var suave=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+    t.scrollTo({left:atual*t.clientWidth,behavior:suave?'smooth':'auto'});
+  }
+  function parou(){
+    if(t.clientWidth){atual=Math.round(t.scrollLeft/t.clientWidth);pintar();}
+  }
+  for(i=0;i<n;i++)(function(k){
+    var b=document.createElement('button');
+    b.type='button';b.setAttribute('aria-label','Ver banner '+(k+1)+' de '+n);
+    b.onclick=function(){ir(k);};d.appendChild(b);
+  })(i);
+  c.querySelector('.prev').onclick=function(){ir(atual-1);};
+  c.querySelector('.next').onclick=function(){ir(atual+1);};
+  if('onscrollend' in window)t.addEventListener('scrollend',parou);
+  else t.addEventListener('scroll',function(){clearTimeout(espera);espera=setTimeout(parou,250);},{passive:true});
+  addEventListener('resize',function(){t.scrollTo({left:atual*t.clientWidth,behavior:'auto'});});
+  pintar();
+  /* TROCA AUTOMÁTICA: tempo em milissegundos */
+  var TEMPO=5000,relogio,mouse=false,foco=false,toque=false;
+  function agendar(){
+    clearTimeout(relogio);
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    relogio=setTimeout(function(){if(!mouse&&!foco&&!toque&&!document.hidden)ir(atual+1);agendar();},TEMPO);
+  }
+  c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')mouse=true;});
+  c.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){mouse=false;agendar();}});
+  c.addEventListener('focusin',function(e){foco=e.target.matches(':focus-visible');});
+  c.addEventListener('focusout',function(){foco=false;agendar();});
+  c.addEventListener('touchstart',function(){toque=true;},{passive:true});
+  c.addEventListener('touchend',function(){toque=false;agendar();},{passive:true});
+  c.addEventListener('touchcancel',function(){toque=false;agendar();},{passive:true});
+  document.addEventListener('visibilitychange',agendar);
+  agendar();
+})();
+</script>
+
+<!-- TÍTULO DA VITRINE -->
 <section class="page-hero" id="main-content">
-  <div class="page-eyebrow">Linha completa</div>
-  <h1 class="page-h1">Todos os produtos<br><em style="font-style:italic;color:var(--gold);">Seja Minimalista</em></h1>
+  <h1 class="page-h1">Todos os produtos <em>Seja Minimalista</em></h1>
   <p class="page-sub">Guias, planners e devocionais para quem quer viver com mais leveza, propósito e organização, sem extremismos.</p>
 </section>
 
-<!-- FILTROS -->
-<div class="filters" role="group" aria-label="Filtrar produtos por categoria">
-  <button class="filter-btn active" onclick="filterProducts('todos',this)" aria-pressed="true">Todos</button>
-  <button class="filter-btn" onclick="filterProducts('livro',this)" aria-pressed="false">Livros</button>
-  <button class="filter-btn" onclick="filterProducts('planner',this)" aria-pressed="false">Planners</button>
-  <button class="filter-btn" onclick="filterProducts('devocional',this)" aria-pressed="false">Devocional</button>
-  <button class="filter-btn" onclick="filterProducts('digital',this)" aria-pressed="false">Cursos</button>
+<!-- CATEGORIAS -->
+<div class="filters" role="group" aria-label="Escolher categoria de produtos">
+  <button class="filter-btn active" onclick="filterProducts('todos',this)" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg><span>Todos</span></button>
+  <button class="filter-btn" onclick="filterProducts('livro',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.500-.3 6.500.2 8.500 1.800 2-1.600 5-2.100 8.500-1.800V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/></svg><span>Livros</span></button>
+  <button class="filter-btn" onclick="filterProducts('planner',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><span>Planners</span></button>
+  <button class="filter-btn" onclick="filterProducts('devocional',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.500-4.600-7.500-10A4.200 4.200 0 0 1 12 7.500 4.200 4.200 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><span>Devocional</span></button>
+  <button class="filter-btn" onclick="filterProducts('digital',this)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2"/><path d="M10.200 9.200v5.600l4.600-2.800z"/></svg><span>Cursos</span></button>
+  <a class="cat-kits" href="https://sejaminimalista.com.br/combos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16V12H4zM5.500 12v8h13v-8M12 8.500V20M12 8.500C9 8.500 7.500 7.300 7.500 5.900c0-2.500 3.700-2.300 4.500 2.600.8-4.900 4.500-5.100 4.500-2.600 0 1.400-1.500 2.600-4.500 2.600z"/></svg><span>Kits<small>até 40% off</small></span></a>
 </div>
 
 <!-- PRODUTOS -->
@@ -366,7 +530,7 @@ window.addEventListener('load',function(){
     <!-- O Manual do Ansioso (lançamento) -->
     <div class="prod-card featured" data-cat="livro">
       <div class="prod-card-img">
-        <img src="https://static.wixstatic.com/media/940f31_078ce2c28ae149e7b8a0beb324878f65~mv2.avif" alt="Capa do livro O Manual do Ansioso, de Alexandre Chahoud" width="640" height="480" loading="eager" fetchpriority="high" decoding="async">
+        <img src="https://static.wixstatic.com/media/940f31_078ce2c28ae149e7b8a0beb324878f65~mv2.avif" alt="Capa do livro O Manual do Ansioso, de Alexandre Chahoud" width="640" height="480" loading="eager" decoding="async">
         <div class="prod-badge novo">Lançamento</div>
       </div>
       <div class="prod-body">
