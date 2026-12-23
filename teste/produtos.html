@@ -242,6 +242,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
   .top-banner img{position:relative;z-index:1;width:2280px;height:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3.5%,#000 96.5%,transparent);}
 }
 
+/* BARRA DO TOPO em 1 linha no celular */
+@media(max-width:640px){.topbar{white-space:nowrap;}.topbar .so-web{display:none;}}
+
 /* CARROSSEL DE BANNERS */
 .banners{position:relative;overflow:hidden;background:#0E0D0B;}
 .banners-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;outline:none;}
@@ -401,7 +404,7 @@ window.addEventListener('load',function(){
 
 <!-- TOPBAR -->
 <div class="topbar">
-  📦 Frete grátis nos pedidos físicos · <a href="https://sejaminimalista.com.br/combos">Ver combos com desconto</a>
+  📦 Frete grátis nos <span class="so-web">pedidos </span>físicos · <a href="https://sejaminimalista.com.br/combos">Ver combos<span class="so-web"> com desconto</span></a>
 </div>
 
 <!-- HEADER -->
@@ -473,7 +476,8 @@ window.addEventListener('load',function(){
   })(i);
   c.querySelector('.prev').onclick=function(){ir(atual-1);};
   c.querySelector('.next').onclick=function(){ir(atual+1);};
-  t.addEventListener('scroll',function(){clearTimeout(espera);espera=setTimeout(parou,140);},{passive:true});
+  if('onscrollend' in window)t.addEventListener('scrollend',parou);
+  else t.addEventListener('scroll',function(){clearTimeout(espera);espera=setTimeout(parou,250);},{passive:true});
   addEventListener('resize',function(){t.scrollTo({left:atual*t.clientWidth,behavior:'auto'});});
   pintar();
   /* TROCA AUTOMÁTICA: tempo em milissegundos */
